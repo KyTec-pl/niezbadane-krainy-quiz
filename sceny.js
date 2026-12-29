@@ -1,0 +1,54 @@
+/* Ilustracje kart: własne, rysowane w SVG. Każda scena ma tło, dalekie i bliskie wzgórza oraz znak świata. */
+const gw = (n, z) => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 97 + z * 31) % 400}" cy="${(i * 53 + z * 17) % 120}" r="${i % 4 ? .8 : 1.5}" opacity="${.35 + (i % 3) * .25}"/>`).join('');
+const gwiazdy = (n, z) => `<g fill="#fff3cf">${gw(n, z)}</g>`;
+const sosny = (y, n, k, h = 34) => `<g fill="${k}">${Array.from({ length: n }, (_, i) => { const x = i * 400 / (n - 1), s = h * (.6 + ((i * 7) % 5) / 8), b = y + ((i * 13) % 9); return `<path d="M${x} ${b - s}l${s * .3} ${s * .5}h-${s * .12}l${s * .2} ${s * .6}h-${s * .76}l${s * .2}-${s * .6}h-${s * .12}z"/>`; }).join('')}<rect y="${y + 6}" width="400" height="${240 - y}"/></g>`;
+const ogien = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="34" fill="#ffb347" opacity=".16"/><circle r="18" fill="#ffb347" opacity=".22"/><path d="M0-20C9-8 12-2 9 6 6 13-6 13-9 6-12-1-3-6 0-20z" fill="#f08a2c"/><path d="M0-8C5-1 6 3 4 7 1 11-3 10-4 6-5 2-1-1 0-8z" fill="#ffe08a"/></g>`;
+const SCENY = {
+  hp: ['#1b1740', '#5a3f7e', gwiazdy(34, 1) + `<circle cx="318" cy="52" r="24" fill="#f6e7b8"/><circle cx="309" cy="47" r="22" fill="#352a60"/>
+    <path d="M0 176Q90 128 190 158T400 134V240H0z" fill="#2c2154"/>
+    <g fill="#140f2e"><path d="M96 190V118h12v-22h-3l11-26 11 26h-3v22h20v-46h-4l15-36 15 36h-4v46h26v-30h-3l11-24 11 24h-3v30h14v-12h-3l9-19 9 19h-3v82z"/><path d="M40 240Q90 176 160 178T300 190Q350 206 372 240z"/></g>
+    <g fill="#ffcf6b"><rect x="113" y="103" width="5" height="8" rx="2"/><rect x="157" y="82" width="6" height="10" rx="3"/><rect x="157" y="106" width="6" height="10" rx="3"/><rect x="204" y="98" width="5" height="8" rx="2"/><rect x="124" y="136" width="5" height="9" rx="2"/><rect x="140" y="136" width="5" height="9" rx="2"/><rect x="176" y="134" width="5" height="9" rx="2"/><rect x="192" y="134" width="5" height="9" rx="2"/><rect x="229" y="124" width="4" height="7" rx="2"/></g>`],
+  tolkien: ['#4b2b22', '#d98a3d', `<circle cx="200" cy="88" r="74" fill="#ffd98a" opacity=".22"/><circle cx="200" cy="88" r="46" fill="none" stroke="#7d4a12" stroke-width="13"/><circle cx="200" cy="88" r="46" fill="none" stroke="#f2c14f" stroke-width="9"/><path d="M160 66A46 46 0 01214 44" fill="none" stroke="#fff4c9" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 168L52 118 84 144 128 104 176 156 226 120 268 150 322 96 360 134 400 112V240H0z" fill="#7a4028"/><path d="M322 96l-16 16 12 4 8-3 14 6z M128 104l-14 13 12 3 14-2z" fill="#f3d7a8" opacity=".8"/>
+    <path d="M0 194Q110 158 220 188T400 176V240H0z" fill="#3f4a22"/><path d="M0 214Q120 186 250 212T400 204V240H0z" fill="#232e16"/><path d="M196 240q-6-20 14-30t-4-24" fill="none" stroke="#e8c27a" stroke-width="4" opacity=".7"/>`],
+  wiedzmin: ['#1c2626', '#6e7a6a', `<circle cx="200" cy="92" r="58" fill="#c9432f"/><circle cx="200" cy="92" r="74" fill="#c9432f" opacity=".18"/>
+    ${sosny(150, 17, '#3a4a44', 50)}
+    <g transform="translate(200 128)"><g id="mm"><g transform="rotate(32)"><path d="M-4-100L0-112 4-100V36h-8z" fill="#e9eef0"/><path d="M0-112L4-100V36H0z" fill="#94a3a8"/><rect x="-20" y="36" width="40" height="7" rx="3" fill="#d8b45a"/><rect x="-4" y="43" width="8" height="26" fill="#4a2f1c"/><circle cy="73" r="6" fill="#d8b45a"/></g></g><g transform="scale(-1 1) rotate(32)"><path d="M-4-100L0-112 4-100V36h-8z" fill="#b9c3c6"/><path d="M-4-100L0-112V36h-4z" fill="#6f7f85"/><rect x="-20" y="36" width="40" height="7" rx="3" fill="#a9853a"/><rect x="-4" y="43" width="8" height="26" fill="#2f1d11"/><circle cy="73" r="6" fill="#a9853a"/></g></g>
+    ${sosny(212, 13, '#111a18', 30)}`],
+  gothic: ['#101c33', '#3f6a8a', gwiazdy(16, 5) + `<path d="M20 214A180 180 0 01380 214z" fill="#6fc4ff" opacity=".2"/><path d="M20 214A180 180 0 01380 214" fill="none" stroke="#bfe8ff" stroke-width="2.5"/><g fill="none" stroke="#e2f6ff" stroke-width="2" stroke-linejoin="round"><path d="M112 60l22 22-10 8 26 26-8 6 16 22"/><path d="M296 72l-18 16 8 10-24 20"/><path d="M200 34l-8 18 12 6-10 20" opacity=".7"/></g>
+    <path d="M0 200L60 158 110 184 150 150 210 186 262 146 320 184 400 152V240H0z" fill="#22384c"/>
+    <g fill="#0f1a24"><path d="M178 200V136h-5v-9h7v5h7v-5h8v5h7v-5h8v5h7v-5h7v9h-5v64z"/><path d="M0 206h400v34H0z"/>${Array.from({ length: 34 }, (_, i) => `<path d="M${i * 12} 210v-${20 + i % 3 * 4}l5-7 5 7v${20 + i % 3 * 4}z"/>`).join('')}</g><rect x="198" y="150" width="7" height="12" rx="3" fill="#ffb347"/>${ogien(92, 206, .6)}${ogien(306, 206, .6)}`],
+  got: ['#0f2a3a', '#8fb8c8', gwiazdy(20, 8) + `<g fill="none" stroke-linecap="round" opacity=".55"><path d="M-10 60Q90 10 190 52T410 30" stroke="#8ff0cf" stroke-width="12"/><path d="M-10 82Q110 34 210 74T410 54" stroke="#7fc4f0" stroke-width="7"/></g>
+    <path d="M0 96l40-5 30 6 60-8 50 7 70-6 60 8 90-7V206H0z" fill="#d8edf3"/><path d="M0 96l40-5 30 6 60-8 50 7 70-6 60 8 90-7v12l-90 7-60-8-70 6-50-7-60 8-30-6-40 5z" fill="#fff"/><g stroke="#9cc3d1" stroke-width="3" fill="none"><path d="M46 112l-6 40 8 50M118 108l8 46-6 50M196 112l-8 36 6 58M274 112l8 50-8 42M346 108l-6 40 8 56"/></g>
+    <g fill="#35505e"><path d="M176 206v-34h10v-12h28v12h10v34z"/></g><path d="M194 206v-18a6 6 0 0112 0v18z" fill="#ffb347"/>
+    ${sosny(208, 15, '#12303a', 40)}<path d="M0 226q100-14 200 0t200 0v14H0z" fill="#e8f4f7"/>`],
+  sanderson: ['#241a2e', '#a0452c', `<path d="M0 0h400v66q-40 22-84 8t-90 16-96-10-130 14z" fill="#3a2a44"/><path d="M0 0h400v36q-60 18-120 4T150 52 0 48z" fill="#1a1322"/>
+    <path d="M250 60l-26 44h18l-22 50 52-62h-20l22-32z" fill="#bfe9ff"/><path d="M250 60l-26 44h18l-22 50" fill="none" stroke="#fff" stroke-width="2"/>
+    <g fill="#5a2b26"><path d="M0 150h74l10 90H0z M108 136h88l14 104H98z M236 158h70l10 82h-92z M336 140h64v100h-76z"/></g><g fill="#c96a3c"><path d="M0 150h74l2 9H0z M108 136h88l2 10h-92z M236 158h70l1 8h-72z M336 140h64v9h-65z"/></g>
+    <g fill="#170f1c"><path d="M148 136v-20l-10 20-4-2 12-26q2-4 6-4t6 4l8 10 12-6 2 4-15 8-5-5v17z"/><circle cx="152" cy="98" r="6"/><path d="M178 78l3 1-18 58-3-1z"/><path d="M178 60l6 20-9-2z" fill="#dff4ff"/></g>
+    <g fill="#e9d8d0" opacity=".6">${gw(26, 3)}</g>`],
+  mix: ['#0f2a26', '#2f6b56', gwiazdy(26, 2) + `<path d="M0 190L70 120 112 160 160 112 210 164 264 108 318 160 400 116V240H0z" fill="#1b463b"/>
+    <g transform="translate(200 104)"><circle r="66" fill="#0d1f1d" stroke="#d8b45a" stroke-width="5"/><circle r="52" fill="none" stroke="#d8b45a" stroke-width="1.5"/>${[45, 135, 225, 315].map(a => `<path transform="rotate(${a})" d="M0-44L7 0H-7z" fill="#a9853a"/>`).join('')}${[0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><path d="M0-62L10 0H0z" fill="#a9853a"/><path d="M0-62L-10 0H0z" fill="#f2d078"/></g>`).join('')}<circle r="7" fill="#0d1f1d" stroke="#f2d078" stroke-width="3"/></g>
+    ${sosny(206, 15, '#0b1e1b', 36)}`],
+  tiara: ['#2a1238', '#8a3f3a', `<path d="M60 240V110Q60 30 130 8 200 30 200 110 200 30 270 8 340 30 340 110V240z" fill="#1c0d2a"/><path d="M84 240V116Q86 56 130 34q44 22 46 82v124zM224 240V116q2-60 46-82 44 22 46 82v124z" fill="#4b5fa8"/><path d="M84 180q46-30 92 0v60H84zM224 180q46-30 92 0v60h-92z" fill="#27306a"/><g stroke="#1c0d2a" stroke-width="5"><path d="M130 30v210M270 30v210M84 130h92M224 130h92"/></g>
+    ${[[34, 74], [66, 128], [106, 92], [152, 142], [200, 84], [246, 138], [292, 96], [334, 134], [370, 80]].map(([x, y]) => `<g transform="translate(${x} ${y})"><circle cy="-8" r="17" fill="#ffcf6b" opacity=".25"/><rect x="-4" width="8" height="30" rx="2" fill="#f6ead0"/><rect width="4" height="30" fill="#cdb88e"/><path d="M0-16q6 9 0 15-6-6 0-15z" fill="#ffc04d"/></g>`).join('')}
+    <path d="M0 212h400v28H0z" fill="#120818"/><path d="M0 206h400v8H0z" fill="#6b3a2a"/>`],
+  druzyna: ['#2a160c', '#7a4420', `<g stroke="#1c0e07" stroke-width="12"><path d="M0 24h400M70 0v240M330 0v240"/></g><path d="M130 240V72q0-44 70-44t70 44v168z" fill="#4a3a34"/><path d="M152 240V92q0-34 48-34t48 34v148z" fill="#140a06"/>${ogien(200, 134, 2)}<path d="M160 158h80l-6 10h-68z" fill="#3a2012"/>
+    <g transform="translate(35 118)"><path d="M-24-28h48v24q0 26-24 38-24-12-24-38z" fill="#d8b45a"/><path d="M-19-23H0v50q-19-11-19-31z" fill="#8c2f24"/><path d="M19-23H0v50q19-11 19-31z" fill="#b8452f"/></g>
+    <g transform="translate(366 128) rotate(14)"><ellipse cy="26" rx="20" ry="26" fill="#a9692c"/><ellipse cx="-3" cy="26" rx="13" ry="19" fill="#c9843c"/><circle cy="20" r="6" fill="#2a160c"/><rect x="-4" y="-44" width="8" height="48" fill="#5a3216"/><rect x="-7" y="-56" width="14" height="14" rx="3" fill="#3a2012"/></g>
+    <path d="M0 214h140v26H0zM262 214h138v26H262z" fill="#5a3216"/><g fill="#d8b45a"><rect x="86" y="190" width="18" height="24" rx="3"/><rect x="292" y="190" width="18" height="24" rx="3"/></g><path d="M84 190q11-10 22 0zM290 190q11-10 22 0z" fill="#fff6df"/>`],
+  oboz: ['#0f1f2c', '#355f56', gwiazdy(20, 6) + `<path d="M-40 150A260 210 0 01440 150" fill="none" stroke="#9fdcff" stroke-width="3" opacity=".7"/><path d="M100 44l14 16-8 6 16 16M306 40l-12 14 8 6-16 14" fill="none" stroke="#dff5ff" stroke-width="2"/>
+    <path d="M0 124L80 80 140 112 210 70 280 110 340 82 400 108V240H0z" fill="#1a3a3a"/><path d="M0 144q200-26 400 0v96H0z" fill="#122320"/>
+    ${[[96, 140, '#9c2f24'], [186, 128, '#2d6f9c'], [280, 140, '#5a8a3c']].map(([x, y, k]) => `<g transform="translate(${x} ${y})"><path d="M-44 18L-14-32 16 18z" fill="${k}"/><path d="M-14-32L16 18H0z" fill="#000" opacity=".3"/><path d="M-20 18l6-24 7 24z" fill="#0a1210"/><path d="M-14-32v-16l16 6-16 6" fill="${k}" stroke="#e8d6a0" stroke-width="1.5"/></g>${ogien(x + 34, y + 14, .72)}`).join('')}`]
+};
+const scena = id => { const [a, b, s] = SCENY[id]; const g = 'g-' + id + '-' + (scena.n = (scena.n || 0) + 1); return `<svg class="scena" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${g})"/>${s.replace(' id="mm"', '')}</svg>`; };
+
+/* Znaki wyników */
+const ZNAKI = {
+  plomien: 'M50 8C70 30 82 46 78 66 74 84 62 92 50 92 38 92 26 84 22 66 19 52 28 44 34 32 38 40 42 42 44 40 48 30 46 20 50 8z M50 52C42 62 39 68 41 76 43 82 57 82 59 76 61 68 57 62 50 52z',
+  lisc: 'M50 6C78 26 86 54 53 78V94H47V78C14 54 22 26 50 6z M47 34V66L36 54 33 58z M53 34V66L64 54 67 58z',
+  gwiazda: 'M50 4L59 38 90 22 66 47 96 56 63 59 72 92 50 66 28 92 37 59 4 56 34 47 10 22 41 38z',
+  ksiezyc: 'M64 8A44 44 0 1092 68 36 36 0 0164 8z M76 22L80 33 91 34 82 41 85 52 76 45 67 52 70 41 61 34 72 33z',
+  miecz: 'M50 4L57 14V60H76V68H57V84H60V94H40V84H43V68H24V60H43V14z',
+  nuta: 'M36 14L82 6V68A14 11 0 1174 58V28L44 33V78A14 11 0 1136 68z'
+};

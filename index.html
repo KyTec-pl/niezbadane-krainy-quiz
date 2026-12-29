@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Quizy Niezbadanych Krain</title>
+<meta name="claude:search" content="Polska aplikacja z quizami fantasy marki Niezbadane Krainy. Gracz rozwiązuje quizy osobowości i testy wiedzy ze światów takich jak Harry Potter, Śródziemie, Wiedźmin, Gothic i Gra o tron, a potem wyzywa znajomych na pojedynek kodem. Ciemna zieleń, złoto, rysowane krajobrazy i kompas pokazujący wynik.">
+<meta name="description" content="Kim jesteś w świecie fantasy i ile o nim wiesz? Quizy Niezbadanych Krain.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1a1a">
+<link rel="stylesheet" href="fonty.css">
+<style>
+:root{--noc:#0e1a1a;--las:#12332b;--las2:#1b4a3d;--zloto:#e2b64f;--stare:#b1a36c;--krem:#f6eed9;--cichy:#b9c7ba;--dobrze:#3f9d68;--zle:#b23c3f;--tyt:Almendra,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color-scheme:dark;background:var(--noc) radial-gradient(120% 620px at 50% 0,#17443a,#0e1a1a 75%) no-repeat;color:var(--krem);font:17px/1.45 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--tyt);font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--zloto)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--zloto);outline-offset:3px}
+#iskry{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.gora,main,.dol{position:relative;z-index:1;width:100%;margin-inline:auto;padding-inline:max(16px,3vw)}
+.gora{display:flex;align-items:center;justify-content:space-between;max-width:1120px;padding-block:12px}
+.marka{display:flex;align-items:center;gap:10px;font:22px/1 var(--tyt);color:var(--zloto);text-decoration:none;padding:0;min-height:48px}
+.marka img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px var(--zloto)}
+.gora>a{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none}
+main{flex:1;max-width:1120px;padding-bottom:40px}
+main.waski{max-width:600px}
+.wejdz{animation:wejdz .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wejdz{from{opacity:0;transform:translateY(18px)}}
+.guzik{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 26px;border-radius:27px;background:var(--zloto);color:#1c1503;font-weight:700;font-size:19px;text-decoration:none;box-shadow:inset 0 2px 0 #ffe7a8,0 8px 22px #0006;transition:transform .16s,filter .16s}
+.guzik:hover{filter:brightness(1.08);transform:translateY(-2px)}.guzik:active{transform:scale(.97)}
+.guzik.drugi{background:#ffffff14;color:var(--krem);box-shadow:inset 0 0 0 1.5px #e2b64f88}
+.lacze{min-height:44px;padding:6px 14px;color:var(--cichy);text-decoration:underline;text-underline-offset:4px}
+.dol{text-align:center;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));color:var(--cichy);background:#0a1313}
+.dol a{font-weight:700}
+.dol nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
+.dol nav a{min-height:44px;display:flex;align-items:center;color:var(--krem);text-decoration:none;font-weight:400}
+.gra .dol nav,.gra .gora>a{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,56px);align-items:center;padding-block:4px 30px}
+.hero img{width:100%;max-width:400px;display:block;margin:auto}
+.hero h1{font-size:clamp(36px,5.4vw,56px)}
+.hero p{margin:12px 0 22px;color:var(--cichy);font-size:19px;max-width:40ch}
+.rzad{display:flex;flex-wrap:wrap;gap:12px}
+.dzial{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:26px 0 14px}
+.dzial h2{font-size:34px;color:var(--zloto)}.dzial p{color:var(--cichy)}
+.siatka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.karta{position:relative;display:block;width:100%;padding:0;text-align:left;border-radius:24px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 0 0 1.5px #e2b64f70,0 14px 30px #0007;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;isolation:isolate}
+.karta.duza{aspect-ratio:4/3.9}
+.scena{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.karta:hover{transform:translateY(-5px);box-shadow:0 0 0 2.5px var(--zloto),0 22px 40px #0009}.karta:hover .scena{transform:scale(1.06)}.karta:active{transform:scale(.98)}
+.karta .podpis{position:absolute;inset:auto 0 0;padding:56px 18px 15px;background:linear-gradient(#0a151500,#0a1515e8 46%,#0a1515)}
+.karta h3{font-size:clamp(24px,2.7vw,30px)}
+.karta .podpis span{display:block;color:#d9e0d3;font-size:16px;margin-top:3px}
+.karta .rekord{position:absolute;top:12px;right:12px;background:#0a1515e0;color:var(--zloto);font-weight:700;font-size:15px;padding:4px 12px;border-radius:20px}
+.pojedynek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px;align-items:center;margin-top:36px;padding:26px clamp(18px,4vw,40px);border-radius:28px;background:linear-gradient(100deg,#6d2420,#8c3a24);box-shadow:inset 0 0 0 1.5px #ffd98a55}
+.pojedynek h2{font-size:32px}.pojedynek p{margin-top:6px;color:#ffe9d2}
+.pole{display:flex;gap:8px}.pole input,.imie{flex:1;width:100%;min-height:54px;border-radius:27px;border:1.5px solid #ffffff55;background:#0006;padding:0 20px;font-size:17px}
+.pole input::placeholder,.imie::placeholder{color:#ffffffa8}
+.blad{color:#ffd0b8;font-weight:700;min-height:1.4em}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;gap:0;padding-bottom:12px}.hero img{max-width:min(250px,62vw)}.hero p{margin:8px auto 16px;font-size:17px}.hero .rzad{justify-content:center}
+.siatka{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.karta{aspect-ratio:1/1.14;border-radius:20px}.karta .podpis{padding:46px 13px 12px}.karta .podpis span{font-size:15px;line-height:1.25}
+.kimy{grid-template-columns:minmax(0,1fr)}.karta.duza{aspect-ratio:16/8.6}.karta.duza h3{font-size:28px}.pojedynek{grid-template-columns:minmax(0,1fr)}.dzial h2{font-size:31px}}
+
+/* rozgrywka */
+.pasek{display:flex;align-items:center;gap:12px;margin:4px 0 12px;color:var(--cichy)}
+.pasek b{color:var(--krem);font-weight:700}.pasek button{margin-left:auto}
+.szlak{display:flex;gap:5px;margin-bottom:6px}
+.szlak i{flex:1;height:9px;border-radius:5px;background:#ffffff20;transition:background .3s}
+.szlak i.teraz{background:var(--zloto)}.szlak i.d{background:var(--dobrze)}.szlak i.z{background:var(--zle)}.szlak i.b{background:var(--stare)}
+.rywal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px;color:var(--cichy)}
+.rywal .szlak{margin:0}.rywal span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pytanie{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(176px,30vh,250px);display:flex;align-items:flex-end;margin-top:12px;box-shadow:0 0 0 1.5px #e2b64f70,0 14px 30px #0007;isolation:isolate}
+.pytanie::after{content:'';position:absolute;inset:0;background:linear-gradient(#0a151526,#0a1515c9 48%,#0a1515f5)}
+.pytanie h2{position:relative;z-index:1;font-size:clamp(25px,5.6vw,33px);padding:74px 20px 20px;width:100%}
+.lont{height:6px;border-radius:3px;background:#ffffff1c;margin:12px 4px 0;overflow:hidden}.lont i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#b1762c,var(--zloto));transform-origin:left;transition:transform .25s linear}
+.odp{display:grid;gap:10px;margin-top:14px}
+.odp button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:11px 20px;text-align:left;border-radius:20px;background:var(--las);box-shadow:inset 0 0 0 1.5px #3b6f5e;font-size:18px;line-height:1.25;transition:transform .16s,background .2s,box-shadow .2s,opacity .3s}
+.odp button:not(:disabled):hover{background:var(--las2);box-shadow:inset 0 0 0 1.5px var(--zloto)}.odp button:active{transform:scale(.98)}
+.odp button:disabled{cursor:default;opacity:.5}.odp button.d{background:var(--dobrze);box-shadow:none;opacity:1;font-weight:700;color:#fff}.odp button.z{background:var(--zle);box-shadow:none;opacity:1;color:#fff}.odp button.w{background:var(--zloto);color:#1c1503;opacity:1;box-shadow:none}
+.po{margin-top:14px;display:grid;gap:14px;padding:16px 20px;border-radius:20px;background:#ffffff0f}.po strong{color:var(--zloto);font:24px/1.1 var(--tyt)}
+.po .guzik{width:100%}
+
+/* wynik */
+.wynik{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:8px}
+.wynik h1{font-size:clamp(38px,9vw,52px)}.wynik .lead{font-size:19px;max-width:44ch;color:#e4e6d6}
+.tarcza{width:min(300px,76vw)}.igla{transform-origin:150px 150px;animation:igla 1.5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes igla{from{transform:rotate(-150deg)}}
+.herb{width:170px;height:196px;animation:herb .8s cubic-bezier(.2,1.5,.4,1) both}@keyframes herb{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.udzialy{width:100%;display:grid;gap:8px;text-align:left}.udzialy div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:10px;align-items:center}.udzialy i{height:12px;border-radius:6px;display:block;min-width:4px}.udzialy span:last-child{text-align:right}
+.akcje{display:grid;gap:10px;width:100%;margin-top:4px}
+.starcie{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;width:100%;padding:18px;border-radius:24px;background:linear-gradient(100deg,#6d2420,#8c3a24)}
+.starcie b{display:block;font:56px/1 var(--tyt)}.starcie span{overflow-wrap:anywhere}.starcie em{font:26px var(--tyt)}
+.herold{width:100%;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;text-align:left;text-decoration:none;color:var(--krem);padding:12px;border-radius:24px;background:var(--las);box-shadow:inset 0 0 0 1.5px #3b6f5e;transition:transform .2s,box-shadow .2s;margin-top:8px}
+.herold:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--zloto)}
+.herold .obraz{position:relative;height:112px;border-radius:16px;overflow:hidden}.herold small{font-size:15px;color:var(--zloto);font-weight:700}.herold h3{font-size:21px;margin:3px 0 5px}.herold span{text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.imie{background:#0004;border-color:#e2b64f77;text-align:center}
+.kod{width:100%;overflow-wrap:anywhere;font-size:15px;background:#0005;border-radius:14px;padding:12px 14px;user-select:all;text-align:left;white-space:pre-line}
+
+/* okna */
+dialog{border:0;color:var(--krem);background:var(--las);padding:24px;border-radius:28px;width:min(440px,calc(100% - 24px));max-height:92vh;overflow:auto;box-shadow:0 0 0 1.5px var(--zloto),0 30px 80px #000b}
+dialog::backdrop{background:#050b0bcc}dialog[open]{animation:wejdz .4s cubic-bezier(.2,.9,.2,1) both}
+dialog .tresc{display:grid;gap:14px;text-align:center;justify-items:center}dialog h2{font-size:31px}dialog .guzik{width:100%}
+dialog img.gotowy{width:100%;max-width:320px;border-radius:16px}
+.kadr{position:relative;width:min(210px,56vw);aspect-ratio:9/13;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px var(--zloto);display:block;isolation:isolate}
+.kadr::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#0a151500 20%,#0a1515a8)}
+.kadr svg.graj{position:absolute;z-index:1;inset:0;margin:auto;width:76px;height:76px}.kadr img{position:absolute;z-index:1;left:10px;bottom:10px;width:40px;height:40px;border-radius:50%}
+</style>
+</head>
+<body>
+<canvas id="iskry" aria-hidden="true"></canvas>
+<header class="gora">
+  <button class="marka" id="dom" aria-label="Niezbadane Krainy, wróć na start"><img id="znak" alt=""><span>Niezbadane Krainy</span></button>
+  <a id="stronaG" target="_blank" rel="noopener">Wejdź na stronę</a>
+</header>
+<main id="scena" tabindex="-1" style="outline:0"></main>
+<footer class="dol">
+  <nav id="sociale" aria-label="Znajdź nas"></nav>
+  <p>więcej fantasy na <a id="stronaD" target="_blank" rel="noopener">niezbadane-krainy.pl</a></p>
+</footer>
+<dialog id="okno" aria-labelledby="oknoT"><div class="tresc" id="oknoS"></div></dialog>
+
+<script src="marka.js"></script>
+<script src="tresc.js"></script>
+<script src="sceny.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), S = $('#scena'), okno = $('#okno');
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const SWIATY = ['hp', 'tolkien', 'wiedzmin', 'gothic', 'got', 'sanderson'];
+const ILE = 10, SEKUNDY = 25;
+const pamiec = { get: k => { try { return localStorage.getItem('nk-' + k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem('nk-' + k, v) } catch {} } };
+/* linki na stronę dostają znacznik, żeby w Google Analytics było widać ruch z apki */
+const naStrone = (sciezka, skad) => STRONA + (sciezka || '/') + '?utm_source=apka-quizy&utm_medium=' + skad;
+const nazwaTestu = id => id === 'mix' ? 'Wielka mieszanka' : TESTY[id].nazwa;
+const wibruj = ms => { try { navigator.vibrate?.(ms) } catch {} };
+let gra = null, zegar = 0;
+
+$('#znak').src = ZNAK;
+$('#stronaG').href = naStrone('/', 'gora'); $('#stronaD').href = naStrone('/', 'stopka');
+$('#sociale').innerHTML = SOCIALE.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.nazwa}</a>`).join('');
+
+/* ---------- losowanie i kody pojedynków ---------- */
+const los = z => { let a = z >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } };
+const ziarno = t => [...t].reduce((h, c) => Math.imul(h ^ c.charCodeAt(), 16777619), 2166136261);
+const tasuj = (l, r) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] } return l };
+const wylosuj = id => {
+  if (id !== 'mix') return tasuj(TESTY[id].pytania.map((_, i) => [SWIATY.indexOf(id), i]), Math.random).slice(0, ILE);
+  const talie = SWIATY.map((s, u) => tasuj(TESTY[s].pytania.map((_, i) => [u, i]), Math.random));
+  return tasuj(Array.from({ length: ILE }, (_, i) => talie[i % 6][Math.floor(i / 6)]), Math.random);
+};
+const licz = m => { let n = 0; for (; m; m &= m - 1) n++; return n };
+const kodTekst = t => [...new TextEncoder().encode(t)].map(b => b.toString(16).padStart(2, '0')).join('');
+const zakoduj = (g, imie) => ['p', g.id, g.q.map(([u, i]) => u + i.toString(36)).join(''), g.maska.toString(36), kodTekst(imie)].join('-');
+const odkoduj = k => {
+  const m = /p-([a-z]+)-((?:[0-5][0-9a-z]){10})-([0-9a-z]{1,2})-([0-9a-f]*)/.exec(k); if (!m) return null;
+  const id = m[1]; if (id !== 'mix' && !SWIATY.includes(id)) return null;
+  const q = m[2].match(/../g).map(x => [+x[0], parseInt(x[1], 36)]);
+  if (q.some(([u, i]) => !TESTY[SWIATY[u]].pytania[i])) return null;
+  const maska = parseInt(m[3], 36); if (!(maska >= 0 && maska < 1024)) return null;
+  let nazwa = 'Wędrowiec'; try { nazwa = new TextDecoder().decode(new Uint8Array((m[4].match(/../g) || []).map(h => parseInt(h, 16)))).trim().slice(0, 16) || nazwa } catch {}
+  return { id, q, rywal: { nazwa, maska } };
+};
+const adres = () => ADRES_APKI || (/claude|anthropic/.test(location.hostname + document.referrer) || !/^http/.test(location.protocol) ? '' : location.href.split('#')[0]);
+
+/* ---------- ekrany ---------- */
+const pokaz = (html, tryb = '') => { clearInterval(zegar); document.body.className = tryb; S.className = (tryb ? 'waski ' : '') + 'wejdz'; S.innerHTML = html; S.style.animation = 'none'; void S.offsetWidth; S.style.animation = ''; };
+const naGore = () => scrollTo({ top: 0, behavior: 'instant' });
+const idz = h => { if (location.hash.slice(1) === h) trasa(); else location.hash = h };
+
+const start = () => {
+  gra = null;
+  const karta = (id, sc, t, o, duza, rek) => `<button class="karta ${duza ? 'duza' : ''}" data-idz="${id}">${scena(sc)}${rek ? `<span class="rekord">Rekord ${rek}/${ILE}</span>` : ''}<div class="podpis"><h3>${t}</h3><span>${o}</span></div></button>`;
+  pokaz(`<section class="hero"><img src="${LOGO}" alt="Niezbadane Krainy"><div><h1>Siadaj, Wędrowcze. Zadam Ci kilka pytań.</h1><p>Sprawdź, kim byłbyś w świecie fantasy i ile naprawdę o nim wiesz. A potem wyzwij znajomych.</p><div class="rzad"><button class="guzik" data-idz="mix">Losowy test wiedzy</button><a class="guzik drugi" href="#kim">Kim jesteś?</a></div></div></section>
+  <div class="dzial" id="kim"><h2>Kim jesteś?</h2><p>Bez wkuwania. Odpowiadasz zgodnie z prawdą.</p></div>
+  <div class="siatka kimy">${Object.entries(KIM).map(([id, k]) => karta(id, id, k.pytanie, `${k.nazwa}, ${k.pytania.length} pytań`, 1)).join('')}</div>
+  <div class="dzial"><h2>Ile wiesz?</h2><p>${ILE} pytań, ${SEKUNDY} sekund na każde.</p></div>
+  <div class="siatka">${SWIATY.map(id => karta(id === 'gothic' ? 'gothic' : id, id, TESTY[id].nazwa, TESTY[id].opis, 0, pamiec.get('rekord-' + id))).join('')}</div>
+  <section class="pojedynek"><div><h2>Ktoś rzucił Ci wyzwanie?</h2><p>Wklej wiadomość albo kod od znajomego. Dostaniesz te same pytania. A jeśli to Ty chcesz wyzwać, zagraj w dowolny test.</p></div><form id="fkod"><div class="pole"><input id="kod" autocomplete="off" placeholder="Kod pojedynku" aria-label="Kod pojedynku"><button class="guzik">Walcz</button></div><p class="blad" id="blad" role="status"></p></form></section>`);
+  $('#fkod').onsubmit = e => { e.preventDefault(); const m = /p-[a-z]+-[0-9a-z]+-[0-9a-z]+-[0-9a-f]*/.exec($('#kod').value); if (m && odkoduj(m[0])) idz(m[0]); else $('#blad').textContent = 'Ten kod nie działa. Wklej całą wiadomość od znajomego.'; };
+};
+
+const wyzwanie = (d, kod) => {
+  gra = null;
+  pokaz(`<section class="wynik"><div class="pytanie" style="width:100%">${scena(d.id)}<h2>${esc(d.rywal.nazwa)} rzuca Ci wyzwanie</h2></div>
+  <p class="lead">${esc(nazwaTestu(d.id))}. Wynik do pobicia: <b>${licz(d.rywal.maska)} na ${ILE}</b>. Te same pytania, ${SEKUNDY} sekund na każde.</p><div class="akcje"><button class="guzik" id="walcz">Przyjmuję wyzwanie</button><button class="lacze" data-idz="">Może później</button></div></section>`, 'gra');
+  $('#walcz').onclick = () => nowaGra({ typ: 'test', id: d.id, q: d.q, rywal: d.rywal });
+};
+
+const nowaGra = g => { gra = { idx: 0, maska: 0, odp: [], ...g }; naGore(); pytanie() };
+
+const pytanie = () => {
+  const g = gra, test = g.typ === 'test', n = test ? g.q.length : KIM[g.id].pytania.length;
+  const swiat = test ? SWIATY[g.q[g.idx][0]] : g.id;
+  const p = test ? TESTY[swiat].pytania[g.q[g.idx][1]] : KIM[g.id].pytania[g.idx];
+  const kol = tasuj(test ? [1, 2, 3, 4] : p.slice(1).map((_, i) => i + 1), los(ziarno(p[0]) + (test ? ziarno(g.q.join()) : 0)));
+  const szlak = Array.from({ length: n }, (_, i) => `<i class="${i === g.idx ? 'teraz' : i > g.idx ? '' : test ? (g.maska >> i & 1 ? 'd' : 'z') : 'b'}"></i>`).join('');
+  const szlakR = g.rywal && Array.from({ length: n }, (_, i) => `<i class="${i < g.idx ? (g.rywal.maska >> i & 1 ? 'd' : 'z') : ''}"></i>`).join('');
+  pokaz(`<div class="pasek"><b>${test ? nazwaTestu(g.id) : KIM[g.id].nazwa}</b><span>${g.idx + 1} z ${n}</span><button class="lacze" id="wyjdz">Wyjdź</button></div>
+  ${g.rywal ? `<div class="rywal"><span>Ty</span><div class="szlak">${szlak}</div><span>${esc(g.rywal.nazwa)}</span><div class="szlak" id="szlakR">${szlakR}</div></div>` : `<div class="szlak">${szlak}</div>`}
+  <div class="pytanie">${scena(swiat)}<h2 id="tresc">${p[0]}</h2></div>${test ? '<div class="lont" aria-hidden="true"><i></i></div>' : ''}
+  <div class="odp" role="group" aria-labelledby="tresc">${kol.map(k => `<button data-k="${k}">${p[k]}</button>`).join('')}</div><div id="po" aria-live="polite"></div>
+  ${!test && g.idx ? '<div style="text-align:center;margin-top:10px"><button class="lacze" id="cofnij">Poprzednie pytanie</button></div>' : ''}`, 'gra');
+  $('#wyjdz').onclick = () => { oknoPokaz(`<h2 id="oknoT">Porzucasz wyprawę?</h2><p>Dotychczasowe odpowiedzi przepadną.</p><button class="guzik" data-zamknij>Gram dalej</button><button class="lacze" id="tak">Wyjdź na start</button>`); $('#tak').onclick = () => { okno.close(); idz('') } };
+  const guziki = [...S.querySelectorAll('.odp button')];
+  if (!test) {
+    if (g.idx) $('#cofnij').onclick = () => { g.idx--; g.odp.pop(); pytanie() };
+    guziki.forEach(b => b.onclick = () => { guziki.forEach(x => x.disabled = true); b.classList.add('w'); wibruj(12); g.odp[g.idx] = +b.dataset.k - 1; setTimeout(() => { if (gra !== g) return; g.idx++; g.idx < n ? (naGore(), pytanie()) : wynikKim() }, 330) });
+    return;
+  }
+  const t0 = Date.now(), lont = $('.lont i');
+  const rozstrzygnij = b => {
+    clearInterval(zegar); const ok = b?.dataset.k === '1';
+    guziki.forEach(x => { x.disabled = true; if (x.dataset.k === '1') x.classList.add('d') }); if (b && !ok) b.classList.add('z');
+    if (ok) g.maska |= 1 << g.idx; wibruj(ok ? 15 : [30, 40, 30]);
+    S.querySelector('.szlak .teraz').className = ok ? 'd' : 'z';
+    if (g.rywal) $('#szlakR').children[g.idx].className = g.rywal.maska >> g.idx & 1 ? 'd' : 'z';
+    g.idx++; const koniec = g.idx >= n;
+    $('#po').innerHTML = `<div class="po wejdz"><div><strong>${ok ? 'Dobrze!' : b ? 'Pudło' : 'Czas minął'}</strong><p>${p[5]}</p></div><button class="guzik" id="dalej">${koniec ? 'Zobacz wynik' : 'Dalej'}</button></div>`;
+    $('#dalej').onclick = () => { if (koniec) wynikTest(); else { naGore(); pytanie() } };
+    $('#dalej').focus({ preventScroll: true });
+    $('#po').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  guziki.forEach(b => b.onclick = () => rozstrzygnij(b));
+  zegar = setInterval(() => { const r = Math.max(0, 1 - (Date.now() - t0) / 1000 / SEKUNDY); lont.style.transform = `scaleX(${r})`; if (!r) rozstrzygnij(null) }, 250);
+};
+
+const RANGI = [[2, 'Zagubiony w lesie', 'Każda wielka wyprawa zaczyna się od pomylenia drogi.'], [4, 'Giermek', 'Miecz już nosisz. Jeszcze nie swój, ale nosisz.'], [6, 'Wędrowiec', 'Niejedno widziałeś, choć kilka szlaków czeka na odkrycie.'], [8, 'Kronikarz', 'Znasz opowieści, o których inni tylko słyszeli.'], [9, 'Mistrz ksiąg', 'O krok od doskonałości. Ta jedna będzie Ci się śniła.'], [10, 'Arcymag', 'Bezbłędnie. Teraz to Ty zadajesz pytania.']];
+const ranga = w => RANGI.find(r => w <= r[0]);
+
+/* kompas: igła wskazuje wynik na skali 0-10 */
+const kompas = w => { const pkt = (a, r) => { const x = (a - 90) * Math.PI / 180; return [150 + r * Math.cos(x), 150 + r * Math.sin(x)].map(v => v.toFixed(1)).join(' ') }; const kat = i => -150 + i * 30;
+  return `<svg class="tarcza" viewBox="0 0 300 300" role="img" aria-label="Wynik ${w} na ${ILE}"><circle cx="150" cy="150" r="144" fill="#0b1716" stroke="#e2b64f" stroke-width="5"/><circle cx="150" cy="150" r="104" fill="#12332b" stroke="#b1a36c" stroke-width="1.5"/>
+  ${Array.from({ length: 11 }, (_, i) => `<path d="M${pkt(kat(i), 104)}L${pkt(kat(i), 113)}" stroke="#e2b64f" stroke-width="3"/><text x="${pkt(kat(i), 126).split(' ')[0]}" y="${+pkt(kat(i), 126).split(' ')[1] + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="${i === w ? '#ffe08a' : '#b1a36c'}">${i}</text>`).join('')}
+  ${[45, 135, 225, 315].map(a => `<path transform="rotate(${a} 150 150)" d="M150 74L160 150H140z" fill="#1f5546"/>`).join('')}
+  <g class="igla" style="transform:rotate(${kat(w)}deg)"><path d="M150 44L163 150H150z" fill="#a9853a"/><path d="M150 44L137 150H150z" fill="#ffe08a"/><path d="M150 206L141 150h18z" fill="#6d5520"/></g>
+  <circle cx="150" cy="150" r="34" fill="#0b1716" stroke="#e2b64f" stroke-width="3"/><text x="150" y="165" text-anchor="middle" font-size="44" fill="#f6eed9" style="font-family:var(--tyt)">${w}</text></svg>` };
+const herb = r => `<svg class="herb" viewBox="0 0 170 196" aria-hidden="true"><path d="M8 10h154v88q0 62-77 92Q8 160 8 98z" fill="${r.kolor}" stroke="#e2b64f" stroke-width="6" stroke-linejoin="round"/><path d="M85 10h77v88q0 62-77 92z" fill="#0003"/><path transform="translate(35 32)" d="${ZNAKI[r.znak]}" fill="#ffe7a8" fill-rule="evenodd"/></svg>`;
+
+/* autoreklama 1: artykuł dobrany do świata, przy każdym wyniku */
+const herold = sw => { const a = ARTYKULY[sw]; return `<a class="herold" href="${naStrone(a.url, 'wynik')}" target="_blank" rel="noopener"><div class="obraz">${scena(sw)}</div><div><small>Herold ogłasza</small><h3>${a.tytul}</h3><span>Poczytaj więcej na niezbadane-krainy.pl</span></div></a>` };
+
+const wynikTest = () => {
+  const g = gra, w = licz(g.maska), [, tytul, opis] = ranga(w);
+  if (w > +(pamiec.get('rekord-' + g.id) || 0)) pamiec.set('rekord-' + g.id, w);
+  const r = g.rywal && licz(g.rywal.maska), stan = g.rywal && (w > r ? 'Zwycięstwo!' : w < r ? 'Tym razem przegrana' : 'Remis');
+  g.koniec = 1;
+  pokaz(`<section class="wynik">${g.rywal ? `<h1>${stan}</h1><div class="starcie"><div><span>Ty</span><b>${w}</b></div><em>kontra</em><div><span>${esc(g.rywal.nazwa)}</span><b>${r}</b></div></div>` : kompas(w) + `<h1>${tytul}</h1>`}
+  <p class="lead">${g.rywal ? (w > r ? 'Bardowie już stroją instrumenty.' : w < r ? 'Rany się zagoją, a rewanż czeka.' : 'Równi sobie. Ktoś musi to rozstrzygnąć.') : opis}</p>
+  <div class="akcje"><button class="guzik" id="wyzwij">${g.rywal ? 'Odeślij swój wynik' : 'Wyzwij znajomego'}</button><button class="guzik drugi" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="jeszcze">${g.rywal ? 'Nowe pytania' : 'Zagraj jeszcze raz'}</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(g.id)}</section>`, 'gra');
+  naGore();
+  $('#wyzwij').onclick = () => oknoWyzwij(g, w);
+  $('#jeszcze').onclick = () => nowaGra({ typ: 'test', id: g.id, q: wylosuj(g.id) });
+  $('#obrazek').onclick = () => oknoObraz({ tag: 'Test wiedzy: ' + nazwaTestu(g.id), tytul, opis, wynik: w, swiat: g.id });
+  autoreklama(g.id);
+};
+const wynikKim = () => {
+  const g = gra, k = KIM[g.id], ile = k.wyniki.map((_, i) => g.odp.filter(o => o === i).length), max = Math.max(...ile);
+  const i = [...g.odp].reverse().find(o => ile[o] === max), r = k.wyniki[i];
+  g.koniec = 1;
+  pokaz(`<section class="wynik">${herb(r)}<div><p>${k.wynikPrzed}</p><h1>${r.nazwa}</h1></div><p class="lead">${r.opis}</p>
+  <div class="udzialy">${k.wyniki.map((x, j) => [x, ile[j]]).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<div><span>${x.nazwa}</span><i style="width:${n / g.odp.length * 100}%;background:${n === max ? '#e2b64f' : '#5b8a78'}"></i><span>${Math.round(n / g.odp.length * 100)}%</span></div>`).join('')}</div>
+  <div class="akcje"><button class="guzik" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="kumpel">Niech znajomy też sprawdzi</button><button class="guzik drugi" data-idz="${k.swiat}">Test wiedzy: ${nazwaTestu(k.swiat)}</button><button class="lacze" id="jeszcze">Jeszcze raz</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(k.swiat)}</section>`, 'gra');
+  naGore();
+  $('#jeszcze').onclick = () => nowaGra({ typ: 'kim', id: g.id });
+  $('#obrazek').onclick = () => oknoObraz({ tag: k.pytanie, tytul: r.nazwa, opis: r.opis, herb: r, swiat: g.id });
+  $('#kumpel').onclick = () => oknoWyslij('Zaproś znajomego', `${k.pytanie} Mnie wyszło: ${r.nazwa}. A Tobie?\n${adres() ? adres() + '#' + g.id : 'Quizy na ' + STRONA}`);
+  autoreklama(k.swiat);
+};
+
+/* autoreklama 2: co drugi ukończony quiz wjeżdża okno, na zmianę rolka i social */
+const autoreklama = sw => {
+  const n = +(pamiec.get('ukonczone') || 0); pamiec.set('ukonczone', n + 1); if (n % 2) return;
+  const g = gra, nr = n / 2;
+  setTimeout(() => {
+    if (gra !== g || okno.open) return;
+    if (nr % 2 === 0) { const r = ROLKI.find(x => x.swiat === sw) || ROLKI[nr / 2 % ROLKI.length];
+      oknoPokaz(`<h2 id="oknoT">Siadaj, coś Ci opowiem</h2><a class="kadr" href="${r.url}" target="_blank" rel="noopener" aria-label="Obejrzyj rolkę">${scena(r.swiat)}<svg class="graj" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#0a1515cc" stroke="#e2b64f" stroke-width="3"/><path d="M30 23l25 15-25 15z" fill="#e2b64f"/></svg><img src="${ZNAK}" alt=""></a><p>${r.tytul}</p><a class="guzik" href="${r.url}" target="_blank" rel="noopener">Obejrzyj rolkę</a><button class="lacze" data-zamknij>Nie teraz</button>`);
+    } else { const s = SOCIALE[(nr - 1) / 2 % SOCIALE.length];
+      oknoPokaz(`<img src="${ZNAK}" alt="" width="96" height="96" style="border-radius:50%"><h2 id="oknoT">Wędrujemy też na: ${s.nazwa}</h2><p>${s.zacheta}</p><a class="guzik" href="${s.url}" target="_blank" rel="noopener">Dołącz na: ${s.nazwa}</a><button class="lacze" data-zamknij>Nie teraz</button>`); }
+  }, 3200);
+};
+
+/* ---------- okna i udostępnianie ---------- */
+const oknoPokaz = html => { $('#oknoS').innerHTML = html; if (!okno.open) okno.showModal() };
+okno.onclick = e => { if (e.target === okno || e.target.closest('[data-zamknij]')) okno.close() };
+const kopiuj = async (tekst, b) => { try { await navigator.clipboard.writeText(tekst); b.textContent = 'Skopiowane' } catch { const z = document.createRange(); z.selectNodeContents($('.kod')); getSelection().removeAllRanges(); getSelection().addRange(z); b.textContent = 'Zaznaczone, skopiuj ręcznie' } };
+const oknoWyslij = (t, tekst) => {
+  oknoPokaz(`<h2 id="oknoT">${t}</h2><p>Wyślij to przez Messengera, WhatsAppa albo gdzie chcesz.</p><div class="kod"></div><button class="guzik" id="kopia">Kopiuj wiadomość</button><button class="lacze" data-zamknij>Zamknij</button>`);
+  $('.kod').textContent = tekst; const b = $('#kopia');
+  b.onclick = async () => { if (adres() && navigator.share) { try { await navigator.share({ text: tekst }); return } catch (e) { if (e.name === 'AbortError') return } } kopiuj(tekst, b) };
+};
+const oknoWyzwij = (g, w) => {
+  oknoPokaz(`<h2 id="oknoT">${g.rywal ? 'Podpisz swój wynik' : 'Kto rzuca wyzwanie?'}</h2><form id="fi" style="display:grid;gap:12px;width:100%"><input class="imie" id="imie" maxlength="16" placeholder="Twoje imię lub ksywka" aria-label="Twoje imię lub ksywka" autocomplete="nickname"><button class="guzik">Dalej</button></form><button class="lacze" data-zamknij>Zamknij</button>`);
+  $('#imie').value = pamiec.get('imie') || '';
+  $('#fi').onsubmit = e => { e.preventDefault(); const im = $('#imie').value.trim() || 'Wędrowiec'; pamiec.set('imie', im); const kod = zakoduj(g, im), a = adres();
+    const wstep = g.rywal ? `${nazwaTestu(g.id)}: ja ${w}, ${g.rywal.nazwa} ${licz(g.rywal.maska)}. Kto da więcej?` : `Mam ${w}/${ILE} w teście „${nazwaTestu(g.id)}”. Dasz radę więcej?`;
+    oknoWyslij('Wyzwanie gotowe', `${wstep}\n${a ? a + '#' + kod : 'Kod pojedynku: ' + kod}`) };
+};
+
+/* obrazek z wynikiem w stylu postów, 1080×1350 */
+const wczytaj = src => new Promise((ok, zle) => { const i = new Image(); i.onload = () => ok(i); i.onerror = zle; i.src = src });
+const rysuj = async d => {
+  await Promise.all(['60px Almendra', '700 30px "Alegreya Sans"', '400 30px "Alegreya Sans"'].map(f => document.fonts.load(f, 'Aąęłż'))).catch(() => {});
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const tlo = await wczytaj('data:image/svg+xml,' + encodeURIComponent(scena(d.swiat).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="780" ')));
+  x.fillStyle = '#0e1a1a'; x.fillRect(0, 0, 1080, 1350); x.drawImage(tlo, -110, 0, 1300, 780);
+  let gr = x.createLinearGradient(0, 120, 0, 800); gr.addColorStop(0, '#0e1a1a30'); gr.addColorStop(.62, '#0e1a1ab0'); gr.addColorStop(1, '#0e1a1a'); x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350);
+  gr = x.createLinearGradient(0, 780, 0, 1350); gr.addColorStop(0, '#0e1a1a'); gr.addColorStop(1, '#14392f'); x.fillStyle = gr; x.fillRect(0, 779, 1080, 571);
+  x.strokeStyle = '#e2b64f'; x.lineWidth = 4; x.beginPath(); x.roundRect(28, 28, 1024, 1294, 36); x.stroke();
+  x.textAlign = 'center'; x.font = '700 36px "Alegreya Sans"'; const tw = x.measureText(d.tag).width + 72;
+  x.fillStyle = '#12332bf0'; x.beginPath(); x.roundRect(540 - tw / 2, 84, tw, 72, 36); x.fill(); x.lineWidth = 3; x.stroke(); x.fillStyle = '#e2b64f'; x.fillText(d.tag, 540, 132);
+  const gr2 = await wczytaj('data:image/svg+xml,' + encodeURIComponent((d.herb ? herb(d.herb) : kompas(d.wynik)).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" ${d.herb ? 'width="510" height="588"' : 'width="560" height="560"'} `).replace(/class="igla" style="transform:rotate\((-?\d+)deg\)"/, 'transform="rotate($1 150 150)"').replace(/<text x="150"[\s\S]*?<\/text>/, '').replace(/<text /g, '<text font-family="sans-serif" ')));
+  if (d.herb) x.drawImage(gr2, 320, 215, 440, 507); else { x.drawImage(gr2, 270, 200, 540, 540); x.fillStyle = '#f6eed9'; x.font = '84px Almendra'; x.fillText(d.wynik, 540, 498) }
+  let r = 118; do { x.font = `${r}px Almendra`; r -= 4 } while (x.measureText(d.tytul).width > 920); x.fillStyle = '#fff8e6'; x.fillText(d.tytul, 540, 868);
+  x.font = '400 40px "Alegreya Sans"'; x.fillStyle = '#dfe3d2'; let l = '', y = 942; for (const s of d.opis.split(' ')) { if (x.measureText(l + s).width > 860) { x.fillText(l, 540, y); y += 50; l = '' } l += s + ' ' } x.fillText(l, 540, y);
+  const z = await wczytaj(ZNAK); x.drawImage(z, 868, 1140, 140, 140); x.lineWidth = 4; x.beginPath(); x.arc(938, 1210, 71, 0, 7); x.stroke();
+  x.textAlign = 'left'; x.fillStyle = '#f6eed9'; x.font = '400 36px "Alegreya Sans"'; x.fillText('A Tobie co wyjdzie? Quizy i więcej fantasy na', 76, 1208); x.fillStyle = '#e2b64f'; x.font = '700 46px "Alegreya Sans"'; x.fillText('niezbadane-krainy.pl', 76, 1262);
+  return c;
+};
+const oknoObraz = async d => {
+  oknoPokaz(`<h2 id="oknoT">Twój wynik na story</h2><p id="stan">Kronikarz maluje…</p>`);
+  try {
+    const c = await rysuj(d), blob = await new Promise(o => c.toBlob(o, 'image/png'));
+    oknoPokaz(`<h2 id="oknoT">Twój wynik na story</h2><img class="gotowy" alt="Obrazek z wynikiem: ${esc(d.tytul)}" src="${c.toDataURL('image/jpeg', .9)}"><p id="stan">Na telefonie możesz też przytrzymać obrazek, żeby go zapisać.</p><button class="guzik" id="zapisz">Zapisz lub udostępnij</button><button class="lacze" data-zamknij>Zamknij</button>`);
+    $('#zapisz').onclick = async () => {
+      const plik = new File([blob], 'niezbadane-krainy-wynik.png', { type: 'image/png' });
+      if (window.claude?.use) { const dl = await claude.use('downloads'); try { if (!dl) throw 0; await dl.save({ filename: plik.name, data: blob }); $('#stan').textContent = 'Zapisane.' } catch { $('#stan').textContent = 'Przytrzymaj obrazek albo kliknij go prawym przyciskiem, żeby zapisać.' } return }
+      if (navigator.canShare?.({ files: [plik] }) && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ files: [plik] }); return } catch (e) { if (e.name === 'AbortError') return } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = plik.name; a.click();
+    };
+  } catch (e) { console.error(e); oknoPokaz(`<h2 id="oknoT">Nie udało się przygotować obrazka</h2><p>Zrób zrzut ekranu z wynikiem.</p><button class="guzik" data-zamknij>Dobrze</button>`) }
+};
+
+/* ---------- trasy: #tiara, #wiedzmin itd. otwierają quiz od razu, #p-... to pojedynek ---------- */
+const trasa = () => {
+  const h = location.hash.slice(1); if (okno.open) okno.close();
+  if (h === 'kim') { if (!$('#kim')) start(); $('#kim').scrollIntoView(); return }
+  naGore();
+  if (h.startsWith('p-')) { const d = odkoduj(h); if (d) return wyzwanie(d, h) }
+  if (KIM[h]) return nowaGra({ typ: 'kim', id: h });
+  if (h === 'mix' || TESTY[h]) return nowaGra({ typ: 'test', id: h, q: wylosuj(h) });
+  start();
+};
+addEventListener('hashchange', trasa);
+document.addEventListener('click', e => { const b = e.target.closest('[data-idz]'); if (b) idz(b.dataset.idz) });
+$('#dom').onclick = () => gra && !gra.koniec ? $('#wyjdz').click() : idz('');
+
+/* iskry z ogniska */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const c = $('#iskry'), x = c.getContext('2d'); let W, H, ost = 0;
+  const wym = () => { W = c.width = innerWidth; H = c.height = innerHeight }; wym(); addEventListener('resize', wym);
+  const I = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), r: .7 + Math.random() * 1.7, v: .012 + Math.random() * .03, f: Math.random() * 7 }));
+  const klatka = t => { const d = Math.min(.05, (t - ost) / 1000); ost = t; x.clearRect(0, 0, W, H); x.fillStyle = '#ffcf6b';
+    for (const i of I) { i.y -= i.v * d; if (i.y < -.02) { i.y = 1.02; i.x = Math.random() } x.globalAlpha = .25 + .3 * Math.sin(t / 700 + i.f); x.beginPath(); x.arc(i.x * W + Math.sin(t / 1900 + i.f) * 14, i.y * H, i.r, 0, 7); x.fill() } requestAnimationFrame(klatka) };
+  requestAnimationFrame(klatka);
+}
+
+const boot = d => { if (d?.gra && !d.gra.koniec) { gra = d.gra; pytanie() } else trasa() };
+window.claude?.hot?.snapshot?.(() => ({ gra }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
