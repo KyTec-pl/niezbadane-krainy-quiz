@@ -116,12 +116,12 @@ dialog img.gotowy{width:100%;max-width:320px;border-radius:16px}
 <canvas id="iskry" aria-hidden="true"></canvas>
 <header class="gora">
   <button class="marka" id="dom" aria-label="Niezbadane Krainy, wróć na start"><img id="znak" alt=""><span>Niezbadane Krainy</span></button>
-  <a id="stronaG" target="_blank" rel="noopener">Wejdź na stronę</a>
+  <a id="stronaG" data-l="strona" target="_blank" rel="noopener">Wejdź na stronę</a>
 </header>
 <main id="scena" tabindex="-1" style="outline:0"></main>
 <footer class="dol">
   <nav id="sociale" aria-label="Znajdź nas"></nav>
-  <p>więcej fantasy na <a id="stronaD" target="_blank" rel="noopener">niezbadane-krainy.pl</a></p>
+  <p>więcej fantasy na <a id="stronaD" data-l="strona" target="_blank" rel="noopener">niezbadane-krainy.pl</a></p>
 </footer>
 <dialog id="okno" aria-labelledby="oknoT"><div class="tresc" id="oknoS"></div></dialog>
 
@@ -144,13 +144,22 @@ const naStrone = (url, skad) => { url = pewny(url); return url.includes(new URL(
 const nazwaTestu = id => id === 'mix' ? 'Wielka mieszanka' : test(id).nazwa;
 const obrazTestu = id => id === 'mix' ? 'mix' : test(id).obraz;
 const wibruj = ms => { try { navigator.vibrate?.(ms) } catch {} };
+/* Statystyki: same liczniki na dany dzień, bez danych o osobie. Włącza je kokpit (ustawienia.statystyki = id projektu Firebase). */
+const dzis = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-') };
+const nazwaPola = t => t.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 24) || 'x';
+const licz1 = pola => {
+  const p = T?.ustawienia.statystyki; if (PODGLAD || !/^[a-z][a-z0-9-]{4,29}$/.test(p || '')) return;
+  const baza = `projects/${p}/databases/(default)/documents`;
+  fetch(`https://firestore.googleapis.com/v1/${baza}:commit`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ transform: { document: `${baza}/statystyki/${dzis()}`, fieldTransforms: Object.entries(pola).map(([fieldPath, ile]) => ({ fieldPath, increment: { integerValue: String(ile) } })) } }] }) }).catch(() => {});
+};
+const wejscie = () => { const p = { wejscia: 1, [window.Krainy ? 'na_android' : 'na_web']: 1 }, d = dzis(), byl = pamiec.get('dzien'); if (byl !== d) p.gracze = 1; if (!byl && !pamiec.get('ukonczone')) p.nowi = 1; pamiec.set('dzien', d); licz1(p) };
 let gra = null, zegar = 0, chceWyzwac = false;
 
 $('#znak').src = ZNAK;
 const ramka = () => {
   const link = (el, skad) => { el.href = naStrone(U.strona + '/', skad).replace(/&amp;/g, '&') };
   link($('#stronaG'), 'gora'); link($('#stronaD'), 'stopka');
-  $('#sociale').innerHTML = T.sociale.map(s => `<a href="${pewny(s.url)}" target="_blank" rel="noopener">${esc(s.nazwa)}</a>`).join('');
+  $('#sociale').innerHTML = T.sociale.map(s => `<a data-l="social" href="${pewny(s.url)}" target="_blank" rel="noopener">${esc(s.nazwa)}</a>`).join('');
 };
 
 /* ---------- losowanie i kody pojedynków ---------- */
@@ -176,7 +185,9 @@ const odkoduj = k => {
   let nazwa = 'Wędrowiec'; try { nazwa = new TextDecoder().decode(new Uint8Array((m[4].match(/../g) || []).map(h => parseInt(h, 16)))).trim().slice(0, 16) || nazwa } catch {}
   return { id, q, rywal: { nazwa, maska } };
 };
-const adres = () => U.adresApki || (/claude|anthropic/.test(location.hostname + document.referrer) || !/^http/.test(location.protocol) ? '' : location.href.split('#')[0]);
+/* window.Krainy istnieje tylko w aplikacji na Androida */
+const APKA = window.Krainy;
+const adres = () => U.adresApki || APKA?.adres() || (/claude|anthropic/.test(location.hostname + document.referrer) || !/^http/.test(location.protocol) ? '' : location.href.split('#')[0]);
 
 /* ---------- ekrany ---------- */
 const pokaz = (html, tryb = '') => { clearInterval(zegar); document.body.className = tryb; S.className = (tryb ? 'waski ' : '') + 'wejdz'; S.innerHTML = html; S.style.animation = 'none'; void S.offsetWidth; S.style.animation = ''; };
@@ -205,7 +216,7 @@ const wyzwanie = (d, kod) => {
   $('#walcz').onclick = () => nowaGra({ typ: 'test', id: d.id, q: d.q, rywal: d.rywal });
 };
 
-const nowaGra = g => { gra = { idx: 0, maska: 0, odp: [], ...g }; naGore(); pytanie() };
+const nowaGra = g => { gra = { idx: 0, maska: 0, odp: [], ...g }; naGore(); pytanie(); licz1({ ['g_' + g.id]: 1, ...(g.rywal && { przyjete: 1 }) }) };
 
 const pytanie = () => {
   const g = gra, zTestu = g.typ === 'test', k = !zTestu && kimQ(g.id), n = zTestu ? g.q.length : k.pytania.length;
@@ -255,13 +266,13 @@ const kompas = (w, n) => { const pkt = (a, r) => { const x = (a - 90) * Math.PI 
 const herb = r => `<svg class="herb" viewBox="0 0 170 196" aria-hidden="true"><path d="M8 10h154v88q0 62-77 92Q8 160 8 98z" fill="${r.kolor}" stroke="#e2b64f" stroke-width="6" stroke-linejoin="round"/><path d="M85 10h77v88q0 62-77 92z" fill="#0003"/><path transform="translate(35 32)" d="${ZNAKI[r.znak]}" fill="#ffe7a8" fill-rule="evenodd"/></svg>`;
 
 /* autoreklama 1: artykuł dobrany do świata, przy każdym wyniku */
-const herold = (a, obraz) => { if (!a?.tytul || !a.url) a = T.artykul; return a?.tytul ? `<a class="herold" href="${naStrone(a.url, 'wynik')}" target="_blank" rel="noopener"><div class="obraz">${scena(obraz)}</div><div><small>Herold ogłasza</small><h3>${esc(a.tytul)}</h3><span>Poczytaj więcej</span></div></a>` : '' };
+const herold = (a, obraz) => { if (!a?.tytul || !a.url) a = T.artykul; return a?.tytul ? `<a class="herold" data-l="artykul" href="${naStrone(a.url, 'wynik')}" target="_blank" rel="noopener"><div class="obraz">${scena(obraz)}</div><div><small>Herold ogłasza</small><h3>${esc(a.tytul)}</h3><span>Poczytaj więcej</span></div></a>` : '' };
 
 const wynikTest = () => {
   const g = gra, n = g.q.length, w = licz(g.maska), [, tytul, opis] = ranga(w, n), t = g.id === 'mix' ? null : test(g.id);
   if (w > parseInt(pamiec.get('rekord-' + g.id) || 0)) pamiec.set('rekord-' + g.id, w + '/' + n);
   const r = g.rywal && licz(g.rywal.maska), stan = g.rywal && (w > r ? 'Zwycięstwo!' : w < r ? 'Tym razem przegrana' : 'Remis');
-  g.koniec = 1;
+  g.koniec = 1; licz1({ ['u_' + g.id]: 1, ['s_' + g.id]: Math.round(w / n * 100) });
   pokaz(`<section class="wynik">${g.rywal ? `<h1>${stan}</h1><div class="starcie"><div><span>Ty</span><b>${w}</b></div><em>kontra</em><div><span>${esc(g.rywal.nazwa)}</span><b>${r}</b></div></div>` : kompas(w, n) + `<h1>${tytul}</h1>`}
   <p class="lead">${g.rywal ? (w > r ? 'Bardowie już stroją instrumenty.' : w < r ? 'Rany się zagoją, a rewanż czeka.' : 'Równi sobie. Ktoś musi to rozstrzygnąć.') : opis}</p>
   <div class="akcje"><button class="guzik" id="wyzwij">${g.rywal ? 'Odeślij swój wynik' : 'Wyzwij znajomego'}</button><button class="guzik drugi" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="jeszcze">${g.rywal ? 'Nowe pytania' : 'Zagraj jeszcze raz'}</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(t?.artykul, obrazTestu(g.id))}</section>`, 'gra');
@@ -274,7 +285,7 @@ const wynikTest = () => {
 const wynikKim = () => {
   const g = gra, k = kimQ(g.id), t = test(k.test), ile = k.wyniki.map((_, i) => g.odp.filter(o => o === i).length), max = Math.max(...ile);
   const i = [...g.odp].reverse().find(o => ile[o] === max), r = k.wyniki[i];
-  g.koniec = 1;
+  g.koniec = 1; licz1({ ['u_' + g.id]: 1, [`r_${g.id}_${nazwaPola(r.nazwa)}`]: 1 });
   pokaz(`<section class="wynik">${herb(r)}<div><p>${esc(k.wynikPrzed)}</p><h1>${esc(r.nazwa)}</h1></div><p class="lead">${esc(r.opis)}</p>
   <div class="udzialy">${k.wyniki.map((x, j) => [x, ile[j]]).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<div><span>${esc(x.nazwa)}</span><i style="width:${n / g.odp.length * 100}%;background:${n === max ? '#e2b64f' : '#5b8a78'}"></i><span>${Math.round(n / g.odp.length * 100)}%</span></div>`).join('')}</div>
   <div class="akcje"><button class="guzik" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="kumpel">Niech znajomy też sprawdzi</button>${t?.widoczny ? `<button class="guzik drugi" data-idz="${t.id}">Test wiedzy: ${esc(t.nazwa)}</button>` : ''}<button class="lacze" id="jeszcze">Jeszcze raz</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(k.artykul?.url ? k.artykul : t?.artykul, t ? t.obraz : k.obraz)}</section>`, 'gra');
@@ -292,9 +303,9 @@ const autoreklama = sw => {
   setTimeout(() => {
     if (gra !== g || okno.open) return;
     if (!soc.length || (rolki.length && nr % 2 === 0)) { const r = rolki.find(x => x.swiat && x.swiat === sw) || rolki[Math.floor(nr / 2) % rolki.length], url = pewny(r.url);
-      oknoPokaz(`<h2 id="oknoT">Siadaj, coś Ci opowiem</h2><a class="kadr" href="${url}" target="_blank" rel="noopener" aria-label="Obejrzyj rolkę">${scena(test(r.swiat)?.obraz || 'mix')}<svg class="graj" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#0a1515cc" stroke="#e2b64f" stroke-width="3"/><path d="M30 23l25 15-25 15z" fill="#e2b64f"/></svg><img src="${ZNAK}" alt=""></a><p>${esc(r.tytul)}</p><a class="guzik" href="${url}" target="_blank" rel="noopener">Obejrzyj rolkę</a><button class="lacze" data-zamknij>Nie teraz</button>`);
+      oknoPokaz(`<h2 id="oknoT">Siadaj, coś Ci opowiem</h2><a class="kadr" data-l="rolka" href="${url}" target="_blank" rel="noopener" aria-label="Obejrzyj rolkę">${scena(test(r.swiat)?.obraz || 'mix')}<svg class="graj" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#0a1515cc" stroke="#e2b64f" stroke-width="3"/><path d="M30 23l25 15-25 15z" fill="#e2b64f"/></svg><img src="${ZNAK}" alt=""></a><p>${esc(r.tytul)}</p><a class="guzik" data-l="rolka" href="${url}" target="_blank" rel="noopener">Obejrzyj rolkę</a><button class="lacze" data-zamknij>Nie teraz</button>`);
     } else { const s = soc[Math.floor(nr / 2) % soc.length];
-      oknoPokaz(`<img src="${ZNAK}" alt="" width="96" height="96" style="border-radius:50%"><h2 id="oknoT">Wędrujemy też na: ${esc(s.nazwa)}</h2><p>${esc(s.zacheta)}</p><a class="guzik" href="${pewny(s.url)}" target="_blank" rel="noopener">Dołącz na: ${esc(s.nazwa)}</a><button class="lacze" data-zamknij>Nie teraz</button>`); }
+      oknoPokaz(`<img src="${ZNAK}" alt="" width="96" height="96" style="border-radius:50%"><h2 id="oknoT">Wędrujemy też na: ${esc(s.nazwa)}</h2><p>${esc(s.zacheta)}</p><a class="guzik" data-l="social" href="${pewny(s.url)}" target="_blank" rel="noopener">Dołącz na: ${esc(s.nazwa)}</a><button class="lacze" data-zamknij>Nie teraz</button>`); }
   }, 3200);
 };
 
@@ -305,12 +316,13 @@ const kopiuj = async (tekst, b) => { try { await navigator.clipboard.writeText(t
 const oknoWyslij = (t, tekst) => {
   oknoPokaz(`<h2 id="oknoT">${t}</h2><p>Wyślij to przez Messengera, WhatsAppa albo gdzie chcesz.</p><div class="kod"></div><button class="guzik" id="kopia">Kopiuj wiadomość</button><button class="lacze" data-zamknij>Zamknij</button>`);
   $('.kod').textContent = tekst; const b = $('#kopia');
-  b.onclick = async () => { if (adres() && navigator.share) { try { await navigator.share({ text: tekst }); return } catch (e) { if (e.name === 'AbortError') return } } kopiuj(tekst, b) };
+  if (APKA) b.textContent = 'Wyślij';
+  b.onclick = async () => { if (APKA) return APKA.udostepnijTekst(tekst); if (adres() && navigator.share) { try { await navigator.share({ text: tekst }); return } catch (e) { if (e.name === 'AbortError') return } } kopiuj(tekst, b) };
 };
 const oknoWyzwij = (g, w) => {
   oknoPokaz(`<h2 id="oknoT">${g.rywal ? 'Podpisz swój wynik' : 'Kto rzuca wyzwanie?'}</h2><form id="fi" style="display:grid;gap:12px;width:100%"><input class="imie" id="imie" maxlength="16" placeholder="Twoje imię lub ksywka" aria-label="Twoje imię lub ksywka" autocomplete="nickname"><button class="guzik">Dalej</button></form><button class="lacze" data-zamknij>Zamknij</button>`);
   $('#imie').value = pamiec.get('imie') || '';
-  $('#fi').onsubmit = e => { e.preventDefault(); const im = $('#imie').value.trim() || 'Wędrowiec'; pamiec.set('imie', im); const kod = zakoduj(g, im), a = adres();
+  $('#fi').onsubmit = e => { e.preventDefault(); const im = $('#imie').value.trim() || 'Wędrowiec'; pamiec.set('imie', im); licz1({ wyzwania: 1 }); const kod = zakoduj(g, im), a = adres();
     const wstep = g.rywal ? `${nazwaTestu(g.id)}: ja ${w}, ${g.rywal.nazwa} ${licz(g.rywal.maska)}. Kto da więcej?` : `Mam ${w}/${g.q.length} w teście „${nazwaTestu(g.id)}”. Dasz radę więcej?`;
     oknoWyslij('Wyzwanie gotowe', `${wstep}\n${a ? a + '#' + kod : 'Kod pojedynku: ' + kod}`) };
 };
@@ -336,11 +348,13 @@ const rysuj = async d => {
   return c;
 };
 const oknoObraz = async d => {
+  licz1({ obrazki: 1 });
   oknoPokaz(`<h2 id="oknoT">Twój wynik na story</h2><p id="stan">Kronikarz maluje…</p>`);
   try {
     const c = await rysuj(d), blob = await new Promise(o => c.toBlob(o, 'image/png'));
-    oknoPokaz(`<h2 id="oknoT">Twój wynik na story</h2><img class="gotowy" alt="Obrazek z wynikiem: ${esc(d.tytul)}" src="${c.toDataURL('image/jpeg', .9)}"><p id="stan">Na telefonie możesz też przytrzymać obrazek, żeby go zapisać.</p><button class="guzik" id="zapisz">Zapisz lub udostępnij</button><button class="lacze" data-zamknij>Zamknij</button>`);
+    oknoPokaz(`<h2 id="oknoT">Twój wynik na story</h2><img class="gotowy" alt="Obrazek z wynikiem: ${esc(d.tytul)}" src="${c.toDataURL('image/jpeg', .9)}"><p id="stan" ${APKA ? "hidden" : ""}>Na telefonie możesz też przytrzymać obrazek, żeby go zapisać.</p><button class="guzik" id="zapisz">Zapisz lub udostępnij</button><button class="lacze" data-zamknij>Zamknij</button>`);
     $('#zapisz').onclick = async () => {
+      if (APKA) { if (!APKA.udostepnijObraz(c.toDataURL('image/png').split(',')[1])) { $('#stan').hidden = false; $('#stan').textContent = 'Nie udało się przygotować obrazka. Zrób zrzut ekranu.' } return }
       const plik = new File([blob], 'niezbadane-krainy-wynik.png', { type: 'image/png' });
       if (window.claude?.use) { const dl = await claude.use('downloads'); try { if (!dl) throw 0; await dl.save({ filename: plik.name, data: blob }); $('#stan').textContent = 'Zapisane.' } catch { $('#stan').textContent = 'Przytrzymaj obrazek albo kliknij go prawym przyciskiem, żeby zapisać.' } return }
       if (navigator.canShare?.({ files: [plik] }) && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ files: [plik] }); return } catch (e) { if (e.name === 'AbortError') return } }
@@ -359,8 +373,16 @@ const trasa = () => {
   if (h === 'mix' ? jawne(T.testy).length : test(h) && (PODGLAD || test(h).widoczny) && test(h).pytania.length) return nowaGra({ typ: 'test', id: h, q: wylosuj(h) });
   start();
 };
+/* przycisk wstecz na Androidzie: true = obsłużone, false = można zamknąć aplikację */
+window.wstecz = () => {
+  if (!T) return false;
+  if (okno.open) { okno.close(); return true }
+  if (gra && !gra.koniec) { $('#wyjdz').click(); return true }
+  if (gra || !['', 'kim'].includes(location.hash.slice(1))) { idz(''); return true }
+  return false;
+};
 addEventListener('hashchange', () => T && trasa());
-document.addEventListener('click', e => { const b = e.target.closest('[data-idz]'); if (b) chceWyzwac = false; if (b) idz(b.dataset.idz) });
+document.addEventListener('click', e => { const l = e.target.closest('[data-l]'); if (l) licz1({ ['k_' + l.dataset.l]: 1 }); const b = e.target.closest('[data-idz]'); if (b) chceWyzwac = false; if (b) idz(b.dataset.idz) });
 $('#dom').onclick = () => gra && !gra.koniec ? $('#wyjdz').click() : idz('');
 
 /* iskry z ogniska */
@@ -380,7 +402,7 @@ const boot = d => { if (d?.gra && !d.gra.koniec) { gra = d.gra; pytanie() } else
     if (szkic) T = szkic; else { const o = await fetch('tresc.json', { cache: 'no-cache' }); if (!o.ok) throw Error(o.status); T = await o.json() }
     U = T.ustawienia; ILE = Math.min(20, Math.max(3, +U.ilePytan || 10)); SEKUNDY = Math.max(5, +U.sekundy || 25);
   } catch (e) { console.error(e); S.innerHTML = '<section class="wynik"><h1>Herold zgubił zwój</h1><p class="lead">Nie udało się wczytać quizów. Odśwież stronę za chwilę.</p></section>'; return }
-  ramka();
+  ramka(); wejscie();
   if (PODGLAD) document.body.insertAdjacentHTML('afterbegin', '<p style="position:relative;z-index:2;background:#e2b64f;color:#1c1503;text-align:center;font-weight:700;padding:4px">Podgląd szkicu</p>');
   window.claude?.hot?.snapshot?.(() => ({ gra }));
   window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);

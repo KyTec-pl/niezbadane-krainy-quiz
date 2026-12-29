@@ -5,7 +5,7 @@
 <title>Kokpit quizów</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://firestore.googleapis.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonty.css">
 <style>
@@ -34,7 +34,7 @@ main{padding:26px max(16px,3vw) 90px;max-width:1180px;margin:auto;display:grid;g
 .wiersz.ukryty .mini{opacity:.35}
 .tag{display:inline-block;padding:1px 10px;border-radius:12px;font-size:14px;font-weight:700;background:#ffffff18}.tag.on{background:#1f6a45}
 .siat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.cala{grid-column:1/-1}
-.blok{background:var(--las);border-radius:22px;padding:20px;display:grid;gap:16px}
+.blok{align-content:start;background:var(--las);border-radius:22px;padding:20px;display:grid;gap:16px}
 .obrazy{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.obrazy button,.obrazy label{position:relative;height:72px;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;background:#0a1414;font-weight:700;font-size:15px;cursor:pointer}.obrazy .tu{outline:3px solid var(--zloto);outline-offset:2px}.obrazy label:focus-within{outline:3px solid var(--krem)}
 .obrazy input{position:absolute;opacity:0;inset:0;min-height:0!important;cursor:pointer}
 details.p{background:#0f2420;border-radius:16px;border:1.5px solid var(--linia)}details.p[open]{border-color:#b1a36c}
@@ -47,8 +47,15 @@ dialog{border:0;color:var(--krem);background:var(--las);border-radius:24px;paddi
 dialog.tel{width:min(438px,calc(100% - 16px));padding:14px}dialog iframe{width:100%;height:min(740px,74vh);border:0;border-radius:18px;background:var(--noc)}
 dialog ol,dialog ul{margin:0;padding-left:22px;display:grid;gap:6px}
 #tost{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:var(--krem);color:#14211e;border-radius:24px;padding:8px 10px 8px 20px;display:none;gap:12px;align-items:center;font-weight:700;max-width:calc(100% - 24px);box-shadow:0 10px 30px #000a}#tost.on{display:flex}#tost button{background:#14392f;color:var(--krem);border-radius:18px;min-height:40px;padding:4px 16px;font-weight:700}
+.liczby{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.liczby div{background:var(--las);border-radius:20px;padding:16px 18px}.liczby b{display:block;font:40px/1.1 Almendra,Georgia,serif}.liczby small{display:block}
+.okres{display:inline-flex;background:#0a1414;border-radius:23px;padding:3px}.okres button{min-height:42px;padding:4px 16px;border-radius:20px;font-weight:700;color:var(--cichy)}.okres .tu{background:var(--las2);color:var(--krem)}
+#wyk{display:block;width:100%;height:230px;touch-action:pan-y}#wyk text{fill:var(--cichy);font-size:13px}#wyk .tr{fill:transparent}#wyk g:hover .sl,#wyk g:focus .sl{fill:#ffe08a}#wyk g:focus{outline:0}
+.dym{position:absolute;pointer-events:none;background:var(--krem);color:#14211e;border-radius:12px;padding:6px 12px;font-size:15px;white-space:nowrap;transform:translate(-50%,-100%);display:none}
+.tab{overflow-x:auto}.tab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.tab th,.tab td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--linia)}.tab th{color:var(--cichy);font-size:15px;font-weight:400}.tab th:first-child,.tab td:first-child{text-align:left;padding-left:0}
+.pas{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;min-height:30px}.pas i{display:block;height:14px;background:var(--zloto);border-radius:0 4px 4px 0;min-width:2px}.pas span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+pre{margin:0;overflow-x:auto;background:#0a1414;border-radius:14px;padding:14px;font-size:14px;line-height:1.4;user-select:all}
 .uwaga{background:#6d2a20;border-radius:18px;padding:14px 18px}
-@media(max-width:680px){.siat{grid-template-columns:minmax(0,1fr)}.wiersz{grid-template-columns:78px minmax(0,1fr)}.wiersz .rz{grid-column:1/-1}.mini{height:60px}header{gap:6px 8px}header h1{font-size:19px;flex:1}header img{width:36px;height:36px}header .g{padding:6px 13px;font-size:16px}#stan{margin:0;order:5;width:100%}.blok{padding:16px}}
+@media(max-width:680px){.pas{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 5.2em!important;gap:8px}.siat{grid-template-columns:minmax(0,1fr)}.wiersz{grid-template-columns:78px minmax(0,1fr)}.wiersz .rz{grid-column:1/-1}.mini{height:60px}header{gap:6px 8px}header h1{font-size:19px;flex:1}header img{width:36px;height:36px}header .g{padding:6px 13px;font-size:16px}#stan{margin:0;order:5;width:100%}.blok{padding:16px}}
 </style>
 </head>
 <body>
@@ -84,7 +91,7 @@ const api = async (sciezka, opcje = {}) => {
 };
 const zGitHuba = async () => { const f = await api('/contents/tresc.json'); return { sha: f.sha, tekst: f.content ? zB64(f.content) : zB64((await api('/git/blobs/' + f.sha)).content) } };
 
-const uzupelnij = t => { for (const q of [...t.testy, ...t.kim]) q.artykul ??= { tytul: '', url: '' } };
+const uzupelnij = t => { t.ustawienia.statystyki ??= ''; for (const q of [...t.testy, ...t.kim]) q.artykul ??= { tytul: '', url: '' } };
 const wczytaj = async () => {
   sha = null; let blad = '';
   if (klucz()) { try { const f = await zGitHuba(); T = JSON.parse(f.tekst); sha = f.sha } catch (e) { blad = e.message; T = null } }
@@ -167,8 +174,68 @@ const W = {
       <ol style="margin:0;padding-left:22px;display:grid;gap:8px"><li>Zaloguj się na konto <b>${esc(repo().split('/')[0])}</b> i otwórz <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tworzenie klucza na GitHubie</a>.</li><li><b>Token name</b>: np. kokpit. <b>Expiration</b>: wybierz, jak długo ma działać.</li><li><b>Repository access</b>: zaznacz <b>Only select repositories</b> i wybierz <b>${esc(repo().split('/')[1])}</b>.</li><li><b>Permissions</b>: dodaj <b>Contents</b> i ustaw <b>Read and write</b>.</li><li>Kliknij <b>Generate token</b>, skopiuj klucz i wklej go niżej.</li></ol>`}</section>
     <form class="blok" id="fp"><div class="siat"><label class="pole"><span>Repozytorium</span><input id="repo" value="${esc(repo())}" autocomplete="off"></label><label class="pole"><span>${klucz() ? 'Nowy klucz (gdy stary wygaśnie)' : 'Klucz'}</span><input id="klucz" type="password" placeholder="github_pat_…" autocomplete="off"></label></div><label class="przel"><input type="checkbox" id="pam" checked>Zapamiętaj na tym komputerze</label><div class="uwaga">Klucz działa jak hasło do apki. Nie wysyłaj go nikomu i nie wklejaj na cudzym komputerze.</div><div><button class="g zl">Połącz</button></div></form>`
 };
-const ZAK = [['quizy', 'Quizy'], ['promocja', 'Promocja'], ['ustawienia', 'Ustawienia'], ['polaczenie', 'Połączenie']];
-const rysuj = () => { const y = scrollY; $('#menu').innerHTML = ZAK.map(([k, n]) => `<button data-z="${k}" class="${widok.k === k || (k === 'quizy' && widok.k === 'edycja') ? 'tu' : ''}">${n}</button>`).join(''); M.innerHTML = W[widok.k](); scrollTo(0, y); stan() };
+
+/* ---------- statystyki ---------- */
+const REGULY = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /statystyki/{dzien} {
+      allow read: if true;
+      allow create: if dzien.matches('20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]')
+                    && request.resource.data.size() < 600;
+      allow update: if request.resource.data.size() < 600
+                    && request.resource.data.keys().hasAll(resource.data.keys());
+      allow delete: if false;
+    }
+  }
+}`;
+let st = { dni: 30, dane: null, blad: '', id: '' };
+const nazwaPola = t => t.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 24) || 'x';
+const data = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
+const ostatnie = n => Array.from({ length: n }, (_, i) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - (n - 1 - i)); return data(d) });
+const firestore = async (p, metoda, tresc) => {
+  let o; try { o = await fetch(`https://firestore.googleapis.com/v1/projects/${p}/databases/(default)/documents:${metoda}`, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tresc) }) } catch { throw Error('Brak połączenia z Firebase. Sprawdź internet.') }
+  if (!o.ok) throw Error({ 403: 'Baza odmawia dostępu. Sprawdź, czy wkleiłeś reguły i kliknąłeś Publish. Przy nowym projekcie odczekaj też minutę.', 404: 'Nie ma takiej bazy. Sprawdź identyfikator projektu i czy baza Firestore jest utworzona.', 429: 'Darmowy dzienny limit bazy się wyczerpał. Statystyki wrócą jutro.' }[o.status] || 'Firebase zwrócił błąd ' + o.status + '.');
+  return o.json();
+};
+const sciezkaDnia = (p, d) => `projects/${p}/databases/(default)/documents/statystyki/${d}`;
+const pobierzStat = async () => {
+  const p = T.ustawienia.statystyki, n = st.dni; st.blad = '';
+  try { const o = await firestore(p, 'batchGet', { documents: ostatnie(n).map(d => sciezkaDnia(p, d)) }), m = {};
+    for (const x of o) if (x.found) m[x.found.name.split('/').pop()] = Object.fromEntries(Object.entries(x.found.fields || {}).map(([k, v]) => [k, +(v.integerValue ?? v.doubleValue ?? 0) || 0]));
+    if (n !== st.dni) return; st.dane = m; st.id = p } catch (e) { st.dane = {}; st.id = p; st.blad = e.message }
+  if (widok.k === 'statystyki') rysuj();
+};
+const L = n => n.toLocaleString('pl-PL', { maximumFractionDigits: 1 }), proc = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) + '%' : '–';
+const paski = l => { const m = Math.max(1, ...l.map(x => x[1])), s = l.reduce((a, x) => a + x[1], 0); return l.map(([n, w]) => `<div class="pas"><span>${esc(n)}</span><i style="width:${w / m * 100}%"></i><span>${L(w)}${s ? ` (${Math.round(w / s * 100)}%)` : ''}</span></div>`).join('') };
+W.statystyki = () => {
+  const p = T.ustawienia.statystyki;
+  if (!p) return `<section class="blok"><h2>Włącz statystyki</h2><p>Zobaczysz, ile osób gra, które quizy klikają się najlepiej i czy autoreklama działa. Liczniki trafiają do darmowej bazy Firebase, którą zakładasz raz na swoim koncie Google.</p>
+    <ol style="margin:0;padding-left:22px;display:grid;gap:8px"><li>Otwórz <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">konsolę Firebase</a> i utwórz nowy projekt, np. „krainy-quiz”. Google Analytics możesz pominąć.</li><li>W menu znajdź <b>Firestore Database</b> i kliknij <b>Create database</b>. Wybierz wersję <b>Standard</b>, lokalizację w Europie i <b>production mode</b>.</li><li>W bazie otwórz kartę <b>Rules</b>, usuń wszystko, wklej poniższe reguły i kliknij <b>Publish</b>.</li><li>Kliknij koło zębate, <b>Project settings</b>, skopiuj <b>Project ID</b> i wklej go niżej.</li></ol>
+    <pre id="reg">${esc(REGULY)}</pre><div><button class="g" data-a="kopiuj" data-x="${esc(REGULY)}">Kopiuj reguły</button></div></section>
+    <form class="blok" id="fs"><label class="pole"><span>Project ID</span><input id="proj" placeholder="krainy-quiz-12ab3" autocomplete="off"></label><div><button class="g zl">Sprawdź i włącz</button></div></form>`;
+  if (!st.dane || st.id !== p) { pobierzStat(); return '<p class="cichy">Wczytuję statystyki…</p>' }
+  const dni = ostatnie(st.dni), D = dni.map(d => st.dane[d] || {}), sum = k => D.reduce((a, d) => a + (d[k] || 0), 0);
+  const pusto = !D.some(d => d.wejscia), klik = [['Artykuły', 'k_artykul'], ['Rolki', 'k_rolka'], ['Sociale', 'k_social'], ['Strona główna', 'k_strona']].map(([n, k]) => [n, sum(k)]);
+  const q = [...T.testy.map(x => ({ id: x.id, n: x.nazwa, t: 1 })), { id: 'mix', n: 'Wielka mieszanka', t: 1 }, ...T.kim.map(x => ({ id: x.id, n: x.pytanie || x.nazwa, k: x }))].map(x => ({ ...x, g: sum('g_' + x.id), u: sum('u_' + x.id), s: sum('s_' + x.id) })).sort((a, b) => b.g - a.g);
+  const g = q.reduce((a, x) => a + x.g, 0), u = q.reduce((a, x) => a + x.u, 0), kimy = q.filter(x => x.k && x.u);
+  return `<div class="rz"><div class="okres" role="group" aria-label="Okres">${[7, 30, 90].map(n => `<button data-a="okres" data-n="${n}" class="${st.dni === n ? 'tu' : ''}" aria-pressed="${st.dni === n}">${n} dni</button>`).join('')}</div><button class="g pcha" data-a="odswiez">Odśwież</button></div>
+  ${st.blad ? `<div class="uwaga">${esc(st.blad)}</div>` : pusto ? '<div class="uwaga">Jeszcze nic tu nie ma. Opublikuj zmiany, wejdź do apki i zagraj. Aplikacja na Androida liczy od wersji 1.1.</div>' : ''}
+  <div class="liczby"><div><small>Gracze dziennie</small><b>${L(sum('gracze') / Math.max(1, D.length - Math.max(0, D.findIndex(d => d.wejscia))))}</b><small>średnio, nowych: ${L(sum('nowi'))}</small></div><div><small>Ukończone quizy</small><b>${L(u)}</b><small>${proc(u, g)} rozpoczętych</small></div><div><small>Wysłane wyzwania</small><b>${L(sum('wyzwania'))}</b><small>przyjęte: ${L(sum('przyjete'))}</small></div><div><small>Kliknięcia autoreklamy</small><b>${L(klik.reduce((a, x) => a + x[1], 0))}</b><small>obrazki na story: ${L(sum('obrazki'))}</small></div></div>
+  <section class="blok"><h2>Gracze dzień po dniu</h2><div style="position:relative"><svg id="wyk" role="img" aria-label="Liczba graczy w kolejnych dniach"></svg><div class="dym" id="dym"></div></div></section>
+  <section class="blok"><h2>Quizy</h2><div class="tab"><table><thead><tr><th>Quiz</th><th>Rozpoczęte</th><th>Ukończone</th><th>Średni wynik</th></tr></thead><tbody>${q.map(x => `<tr><td>${esc(x.n)}</td><td>${L(x.g)}</td><td>${proc(x.u, x.g)}</td><td>${x.t && x.u ? Math.round(x.s / x.u) + '%' : '–'}</td></tr>`).join('')}</tbody></table></div></section>
+  <div class="siat"><section class="blok"><h2>W co klikają</h2><div>${paski(klik)}</div></section><section class="blok"><h2>Skąd wchodzą</h2><div>${paski([['Aplikacja Android', sum('na_android')], ['Strona', sum('na_web')]])}</div></section>
+  ${kimy.map(x => `<section class="blok"><h2>${esc(x.n)}</h2><div>${paski(x.k.wyniki.map(w => [w.nazwa, sum(`r_${x.id}_${nazwaPola(w.nazwa)}`)]).sort((a, b) => b[1] - a[1]))}</div></section>`).join('')}</div>
+  <div class="rz"><small>Baza: ${esc(p)}. Gracz to jedno urządzenie lub przeglądarka danego dnia. Liczby są orientacyjne i nie zawierają danych o osobach.</small><button class="g cz pcha" data-a="wylaczStat">Wyłącz zliczanie</button></div>`;
+};
+const wykres = () => { const s = $('#wyk'); if (!s) return; const dni = ostatnie(st.dni), w = s.clientWidth, h = 230, l = 34, b = 26, v = dni.map(d => st.dane[d]?.gracze || 0), m0 = Math.max(4, ...v), kr = 10 ** Math.floor(Math.log10(m0 / 4)), krok = Math.max(1, [1, 1.5, 2, 2.5, 3, 4, 5, 10].map(x => x * kr).find(x => Number.isInteger(x) && x * 4 >= m0)), m = krok * 4, sz = (w - l) / dni.length, y = x => 12 + (h - b - 12) * (1 - x / m), et = Math.max(1, Math.ceil(dni.length / Math.max(2, Math.floor((w - l) / 70))));
+  const opis = d => new Date(d + 'T12:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }); s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  s.innerHTML = [0, 1, 2, 3, 4].map(i => `<path d="M${l} ${y(i * krok)}H${w}" stroke="#33594d" stroke-width="1"/><text x="${l - 8}" y="${y(i * krok) + 4}" text-anchor="end">${L(i * krok)}</text>`).join('') + dni.map((d, i) => { const x = l + i * sz, bw = Math.max(1, Math.min(24, sz - 2)), bx = x + (sz - bw) / 2, yy = y(v[i]), r = Math.min(4, bw / 2, y(0) - yy); return `<g data-i="${i}">${v[i] ? `<path class="sl" fill="#e2b64f" d="M${bx} ${y(0)}V${yy + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z"/>` : ''}<rect class="tr" x="${x}" y="0" width="${sz}" height="${h - b}"/>${(dni.length - 1 - i) % et === 0 && x + sz / 2 > l + 14 ? `<text x="${Math.min(w - 22, x + sz / 2)}" y="${h - 6}" text-anchor="middle">${opis(d)}</text>` : ''}</g>` }).join('');
+  const dym = $('#dym'); s.onpointermove = e => { const k = e.target.closest('g'); if (!k) return; const i = +k.dataset.i; dym.style.display = 'block'; dym.textContent = `${opis(dni[i])}: ${L(v[i])}`; dym.style.left = Math.min(w - 60, Math.max(60, l + (i + .5) * sz)) + 'px'; dym.style.top = y(v[i]) - 6 + 'px' }; s.onpointerleave = () => dym.style.display = 'none' };
+addEventListener('resize', () => widok.k === 'statystyki' && wykres());
+
+const ZAK = [['quizy', 'Quizy'], ['statystyki', 'Statystyki'], ['promocja', 'Promocja'], ['ustawienia', 'Ustawienia'], ['polaczenie', 'Połączenie']];
+const rysuj = () => { const y = scrollY; $('#menu').innerHTML = ZAK.map(([k, n]) => `<button data-z="${k}" class="${widok.k === k || (k === 'quizy' && widok.k === 'edycja') ? 'tu' : ''}">${n}</button>`).join(''); M.innerHTML = W[widok.k](); if (widok.k === 'statystyki') wykres(); scrollTo(0, y); stan() };
 const przejdz = w => { widok = w; rysuj(); scrollTo(0, 0) };
 
 /* ---------- okna ---------- */
@@ -181,13 +248,15 @@ const podglad = id => { const d = kopia(T); for (const q of [...d.testy, ...d.ki
   otworz(`<div class="rz"><h2>Podgląd</h2><button class="g pcha" data-zam>Zamknij</button></div><iframe title="Podgląd apki" src="index.html?podglad=${Date.now()}${id ? '#' + id : ''}"></iframe>`, 'tel') };
 
 /* ---------- publikacja ---------- */
-const publikuj = async nadpisz => {
+const publikuj = async (nadpisz, zUkrytymi) => {
   if (!klucz()) { przejdz({ k: 'polaczenie' }); return tost('Najpierw połącz kokpit z GitHubem') }
   const b = wszystkieBledy(); if (b.length) return powiedz('Jeszcze chwila', `<p>Popraw to przed publikacją albo ukryj niegotowy quiz:</p><ul>${b.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${b.length > 12 ? `<p>I jeszcze ${b.length - 12}.</p>` : ''}`);
+  const stare = JSON.parse(baza), ukryte = ['kim', 'testy'].flatMap(t => T[t].filter(q => !q.widoczny && !bledyQuizu(q, t).length && JSON.stringify(q) !== JSON.stringify(stare[t].find(x => x.id === q.id))));
+  if (ukryte.length && !zUkrytymi) { otworz(`<h2>Pokazać w apce?</h2><p>${ukryte.length > 1 ? 'Te quizy są gotowe, ale ukryte' : 'Ten quiz jest gotowy, ale ukryty'}, więc nikt ${ukryte.length > 1 ? 'ich' : 'go'} nie zobaczy:</p><ul>${ukryte.map(q => `<li>${esc(q.nazwa)}</li>`).join('')}</ul><div class="rz"><button class="g zl" id="pok">Pokaż i opublikuj</button><button class="g" id="ukr">Zostaw ukryte i opublikuj</button><button class="g" data-zam>Anuluj</button></div>`); $('#pok').onclick = () => { okno.close(); ukryte.forEach(q => q.widoczny = true); rysuj(); publikuj(nadpisz, true) }; $('#ukr').onclick = () => { okno.close(); publikuj(nadpisz, true) }; return }
   zajety = true; stan(); $('#stan').textContent = 'Publikuję…';
   try {
     const teraz = await zGitHuba();
-    if (sha && teraz.sha !== sha && !nadpisz) { zajety = false; stan(); otworz('<h2>Ktoś zmienił quizy w międzyczasie</h2><p>Na GitHubie jest nowsza wersja niż ta, od której zacząłeś. Możesz ją nadpisać swoją albo wczytać i stracić swoje zmiany.</p><div class="rz"><button class="g cz" id="nad">Nadpisz moją wersją</button><button class="g" id="wcz">Wczytaj nowszą</button><button class="g zl" data-zam>Anuluj</button></div>'); $('#nad').onclick = () => { okno.close(); publikuj(true) }; $('#wcz').onclick = () => { okno.close(); mag.set('szkic', null); wczytaj() }; return }
+    if (sha && teraz.sha !== sha && !nadpisz) { zajety = false; stan(); otworz('<h2>Ktoś zmienił quizy w międzyczasie</h2><p>Na GitHubie jest nowsza wersja niż ta, od której zacząłeś. Możesz ją nadpisać swoją albo wczytać i stracić swoje zmiany.</p><div class="rz"><button class="g cz" id="nad">Nadpisz moją wersją</button><button class="g" id="wcz">Wczytaj nowszą</button><button class="g zl" data-zam>Anuluj</button></div>'); $('#nad').onclick = () => { okno.close(); publikuj(true, zUkrytymi) }; $('#wcz').onclick = () => { okno.close(); mag.set('szkic', null); wczytaj() }; return }
     const uzyte = new Set([...T.testy, ...T.kim].map(q => q.obraz));
     for (const [s, d] of Object.entries(obrazki)) { if (!uzyte.has(s)) continue; let f = null; try { f = (await api('/contents/' + s)).sha } catch (e) { if (e.kod !== 404) throw e } if (!f) await api('/contents/' + s, { method: 'PUT', body: JSON.stringify({ message: 'Kokpit: nowa ilustracja', content: d.split(',')[1] }) }) }
     const nowa = kopia(T); nowa.zmieniono = new Date().toISOString();
@@ -195,10 +264,10 @@ const publikuj = async nadpisz => {
     /* zmiany wpisane w trakcie wysyłania zostają jako nieopublikowane */
     const wTrakcie = JSON.stringify({ ...T, zmieniono: '' }) !== JSON.stringify({ ...nowa, zmieniono: '' });
     T.zmieniono = nowa.zmieniono; baza = JSON.stringify(nowa); sha = o.content.sha; if (!wTrakcie) T = nowa;
-    zajety = false; stan(); tost('Zapisane. Apka odświeży się za minutę lub dwie.'); czekajNaZywo(nowa.zmieniono);
+    zajety = false; stan(); tost('Zapisane. Za minutę lub dwie dam znać, że jest na żywo.'); czekajNaZywo(nowa.zmieniono);
   } catch (e) { zajety = false; stan(); powiedz('Nie udało się opublikować', `<p>${esc(e.message)}</p><p>Twoje zmiany są bezpieczne w tej przeglądarce.</p>`) }
 };
-const czekajNaZywo = async z => { for (let i = 0; i < 30; i++) { await new Promise(r => setTimeout(r, 10000)); try { if ((await (await fetch('tresc.json?' + Date.now(), { cache: 'no-store' })).json()).zmieniono === z) return tost('Zmiany są już widoczne w apce') } catch {} } };
+const czekajNaZywo = async z => { for (let i = 0; i < 30; i++) { await new Promise(r => setTimeout(r, 10000)); try { if ((await (await fetch('tresc.json?' + Date.now(), { cache: 'no-store' })).json()).zmieniono === z) return tost('Zmiany są na stronie. W aplikacji pojawią się po jej ponownym uruchomieniu.', 'Dobrze') } catch {} } };
 
 /* ---------- akcje ---------- */
 const nowyKim = n => ({ id: slug(n), nazwa: n, pytanie: '', obraz: 'mix', widoczny: false, test: '', wynikPrzed: 'Twój wynik to', artykul: { tytul: '', url: '' }, wyniki: ['plomien', 'lisc', 'gwiazda', 'ksiezyc'].map((z, i) => ({ nazwa: '', znak: z, kolor: ['#a3262a', '#b98a1d', '#27508c', '#1f7048'][i], opis: '' })), pytania: [{ p: '', o: ['', '', '', ''] }] });
@@ -226,6 +295,8 @@ const A = {
   dodajRolke: () => zmien(() => T.rolki.unshift({ tytul: '', url: '', swiat: '' })), dodajSocial: () => zmien(() => T.sociale.push({ nazwa: '', url: '', zacheta: '' })),
   usunZ: d => zmien(() => T[d.l].splice(+d.i, 1), 'Usunięto'),
   pobierz: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], { type: 'application/json' })); a.download = 'quizy-kopia.json'; a.click() },
+  okres: d => { st.dni = +d.n; st.dane = null; rysuj() }, odswiez: () => { st.dane = null; rysuj() },
+  wylaczStat: () => zmien(() => T.ustawienia.statystyki = '', 'Zliczanie wyłączone. Opublikuj, żeby zadziałało w apce'),
   sprawdz: async (_, b) => { b.disabled = true; try { await zGitHuba(); tost('Połączenie działa') } catch (e) { powiedz('Coś nie gra', `<p>${esc(e.message)}</p>`) } b.disabled = false },
   rozlacz: () => { mag.set('klucz', null); mag.set('klucz', null, sessionStorage); sha = null; rysuj(); tost('Odłączono. Klucz usunięty z tej przeglądarki.') }
 };
@@ -238,7 +309,10 @@ M.addEventListener('change', async e => { const t = e.target;
   if (t.id === 'plik' && t.files[0]) { try { const b = await createImageBitmap(t.files[0]), c = document.createElement('canvas'); c.width = 960; c.height = 640; const m = Math.max(960 / b.width, 640 / b.height); c.getContext('2d').drawImage(b, 480 - b.width * m / 2, 320 - b.height * m / 2, b.width * m, b.height * m); let u = c.toDataURL('image/webp', .8); const typ = u.startsWith('data:image/webp') ? 'webp' : 'jpg'; if (typ === 'jpg') u = c.toDataURL('image/jpeg', .8); const s = `obrazy/${T[widok.t][widok.i].id}-${Date.now().toString(36)}.${typ}`; obrazki[s] = u; A.obraz({ o: s }) } catch { powiedz('Nie mogę otworzyć tego obrazka', '<p>Spróbuj z plikiem JPG albo PNG.</p>') } }
   if (t.id === 'import' && t.files[0]) { try { const n = JSON.parse(await t.files[0].text()); if (!Array.isArray(n.testy) || !Array.isArray(n.kim) || !n.ustawienia || !Array.isArray(n.rolki) || !Array.isArray(n.sociale) || !n.artykul) throw 0; uzupelnij(n); zmien(() => T = n, 'Wczytano kopię') } catch { powiedz('To nie jest kopia quizów', '<p>Wybierz plik pobrany przyciskiem „Pobierz kopię”.</p>') } t.value = '' } });
 M.addEventListener('toggle', e => { if (e.target.open && e.target.dataset.n) widok.otw = +e.target.dataset.n }, true);
-M.addEventListener('submit', async e => { e.preventDefault(); if (e.target.id !== 'fp') return; const r = $('#repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), k = $('#klucz').value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(r)) return tost('Repozytorium wpisz jako konto/nazwa');
+M.addEventListener('submit', async e => { e.preventDefault();
+  if (e.target.id === 'fs') { const p = $('#proj').value.trim(), b = e.target.querySelector('button'); if (!/^[a-z][a-z0-9-]{4,29}$/.test(p)) return tost('Project ID to małe litery, cyfry i myślniki'); b.disabled = true;
+    try { const s = sciezkaDnia(p, data(new Date())); await firestore(p, 'commit', { writes: [{ transform: { document: s, fieldTransforms: [{ fieldPath: 'proba', increment: { integerValue: '1' } }] } }] }); await firestore(p, 'batchGet', { documents: [s] }); st.dane = null; T.ustawienia.statystyki = p; rysuj(); powiedz('Baza działa', '<p>Kliknij teraz <b>Opublikuj</b>, żeby apka zaczęła liczyć.</p>') } catch (x) { b.disabled = false; powiedz('Jeszcze nie działa', `<p>${esc(x.message)}</p>`) } return }
+  if (e.target.id !== 'fp') return; const r = $('#repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), k = $('#klucz').value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(r)) return tost('Repozytorium wpisz jako konto/nazwa');
   if (!k && !klucz()) return tost('Wklej klucz'); const przed = [mag.get('repo'), mag.get('klucz'), mag.get('klucz', sessionStorage)];
   mag.set('repo', r); if (k) { mag.set('klucz', null); mag.set('klucz', null, sessionStorage); mag.set('klucz', k, $('#pam').checked ? localStorage : sessionStorage) }
   try { await zGitHuba(); widok = { k: 'quizy' }; await wczytaj(); tost('Połączono') } catch (x) { mag.set('repo', przed[0]); mag.set('klucz', przed[1]); mag.set('klucz', przed[2], sessionStorage); powiedz('Nie udało się połączyć', `<p>${esc(x.message)}</p>`) } });
