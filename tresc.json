@@ -1,6 +1,6 @@
 {
  "wersja": 2,
- "zmieniono": "2026-12-29T19:57:33.734Z",
+ "zmieniono": "2026-12-29T19:59:19.205Z",
  "ustawienia": {
   "strona": "https://www.niezbadane-krainy.pl",
   "adresApki": "",
@@ -365,7 +365,7 @@
    "id": "hp",
    "nazwa": "Harry Potter",
    "opis": "Od peronu po Zakazany Las",
-   "obraz": "wiedzmin",
+   "obraz": "hp",
    "widoczny": true,
    "artykul": {
     "tytul": "Harry Potter HBO: dlaczego nowy serial pozytywnie mnie zaskoczył?",
