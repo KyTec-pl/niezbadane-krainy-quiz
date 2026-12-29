@@ -1,6 +1,6 @@
 {
  "wersja": 2,
- "zmieniono": "2026-12-29T19:38:52.019Z",
+ "zmieniono": "2026-12-29T19:52:23.879Z",
  "ustawienia": {
   "strona": "https://www.niezbadane-krainy.pl",
   "adresApki": "",
@@ -9,7 +9,8 @@
   "ilePytan": 10,
   "sekundy": 25,
   "oknoCo": 2,
-  "mieszanka": true
+  "mieszanka": true,
+  "statystyki": "krainy-quiz"
  },
  "artykul": {
   "tytul": "8 nadchodzących gier fantasy, na które warto czekać",
