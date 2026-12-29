@@ -1,6 +1,6 @@
 {
  "wersja": 2,
- "zmieniono": "2026-12-29T19:34:01.249Z",
+ "zmieniono": "2026-12-29T19:38:52.019Z",
  "ustawienia": {
   "strona": "https://www.niezbadane-krainy.pl",
   "adresApki": "",
@@ -1235,7 +1235,7 @@
    "nazwa": "Test",
    "opis": "test",
    "obraz": "mix",
-   "widoczny": false,
+   "widoczny": true,
    "artykul": {
     "tytul": "",
     "url": ""
@@ -1245,10 +1245,10 @@
      "id": "glc",
      "p": "test 1",
      "o": [
-      "tak",
-      "nie",
-      "nie",
-      "nie"
+      "tak1",
+      "nie1.1",
+      "nie1.2",
+      "nie1.3"
      ],
      "c": ""
     },
@@ -1256,10 +1256,10 @@
      "id": "ftj",
      "p": "test 2",
      "o": [
-      "tak",
-      "nie",
-      "nie",
-      "nie"
+      "tak2",
+      "nie2.1",
+      "nie2.2",
+      "nie2.3"
      ],
      "c": ""
     },
@@ -1267,10 +1267,10 @@
      "id": "pnk",
      "p": "test 3",
      "o": [
-      "tak ",
-      "nie",
-      "nie",
-      "nie"
+      "tak 3",
+      "nie3.1",
+      "nie3.2",
+      "nie3.3"
      ],
      "c": ""
     }
