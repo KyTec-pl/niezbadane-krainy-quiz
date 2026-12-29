@@ -1,6 +1,6 @@
 {
  "wersja": 2,
- "zmieniono": "",
+ "zmieniono": "2026-12-29T19:34:01.249Z",
  "ustawienia": {
   "strona": "https://www.niezbadane-krainy.pl",
   "adresApki": "",
@@ -157,7 +157,11 @@
       "Znajomości, które się przydadzą"
      ]
     }
-   ]
+   ],
+   "artykul": {
+    "tytul": "",
+    "url": ""
+   }
   },
   {
    "id": "druzyna",
@@ -257,7 +261,11 @@
       "Piosenką, którą znają wszyscy"
      ]
     }
-   ]
+   ],
+   "artykul": {
+    "tytul": "",
+    "url": ""
+   }
   },
   {
    "id": "oboz",
@@ -344,7 +352,11 @@
       "Przy mnie każdy się uspokaja"
      ]
     }
-   ]
+   ],
+   "artykul": {
+    "tytul": "",
+    "url": ""
+   }
   }
  ],
  "testy": [
@@ -1215,6 +1227,52 @@
       "W jeździe konnej"
      ],
      "c": "Jej szkicownik jest pełen stworzeń i roślin Rosharu."
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "nazwa": "Test",
+   "opis": "test",
+   "obraz": "mix",
+   "widoczny": false,
+   "artykul": {
+    "tytul": "",
+    "url": ""
+   },
+   "pytania": [
+    {
+     "id": "glc",
+     "p": "test 1",
+     "o": [
+      "tak",
+      "nie",
+      "nie",
+      "nie"
+     ],
+     "c": ""
+    },
+    {
+     "id": "ftj",
+     "p": "test 2",
+     "o": [
+      "tak",
+      "nie",
+      "nie",
+      "nie"
+     ],
+     "c": ""
+    },
+    {
+     "id": "pnk",
+     "p": "test 3",
+     "o": [
+      "tak ",
+      "nie",
+      "nie",
+      "nie"
+     ],
+     "c": ""
     }
    ]
   }
