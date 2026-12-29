@@ -50,7 +50,7 @@ main.waski{max-width:600px}
 .siatka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .karta{position:relative;display:block;width:100%;padding:0;text-align:left;border-radius:24px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 0 0 1.5px #e2b64f70,0 14px 30px #0007;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;isolation:isolate}
 .karta.duza{aspect-ratio:4/3.9}
-.scena{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.scena{object-fit:cover;position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .karta:hover{transform:translateY(-5px);box-shadow:0 0 0 2.5px var(--zloto),0 22px 40px #0009}.karta:hover .scena{transform:scale(1.06)}.karta:active{transform:scale(.98)}
 .karta .podpis{position:absolute;inset:auto 0 0;padding:56px 18px 15px;background:linear-gradient(#0a151500,#0a1515e8 46%,#0a1515)}
 .karta h3{font-size:clamp(24px,2.7vw,30px)}
@@ -60,6 +60,8 @@ main.waski{max-width:600px}
 .pojedynek h2{font-size:32px}.pojedynek p{margin-top:6px;color:#ffe9d2}
 .pole{display:flex;gap:8px}.pole input,.imie{flex:1;width:100%;min-height:54px;border-radius:27px;border:1.5px solid #ffffff55;background:#0006;padding:0 20px;font-size:17px}
 .pole input::placeholder,.imie::placeholder{color:#ffffffa8}
+.pojedynek details{margin-top:8px;text-align:center}.pojedynek summary{min-height:44px;line-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}.pojedynek summary::-webkit-details-marker{display:none}
+.wybor{display:grid;gap:8px;width:100%}.wybor button{min-height:52px;border-radius:18px;background:var(--noc);box-shadow:inset 0 0 0 1.5px #3b6f5e;font-size:18px}.wybor button:hover{box-shadow:inset 0 0 0 2px var(--zloto)}
 .blad{color:#ffd0b8;font-weight:700;min-height:1.4em}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;gap:0;padding-bottom:12px}.hero img{max-width:min(250px,62vw)}.hero p{margin:8px auto 16px;font-size:17px}.hero .rzad{justify-content:center}
 .siatka{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.karta{aspect-ratio:1/1.14;border-radius:20px}.karta .podpis{padding:46px 13px 12px}.karta .podpis span{font-size:15px;line-height:1.25}
@@ -124,47 +126,57 @@ dialog img.gotowy{width:100%;max-width:320px;border-radius:16px}
 <dialog id="okno" aria-labelledby="oknoT"><div class="tresc" id="oknoS"></div></dialog>
 
 <script src="marka.js"></script>
-<script src="tresc.js"></script>
 <script src="sceny.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), S = $('#scena'), okno = $('#okno');
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
-const SWIATY = ['hp', 'tolkien', 'wiedzmin', 'gothic', 'got', 'sanderson'];
-const ILE = 10, SEKUNDY = 25;
-const pamiec = { get: k => { try { return localStorage.getItem('nk-' + k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem('nk-' + k, v) } catch {} } };
+/* Cała treść jest w tresc.json, zmienia ją kokpit.html. */
+const PODGLAD = new URLSearchParams(location.search).has('podglad');
+let T, U, ILE, SEKUNDY;
+const test = id => T.testy.find(t => t.id === id), kimQ = id => T.kim.find(k => k.id === id);
+const jawne = l => l.filter(x => x.widoczny);
+const pytPo = id => { for (const t of T.testy) { const p = t.pytania.find(p => p.id === id); if (p) return { t, p } } };
+const pewny = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
+const pamiec = { get: k => { if (PODGLAD) return null; try { return localStorage.getItem('nk-' + k) } catch { return null } }, set: (k, v) => { if (PODGLAD) return; try { localStorage.setItem('nk-' + k, v) } catch {} } };
 /* linki na stronę dostają znacznik, żeby w Google Analytics było widać ruch z apki */
-const naStrone = (sciezka, skad) => STRONA + (sciezka || '/') + '?utm_source=apka-quizy&utm_medium=' + skad;
-const nazwaTestu = id => id === 'mix' ? 'Wielka mieszanka' : TESTY[id].nazwa;
+const naStrone = (url, skad) => { url = pewny(url); return url.includes(new URL(U.strona).hostname.replace(/^www\./, '')) ? url + (url.includes('?') ? '&amp;' : '?') + 'utm_source=apka-quizy&amp;utm_medium=' + skad : url };
+const nazwaTestu = id => id === 'mix' ? 'Wielka mieszanka' : test(id).nazwa;
+const obrazTestu = id => id === 'mix' ? 'mix' : test(id).obraz;
 const wibruj = ms => { try { navigator.vibrate?.(ms) } catch {} };
-let gra = null, zegar = 0;
+let gra = null, zegar = 0, chceWyzwac = false;
 
 $('#znak').src = ZNAK;
-$('#stronaG').href = naStrone('/', 'gora'); $('#stronaD').href = naStrone('/', 'stopka');
-$('#sociale').innerHTML = SOCIALE.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.nazwa}</a>`).join('');
+const ramka = () => {
+  const link = (el, skad) => { el.href = naStrone(U.strona + '/', skad).replace(/&amp;/g, '&') };
+  link($('#stronaG'), 'gora'); link($('#stronaD'), 'stopka');
+  $('#sociale').innerHTML = T.sociale.map(s => `<a href="${pewny(s.url)}" target="_blank" rel="noopener">${esc(s.nazwa)}</a>`).join('');
+};
 
 /* ---------- losowanie i kody pojedynków ---------- */
 const los = z => { let a = z >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } };
 const ziarno = t => [...t].reduce((h, c) => Math.imul(h ^ c.charCodeAt(), 16777619), 2166136261);
 const tasuj = (l, r) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] } return l };
 const wylosuj = id => {
-  if (id !== 'mix') return tasuj(TESTY[id].pytania.map((_, i) => [SWIATY.indexOf(id), i]), Math.random).slice(0, ILE);
-  const talie = SWIATY.map((s, u) => tasuj(TESTY[s].pytania.map((_, i) => [u, i]), Math.random));
-  return tasuj(Array.from({ length: ILE }, (_, i) => talie[i % 6][Math.floor(i / 6)]), Math.random);
+  if (id !== 'mix') return tasuj(test(id).pytania.map(p => p.id), Math.random).slice(0, ILE);
+  const talie = tasuj(jawne(T.testy), Math.random).map(t => tasuj(t.pytania.map(p => p.id), Math.random)), q = [];
+  for (let i = 0; q.length < ILE && talie.some(t => t.length); i++) { const x = talie[i % talie.length].pop(); if (x) q.push(x) }
+  return tasuj(q, Math.random);
 };
 const licz = m => { let n = 0; for (; m; m &= m - 1) n++; return n };
 const kodTekst = t => [...new TextEncoder().encode(t)].map(b => b.toString(16).padStart(2, '0')).join('');
-const zakoduj = (g, imie) => ['p', g.id, g.q.map(([u, i]) => u + i.toString(36)).join(''), g.maska.toString(36), kodTekst(imie)].join('-');
+const zakoduj = (g, imie) => ['p', g.id, g.q.join(''), g.maska.toString(36), kodTekst(imie)].join('-');
 const odkoduj = k => {
-  const m = /p-([a-z]+)-((?:[0-5][0-9a-z]){10})-([0-9a-z]{1,2})-([0-9a-f]*)/.exec(k); if (!m) return null;
-  const id = m[1]; if (id !== 'mix' && !SWIATY.includes(id)) return null;
-  const q = m[2].match(/../g).map(x => [+x[0], parseInt(x[1], 36)]);
-  if (q.some(([u, i]) => !TESTY[SWIATY[u]].pytania[i])) return null;
-  const maska = parseInt(m[3], 36); if (!(maska >= 0 && maska < 1024)) return null;
+  const m = /p-([a-z0-9]+)-([0-9a-z]+)-([0-9a-z]{1,5})-([0-9a-f]*)/.exec(k); if (!m) return null;
+  const id = m[1]; if (id !== 'mix' && !test(id)) return null;
+  let q = m[2].match(/.{3}/g) || [];
+  if (m[2].length === 20 && !q.every(pytPo)) q = m[2].match(/../g).map(x => 'q' + x); /* kody z pierwszej wersji */
+  if (!q.length || q.length > 20 || !q.every(pytPo)) return null;
+  const maska = parseInt(m[3], 36); if (!(maska >= 0 && maska < 2 ** q.length)) return null;
   let nazwa = 'Wędrowiec'; try { nazwa = new TextDecoder().decode(new Uint8Array((m[4].match(/../g) || []).map(h => parseInt(h, 16)))).trim().slice(0, 16) || nazwa } catch {}
   return { id, q, rywal: { nazwa, maska } };
 };
-const adres = () => ADRES_APKI || (/claude|anthropic/.test(location.hostname + document.referrer) || !/^http/.test(location.protocol) ? '' : location.href.split('#')[0]);
+const adres = () => U.adresApki || (/claude|anthropic/.test(location.hostname + document.referrer) || !/^http/.test(location.protocol) ? '' : location.href.split('#')[0]);
 
 /* ---------- ekrany ---------- */
 const pokaz = (html, tryb = '') => { clearInterval(zegar); document.body.className = tryb; S.className = (tryb ? 'waski ' : '') + 'wejdz'; S.innerHTML = html; S.style.animation = 'none'; void S.offsetWidth; S.style.animation = ''; };
@@ -172,54 +184,56 @@ const naGore = () => scrollTo({ top: 0, behavior: 'instant' });
 const idz = h => { if (location.hash.slice(1) === h) trasa(); else location.hash = h };
 
 const start = () => {
-  gra = null;
-  const karta = (id, sc, t, o, duza, rek) => `<button class="karta ${duza ? 'duza' : ''}" data-idz="${id}">${scena(sc)}${rek ? `<span class="rekord">Rekord ${rek}/${ILE}</span>` : ''}<div class="podpis"><h3>${t}</h3><span>${o}</span></div></button>`;
-  pokaz(`<section class="hero"><img src="${LOGO}" alt="Niezbadane Krainy"><div><h1>Siadaj, Wędrowcze. Zadam Ci kilka pytań.</h1><p>Sprawdź, kim byłbyś w świecie fantasy i ile naprawdę o nim wiesz. A potem wyzwij znajomych.</p><div class="rzad"><button class="guzik" data-idz="mix">Losowy test wiedzy</button><a class="guzik drugi" href="#kim">Kim jesteś?</a></div></div></section>
-  <div class="dzial" id="kim"><h2>Kim jesteś?</h2><p>Bez wkuwania. Odpowiadasz zgodnie z prawdą.</p></div>
-  <div class="siatka kimy">${Object.entries(KIM).map(([id, k]) => karta(id, id, k.pytanie, `${k.nazwa}, ${k.pytania.length} pytań`, 1)).join('')}</div>
-  <div class="dzial"><h2>Ile wiesz?</h2><p>${ILE} pytań, ${SEKUNDY} sekund na każde.</p></div>
-  <div class="siatka">${SWIATY.map(id => karta(id === 'gothic' ? 'gothic' : id, id, TESTY[id].nazwa, TESTY[id].opis, 0, pamiec.get('rekord-' + id))).join('')}</div>
-  <section class="pojedynek"><div><h2>Ktoś rzucił Ci wyzwanie?</h2><p>Wklej wiadomość albo kod od znajomego. Dostaniesz te same pytania. A jeśli to Ty chcesz wyzwać, zagraj w dowolny test.</p></div><form id="fkod"><div class="pole"><input id="kod" autocomplete="off" placeholder="Kod pojedynku" aria-label="Kod pojedynku"><button class="guzik">Walcz</button></div><p class="blad" id="blad" role="status"></p></form></section>`);
-  $('#fkod').onsubmit = e => { e.preventDefault(); const m = /p-[a-z]+-[0-9a-z]+-[0-9a-z]+-[0-9a-f]*/.exec($('#kod').value); if (m && odkoduj(m[0])) idz(m[0]); else $('#blad').textContent = 'Ten kod nie działa. Wklej całą wiadomość od znajomego.'; };
+  gra = null; chceWyzwac = false;
+  const karta = (id, sc, t, o, duza, rek) => `<button class="karta ${duza ? 'duza' : ''}" data-idz="${id}">${scena(sc)}${rek ? `<span class="rekord">Rekord ${rek}</span>` : ''}<div class="podpis"><h3>${esc(t)}</h3><span>${esc(o)}</span></div></button>`;
+  const kimy = jawne(T.kim), testy = jawne(T.testy);
+  pokaz(`<section class="hero"><img src="${LOGO}" alt="Niezbadane Krainy"><div><h1>${esc(U.naglowek)}</h1><p>${esc(U.podtytul)}</p><div class="rzad">${U.mieszanka && testy.length ? '<button class="guzik" data-idz="mix">Losowy test wiedzy</button>' : ''}${kimy.length ? '<a class="guzik drugi" href="#kim">Kim jesteś?</a>' : ''}</div></div></section>
+  ${kimy.length ? `<div class="dzial" id="kim"><h2>Kim jesteś?</h2><p>Bez wkuwania. Odpowiadasz zgodnie z prawdą.</p></div>
+  <div class="siatka kimy">${kimy.map(k => karta(k.id, k.obraz, k.pytanie, `${k.nazwa}, pytań: ${k.pytania.length}`, 1)).join('')}</div>` : ''}
+  ${testy.length ? `<div class="dzial"><h2>Ile wiesz?</h2><p>Pytań: ${ILE}, na każde ${SEKUNDY} sekund.</p></div>
+  <div class="siatka">${testy.map(t => karta(t.id, t.obraz, t.nazwa, t.opis, 0, pamiec.get('rekord-' + t.id))).join('')}</div>
+  <section class="pojedynek"><div><h2>Kto wie więcej: Ty czy znajomy?</h2><p>Zagraj w test, a potem wyślij link. Znajomy dostanie te same pytania i Twój wynik do pobicia.</p></div><div><button class="guzik" id="wybierz" style="width:100%">Wyzwij znajomego</button><details><summary>Mam kod pojedynku</summary><form id="fkod"><div class="pole"><input id="kod" autocomplete="off" placeholder="Wklej wiadomość" aria-label="Wiadomość lub kod od znajomego"><button class="guzik">Walcz</button></div><p class="blad" id="blad" role="status"></p></form></details></div></section>` : ''}`);
+  if (!testy.length) return;
+  $('#wybierz').onclick = () => { oknoPokaz(`<h2 id="oknoT">W czym się bijecie?</h2><div class="wybor">${U.mieszanka ? '<button data-w="mix">Wielka mieszanka</button>' : ''}${testy.map(t => `<button data-w="${t.id}">${esc(t.nazwa)}</button>`).join('')}</div><button class="lacze" data-zamknij>Zamknij</button>`); okno.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { okno.close(); idz(b.dataset.w); chceWyzwac = true }) };
+  $('#fkod').onsubmit = e => { e.preventDefault(); const m = /p-[a-z0-9]+-[0-9a-z]+-[0-9a-z]+-[0-9a-f]*/.exec($('#kod').value); if (m && odkoduj(m[0])) idz(m[0]); else $('#blad').textContent = 'Ten kod nie działa. Wklej całą wiadomość od znajomego.' };
 };
 
 const wyzwanie = (d, kod) => {
   gra = null;
-  pokaz(`<section class="wynik"><div class="pytanie" style="width:100%">${scena(d.id)}<h2>${esc(d.rywal.nazwa)} rzuca Ci wyzwanie</h2></div>
-  <p class="lead">${esc(nazwaTestu(d.id))}. Wynik do pobicia: <b>${licz(d.rywal.maska)} na ${ILE}</b>. Te same pytania, ${SEKUNDY} sekund na każde.</p><div class="akcje"><button class="guzik" id="walcz">Przyjmuję wyzwanie</button><button class="lacze" data-idz="">Może później</button></div></section>`, 'gra');
+  pokaz(`<section class="wynik"><div class="pytanie" style="width:100%">${scena(obrazTestu(d.id))}<h2>${esc(d.rywal.nazwa)} rzuca Ci wyzwanie</h2></div>
+  <p class="lead">${esc(nazwaTestu(d.id))}. Wynik do pobicia: <b>${licz(d.rywal.maska)} na ${d.q.length}</b>. Te same pytania, ${SEKUNDY} sekund na każde.</p><div class="akcje"><button class="guzik" id="walcz">Przyjmuję wyzwanie</button><button class="lacze" data-idz="">Może później</button></div></section>`, 'gra');
   $('#walcz').onclick = () => nowaGra({ typ: 'test', id: d.id, q: d.q, rywal: d.rywal });
 };
 
 const nowaGra = g => { gra = { idx: 0, maska: 0, odp: [], ...g }; naGore(); pytanie() };
 
 const pytanie = () => {
-  const g = gra, test = g.typ === 'test', n = test ? g.q.length : KIM[g.id].pytania.length;
-  const swiat = test ? SWIATY[g.q[g.idx][0]] : g.id;
-  const p = test ? TESTY[swiat].pytania[g.q[g.idx][1]] : KIM[g.id].pytania[g.idx];
-  const kol = tasuj(test ? [1, 2, 3, 4] : p.slice(1).map((_, i) => i + 1), los(ziarno(p[0]) + (test ? ziarno(g.q.join()) : 0)));
-  const szlak = Array.from({ length: n }, (_, i) => `<i class="${i === g.idx ? 'teraz' : i > g.idx ? '' : test ? (g.maska >> i & 1 ? 'd' : 'z') : 'b'}"></i>`).join('');
+  const g = gra, zTestu = g.typ === 'test', k = !zTestu && kimQ(g.id), n = zTestu ? g.q.length : k.pytania.length;
+  const x = zTestu ? pytPo(g.q[g.idx]) : { p: k.pytania[g.idx] }, p = x.p, obraz = zTestu ? x.t.obraz : k.obraz;
+  const kol = tasuj(p.o.map((_, i) => i), los(ziarno(p.p) + (zTestu ? ziarno(g.q.join()) : 0)));
+  const szlak = Array.from({ length: n }, (_, i) => `<i class="${i === g.idx ? 'teraz' : i > g.idx ? '' : zTestu ? (g.maska >> i & 1 ? 'd' : 'z') : 'b'}"></i>`).join('');
   const szlakR = g.rywal && Array.from({ length: n }, (_, i) => `<i class="${i < g.idx ? (g.rywal.maska >> i & 1 ? 'd' : 'z') : ''}"></i>`).join('');
-  pokaz(`<div class="pasek"><b>${test ? nazwaTestu(g.id) : KIM[g.id].nazwa}</b><span>${g.idx + 1} z ${n}</span><button class="lacze" id="wyjdz">Wyjdź</button></div>
+  pokaz(`<div class="pasek"><b>${zTestu ? esc(nazwaTestu(g.id)) : esc(k.nazwa)}</b><span>${g.idx + 1} z ${n}</span><button class="lacze" id="wyjdz">Wyjdź</button></div>
   ${g.rywal ? `<div class="rywal"><span>Ty</span><div class="szlak">${szlak}</div><span>${esc(g.rywal.nazwa)}</span><div class="szlak" id="szlakR">${szlakR}</div></div>` : `<div class="szlak">${szlak}</div>`}
-  <div class="pytanie">${scena(swiat)}<h2 id="tresc">${p[0]}</h2></div>${test ? '<div class="lont" aria-hidden="true"><i></i></div>' : ''}
-  <div class="odp" role="group" aria-labelledby="tresc">${kol.map(k => `<button data-k="${k}">${p[k]}</button>`).join('')}</div><div id="po" aria-live="polite"></div>
-  ${!test && g.idx ? '<div style="text-align:center;margin-top:10px"><button class="lacze" id="cofnij">Poprzednie pytanie</button></div>' : ''}`, 'gra');
+  <div class="pytanie">${scena(obraz)}<h2 id="tresc">${esc(p.p)}</h2></div>${zTestu ? '<div class="lont" aria-hidden="true"><i></i></div>' : ''}
+  <div class="odp" role="group" aria-labelledby="tresc">${kol.map(i => `<button data-k="${i}">${esc(p.o[i])}</button>`).join('')}</div><div id="po" aria-live="polite"></div>
+  ${!zTestu && g.idx ? '<div style="text-align:center;margin-top:10px"><button class="lacze" id="cofnij">Poprzednie pytanie</button></div>' : ''}`, 'gra');
   $('#wyjdz').onclick = () => { oknoPokaz(`<h2 id="oknoT">Porzucasz wyprawę?</h2><p>Dotychczasowe odpowiedzi przepadną.</p><button class="guzik" data-zamknij>Gram dalej</button><button class="lacze" id="tak">Wyjdź na start</button>`); $('#tak').onclick = () => { okno.close(); idz('') } };
   const guziki = [...S.querySelectorAll('.odp button')];
-  if (!test) {
+  if (!zTestu) {
     if (g.idx) $('#cofnij').onclick = () => { g.idx--; g.odp.pop(); pytanie() };
-    guziki.forEach(b => b.onclick = () => { guziki.forEach(x => x.disabled = true); b.classList.add('w'); wibruj(12); g.odp[g.idx] = +b.dataset.k - 1; setTimeout(() => { if (gra !== g) return; g.idx++; g.idx < n ? (naGore(), pytanie()) : wynikKim() }, 330) });
+    guziki.forEach(b => b.onclick = () => { guziki.forEach(x => x.disabled = true); b.classList.add('w'); wibruj(12); g.odp[g.idx] = +b.dataset.k; setTimeout(() => { if (gra !== g) return; g.idx++; g.idx < n ? (naGore(), pytanie()) : wynikKim() }, 330) });
     return;
   }
   const t0 = Date.now(), lont = $('.lont i');
   const rozstrzygnij = b => {
-    clearInterval(zegar); const ok = b?.dataset.k === '1';
-    guziki.forEach(x => { x.disabled = true; if (x.dataset.k === '1') x.classList.add('d') }); if (b && !ok) b.classList.add('z');
+    clearInterval(zegar); const ok = b?.dataset.k === '0';
+    guziki.forEach(x => { x.disabled = true; if (x.dataset.k === '0') x.classList.add('d') }); if (b && !ok) b.classList.add('z');
     if (ok) g.maska |= 1 << g.idx; wibruj(ok ? 15 : [30, 40, 30]);
     S.querySelector('.szlak .teraz').className = ok ? 'd' : 'z';
     if (g.rywal) $('#szlakR').children[g.idx].className = g.rywal.maska >> g.idx & 1 ? 'd' : 'z';
     g.idx++; const koniec = g.idx >= n;
-    $('#po').innerHTML = `<div class="po wejdz"><div><strong>${ok ? 'Dobrze!' : b ? 'Pudło' : 'Czas minął'}</strong><p>${p[5]}</p></div><button class="guzik" id="dalej">${koniec ? 'Zobacz wynik' : 'Dalej'}</button></div>`;
+    $('#po').innerHTML = `<div class="po wejdz"><div><strong>${ok ? 'Dobrze!' : b ? 'Pudło' : 'Czas minął'}</strong><p>${esc(p.c)}</p></div><button class="guzik" id="dalej">${koniec ? 'Zobacz wynik' : 'Dalej'}</button></div>`;
     $('#dalej').onclick = () => { if (koniec) wynikTest(); else { naGore(); pytanie() } };
     $('#dalej').focus({ preventScroll: true });
     $('#po').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -229,58 +243,58 @@ const pytanie = () => {
 };
 
 const RANGI = [[2, 'Zagubiony w lesie', 'Każda wielka wyprawa zaczyna się od pomylenia drogi.'], [4, 'Giermek', 'Miecz już nosisz. Jeszcze nie swój, ale nosisz.'], [6, 'Wędrowiec', 'Niejedno widziałeś, choć kilka szlaków czeka na odkrycie.'], [8, 'Kronikarz', 'Znasz opowieści, o których inni tylko słyszeli.'], [9, 'Mistrz ksiąg', 'O krok od doskonałości. Ta jedna będzie Ci się śniła.'], [10, 'Arcymag', 'Bezbłędnie. Teraz to Ty zadajesz pytania.']];
-const ranga = w => RANGI.find(r => w <= r[0]);
+const ranga = (w, n) => RANGI.find(r => (w === n ? 10 : Math.min(9, Math.round(w / n * 10))) <= r[0]);
 
 /* kompas: igła wskazuje wynik na skali 0-10 */
-const kompas = w => { const pkt = (a, r) => { const x = (a - 90) * Math.PI / 180; return [150 + r * Math.cos(x), 150 + r * Math.sin(x)].map(v => v.toFixed(1)).join(' ') }; const kat = i => -150 + i * 30;
-  return `<svg class="tarcza" viewBox="0 0 300 300" role="img" aria-label="Wynik ${w} na ${ILE}"><circle cx="150" cy="150" r="144" fill="#0b1716" stroke="#e2b64f" stroke-width="5"/><circle cx="150" cy="150" r="104" fill="#12332b" stroke="#b1a36c" stroke-width="1.5"/>
-  ${Array.from({ length: 11 }, (_, i) => `<path d="M${pkt(kat(i), 104)}L${pkt(kat(i), 113)}" stroke="#e2b64f" stroke-width="3"/><text x="${pkt(kat(i), 126).split(' ')[0]}" y="${+pkt(kat(i), 126).split(' ')[1] + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="${i === w ? '#ffe08a' : '#b1a36c'}">${i}</text>`).join('')}
+const kompas = (w, n) => { const pkt = (a, r) => { const x = (a - 90) * Math.PI / 180; return [150 + r * Math.cos(x), 150 + r * Math.sin(x)].map(v => v.toFixed(1)).join(' ') }; const kat = i => -150 + i * 300 / n;
+  return `<svg class="tarcza" viewBox="0 0 300 300" role="img" aria-label="Wynik ${w} na ${n}"><circle cx="150" cy="150" r="144" fill="#0b1716" stroke="#e2b64f" stroke-width="5"/><circle cx="150" cy="150" r="104" fill="#12332b" stroke="#b1a36c" stroke-width="1.5"/>
+  ${Array.from({ length: n + 1 }, (_, i) => `<path d="M${pkt(kat(i), 104)}L${pkt(kat(i), 113)}" stroke="#e2b64f" stroke-width="3"/><text x="${pkt(kat(i), 126).split(' ')[0]}" y="${+pkt(kat(i), 126).split(' ')[1] + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="${i === w ? '#ffe08a' : '#b1a36c'}">${i}</text>`).join('')}
   ${[45, 135, 225, 315].map(a => `<path transform="rotate(${a} 150 150)" d="M150 74L160 150H140z" fill="#1f5546"/>`).join('')}
   <g class="igla" style="transform:rotate(${kat(w)}deg)"><path d="M150 44L163 150H150z" fill="#a9853a"/><path d="M150 44L137 150H150z" fill="#ffe08a"/><path d="M150 206L141 150h18z" fill="#6d5520"/></g>
   <circle cx="150" cy="150" r="34" fill="#0b1716" stroke="#e2b64f" stroke-width="3"/><text x="150" y="165" text-anchor="middle" font-size="44" fill="#f6eed9" style="font-family:var(--tyt)">${w}</text></svg>` };
 const herb = r => `<svg class="herb" viewBox="0 0 170 196" aria-hidden="true"><path d="M8 10h154v88q0 62-77 92Q8 160 8 98z" fill="${r.kolor}" stroke="#e2b64f" stroke-width="6" stroke-linejoin="round"/><path d="M85 10h77v88q0 62-77 92z" fill="#0003"/><path transform="translate(35 32)" d="${ZNAKI[r.znak]}" fill="#ffe7a8" fill-rule="evenodd"/></svg>`;
 
 /* autoreklama 1: artykuł dobrany do świata, przy każdym wyniku */
-const herold = sw => { const a = ARTYKULY[sw]; return `<a class="herold" href="${naStrone(a.url, 'wynik')}" target="_blank" rel="noopener"><div class="obraz">${scena(sw)}</div><div><small>Herold ogłasza</small><h3>${a.tytul}</h3><span>Poczytaj więcej na niezbadane-krainy.pl</span></div></a>` };
+const herold = (a, obraz) => { if (!a?.tytul || !a.url) a = T.artykul; return a?.tytul ? `<a class="herold" href="${naStrone(a.url, 'wynik')}" target="_blank" rel="noopener"><div class="obraz">${scena(obraz)}</div><div><small>Herold ogłasza</small><h3>${esc(a.tytul)}</h3><span>Poczytaj więcej</span></div></a>` : '' };
 
 const wynikTest = () => {
-  const g = gra, w = licz(g.maska), [, tytul, opis] = ranga(w);
-  if (w > +(pamiec.get('rekord-' + g.id) || 0)) pamiec.set('rekord-' + g.id, w);
+  const g = gra, n = g.q.length, w = licz(g.maska), [, tytul, opis] = ranga(w, n), t = g.id === 'mix' ? null : test(g.id);
+  if (w > parseInt(pamiec.get('rekord-' + g.id) || 0)) pamiec.set('rekord-' + g.id, w + '/' + n);
   const r = g.rywal && licz(g.rywal.maska), stan = g.rywal && (w > r ? 'Zwycięstwo!' : w < r ? 'Tym razem przegrana' : 'Remis');
   g.koniec = 1;
-  pokaz(`<section class="wynik">${g.rywal ? `<h1>${stan}</h1><div class="starcie"><div><span>Ty</span><b>${w}</b></div><em>kontra</em><div><span>${esc(g.rywal.nazwa)}</span><b>${r}</b></div></div>` : kompas(w) + `<h1>${tytul}</h1>`}
+  pokaz(`<section class="wynik">${g.rywal ? `<h1>${stan}</h1><div class="starcie"><div><span>Ty</span><b>${w}</b></div><em>kontra</em><div><span>${esc(g.rywal.nazwa)}</span><b>${r}</b></div></div>` : kompas(w, n) + `<h1>${tytul}</h1>`}
   <p class="lead">${g.rywal ? (w > r ? 'Bardowie już stroją instrumenty.' : w < r ? 'Rany się zagoją, a rewanż czeka.' : 'Równi sobie. Ktoś musi to rozstrzygnąć.') : opis}</p>
-  <div class="akcje"><button class="guzik" id="wyzwij">${g.rywal ? 'Odeślij swój wynik' : 'Wyzwij znajomego'}</button><button class="guzik drugi" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="jeszcze">${g.rywal ? 'Nowe pytania' : 'Zagraj jeszcze raz'}</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(g.id)}</section>`, 'gra');
+  <div class="akcje"><button class="guzik" id="wyzwij">${g.rywal ? 'Odeślij swój wynik' : 'Wyzwij znajomego'}</button><button class="guzik drugi" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="jeszcze">${g.rywal ? 'Nowe pytania' : 'Zagraj jeszcze raz'}</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(t?.artykul, obrazTestu(g.id))}</section>`, 'gra');
   naGore();
   $('#wyzwij').onclick = () => oknoWyzwij(g, w);
   $('#jeszcze').onclick = () => nowaGra({ typ: 'test', id: g.id, q: wylosuj(g.id) });
-  $('#obrazek').onclick = () => oknoObraz({ tag: 'Test wiedzy: ' + nazwaTestu(g.id), tytul, opis, wynik: w, swiat: g.id });
-  autoreklama(g.id);
+  $('#obrazek').onclick = () => oknoObraz({ tag: 'Test wiedzy: ' + nazwaTestu(g.id), tytul, opis, wynik: w, n, obraz: obrazTestu(g.id) });
+  if (chceWyzwac && !g.rywal) { chceWyzwac = false; setTimeout(() => gra === g && oknoWyzwij(g, w), 1700) } else autoreklama(g.id);
 };
 const wynikKim = () => {
-  const g = gra, k = KIM[g.id], ile = k.wyniki.map((_, i) => g.odp.filter(o => o === i).length), max = Math.max(...ile);
+  const g = gra, k = kimQ(g.id), t = test(k.test), ile = k.wyniki.map((_, i) => g.odp.filter(o => o === i).length), max = Math.max(...ile);
   const i = [...g.odp].reverse().find(o => ile[o] === max), r = k.wyniki[i];
   g.koniec = 1;
-  pokaz(`<section class="wynik">${herb(r)}<div><p>${k.wynikPrzed}</p><h1>${r.nazwa}</h1></div><p class="lead">${r.opis}</p>
-  <div class="udzialy">${k.wyniki.map((x, j) => [x, ile[j]]).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<div><span>${x.nazwa}</span><i style="width:${n / g.odp.length * 100}%;background:${n === max ? '#e2b64f' : '#5b8a78'}"></i><span>${Math.round(n / g.odp.length * 100)}%</span></div>`).join('')}</div>
-  <div class="akcje"><button class="guzik" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="kumpel">Niech znajomy też sprawdzi</button><button class="guzik drugi" data-idz="${k.swiat}">Test wiedzy: ${nazwaTestu(k.swiat)}</button><button class="lacze" id="jeszcze">Jeszcze raz</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(k.swiat)}</section>`, 'gra');
+  pokaz(`<section class="wynik">${herb(r)}<div><p>${esc(k.wynikPrzed)}</p><h1>${esc(r.nazwa)}</h1></div><p class="lead">${esc(r.opis)}</p>
+  <div class="udzialy">${k.wyniki.map((x, j) => [x, ile[j]]).sort((a, b) => b[1] - a[1]).map(([x, n]) => `<div><span>${esc(x.nazwa)}</span><i style="width:${n / g.odp.length * 100}%;background:${n === max ? '#e2b64f' : '#5b8a78'}"></i><span>${Math.round(n / g.odp.length * 100)}%</span></div>`).join('')}</div>
+  <div class="akcje"><button class="guzik" id="obrazek">Pochwal się wynikiem</button><button class="guzik drugi" id="kumpel">Niech znajomy też sprawdzi</button>${t?.widoczny ? `<button class="guzik drugi" data-idz="${t.id}">Test wiedzy: ${esc(t.nazwa)}</button>` : ''}<button class="lacze" id="jeszcze">Jeszcze raz</button><button class="lacze" data-idz="">Wszystkie quizy</button></div>${herold(k.artykul?.url ? k.artykul : t?.artykul, t ? t.obraz : k.obraz)}</section>`, 'gra');
   naGore();
   $('#jeszcze').onclick = () => nowaGra({ typ: 'kim', id: g.id });
-  $('#obrazek').onclick = () => oknoObraz({ tag: k.pytanie, tytul: r.nazwa, opis: r.opis, herb: r, swiat: g.id });
-  $('#kumpel').onclick = () => oknoWyslij('Zaproś znajomego', `${k.pytanie} Mnie wyszło: ${r.nazwa}. A Tobie?\n${adres() ? adres() + '#' + g.id : 'Quizy na ' + STRONA}`);
-  autoreklama(k.swiat);
+  $('#obrazek').onclick = () => oknoObraz({ tag: k.pytanie, tytul: r.nazwa, opis: r.opis, herb: r, obraz: k.obraz });
+  $('#kumpel').onclick = () => oknoWyslij('Zaproś znajomego', `${k.pytanie} Mnie wyszło: ${r.nazwa}. A Tobie?\n${adres() ? adres() + '#' + g.id : 'Quizy na ' + U.strona}`);
+  autoreklama(k.test);
 };
 
-/* autoreklama 2: co drugi ukończony quiz wjeżdża okno, na zmianę rolka i social */
+/* autoreklama 2: co kilka ukończonych quizów (ustawia kokpit) wjeżdża okno, na zmianę rolka i social */
 const autoreklama = sw => {
-  const n = +(pamiec.get('ukonczone') || 0); pamiec.set('ukonczone', n + 1); if (n % 2) return;
-  const g = gra, nr = n / 2;
+  const n = +(pamiec.get('ukonczone') || 0); pamiec.set('ukonczone', n + 1); const co = U.oknoCo; if (!co || n % co) return;
+  const g = gra, nr = n / co, rolki = T.rolki, soc = T.sociale; if (!rolki.length && !soc.length) return;
   setTimeout(() => {
     if (gra !== g || okno.open) return;
-    if (nr % 2 === 0) { const r = ROLKI.find(x => x.swiat === sw) || ROLKI[nr / 2 % ROLKI.length];
-      oknoPokaz(`<h2 id="oknoT">Siadaj, coś Ci opowiem</h2><a class="kadr" href="${r.url}" target="_blank" rel="noopener" aria-label="Obejrzyj rolkę">${scena(r.swiat)}<svg class="graj" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#0a1515cc" stroke="#e2b64f" stroke-width="3"/><path d="M30 23l25 15-25 15z" fill="#e2b64f"/></svg><img src="${ZNAK}" alt=""></a><p>${r.tytul}</p><a class="guzik" href="${r.url}" target="_blank" rel="noopener">Obejrzyj rolkę</a><button class="lacze" data-zamknij>Nie teraz</button>`);
-    } else { const s = SOCIALE[(nr - 1) / 2 % SOCIALE.length];
-      oknoPokaz(`<img src="${ZNAK}" alt="" width="96" height="96" style="border-radius:50%"><h2 id="oknoT">Wędrujemy też na: ${s.nazwa}</h2><p>${s.zacheta}</p><a class="guzik" href="${s.url}" target="_blank" rel="noopener">Dołącz na: ${s.nazwa}</a><button class="lacze" data-zamknij>Nie teraz</button>`); }
+    if (!soc.length || (rolki.length && nr % 2 === 0)) { const r = rolki.find(x => x.swiat && x.swiat === sw) || rolki[Math.floor(nr / 2) % rolki.length], url = pewny(r.url);
+      oknoPokaz(`<h2 id="oknoT">Siadaj, coś Ci opowiem</h2><a class="kadr" href="${url}" target="_blank" rel="noopener" aria-label="Obejrzyj rolkę">${scena(test(r.swiat)?.obraz || 'mix')}<svg class="graj" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#0a1515cc" stroke="#e2b64f" stroke-width="3"/><path d="M30 23l25 15-25 15z" fill="#e2b64f"/></svg><img src="${ZNAK}" alt=""></a><p>${esc(r.tytul)}</p><a class="guzik" href="${url}" target="_blank" rel="noopener">Obejrzyj rolkę</a><button class="lacze" data-zamknij>Nie teraz</button>`);
+    } else { const s = soc[Math.floor(nr / 2) % soc.length];
+      oknoPokaz(`<img src="${ZNAK}" alt="" width="96" height="96" style="border-radius:50%"><h2 id="oknoT">Wędrujemy też na: ${esc(s.nazwa)}</h2><p>${esc(s.zacheta)}</p><a class="guzik" href="${pewny(s.url)}" target="_blank" rel="noopener">Dołącz na: ${esc(s.nazwa)}</a><button class="lacze" data-zamknij>Nie teraz</button>`); }
   }, 3200);
 };
 
@@ -297,7 +311,7 @@ const oknoWyzwij = (g, w) => {
   oknoPokaz(`<h2 id="oknoT">${g.rywal ? 'Podpisz swój wynik' : 'Kto rzuca wyzwanie?'}</h2><form id="fi" style="display:grid;gap:12px;width:100%"><input class="imie" id="imie" maxlength="16" placeholder="Twoje imię lub ksywka" aria-label="Twoje imię lub ksywka" autocomplete="nickname"><button class="guzik">Dalej</button></form><button class="lacze" data-zamknij>Zamknij</button>`);
   $('#imie').value = pamiec.get('imie') || '';
   $('#fi').onsubmit = e => { e.preventDefault(); const im = $('#imie').value.trim() || 'Wędrowiec'; pamiec.set('imie', im); const kod = zakoduj(g, im), a = adres();
-    const wstep = g.rywal ? `${nazwaTestu(g.id)}: ja ${w}, ${g.rywal.nazwa} ${licz(g.rywal.maska)}. Kto da więcej?` : `Mam ${w}/${ILE} w teście „${nazwaTestu(g.id)}”. Dasz radę więcej?`;
+    const wstep = g.rywal ? `${nazwaTestu(g.id)}: ja ${w}, ${g.rywal.nazwa} ${licz(g.rywal.maska)}. Kto da więcej?` : `Mam ${w}/${g.q.length} w teście „${nazwaTestu(g.id)}”. Dasz radę więcej?`;
     oknoWyslij('Wyzwanie gotowe', `${wstep}\n${a ? a + '#' + kod : 'Kod pojedynku: ' + kod}`) };
 };
 
@@ -306,19 +320,19 @@ const wczytaj = src => new Promise((ok, zle) => { const i = new Image(); i.onloa
 const rysuj = async d => {
   await Promise.all(['60px Almendra', '700 30px "Alegreya Sans"', '400 30px "Alegreya Sans"'].map(f => document.fonts.load(f, 'Aąęłż'))).catch(() => {});
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
-  const tlo = await wczytaj('data:image/svg+xml,' + encodeURIComponent(scena(d.swiat).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="780" ')));
-  x.fillStyle = '#0e1a1a'; x.fillRect(0, 0, 1080, 1350); x.drawImage(tlo, -110, 0, 1300, 780);
+  const wlasny = !SCENY[d.obraz] && d.obraz, tlo = await wczytaj(wlasny || 'data:image/svg+xml,' + encodeURIComponent(scena(d.obraz).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="780" ')));
+  x.fillStyle = '#0e1a1a'; x.fillRect(0, 0, 1080, 1350); if (wlasny) { const m = Math.max(1080 / tlo.width, 780 / tlo.height), w = tlo.width * m, h = tlo.height * m; x.save(); x.beginPath(); x.rect(0, 0, 1080, 780); x.clip(); x.drawImage(tlo, 540 - w / 2, 390 - h / 2, w, h); x.restore() } else x.drawImage(tlo, -110, 0, 1300, 780);
   let gr = x.createLinearGradient(0, 120, 0, 800); gr.addColorStop(0, '#0e1a1a30'); gr.addColorStop(.62, '#0e1a1ab0'); gr.addColorStop(1, '#0e1a1a'); x.fillStyle = gr; x.fillRect(0, 0, 1080, 1350);
   gr = x.createLinearGradient(0, 780, 0, 1350); gr.addColorStop(0, '#0e1a1a'); gr.addColorStop(1, '#14392f'); x.fillStyle = gr; x.fillRect(0, 779, 1080, 571);
   x.strokeStyle = '#e2b64f'; x.lineWidth = 4; x.beginPath(); x.roundRect(28, 28, 1024, 1294, 36); x.stroke();
   x.textAlign = 'center'; x.font = '700 36px "Alegreya Sans"'; const tw = x.measureText(d.tag).width + 72;
   x.fillStyle = '#12332bf0'; x.beginPath(); x.roundRect(540 - tw / 2, 84, tw, 72, 36); x.fill(); x.lineWidth = 3; x.stroke(); x.fillStyle = '#e2b64f'; x.fillText(d.tag, 540, 132);
-  const gr2 = await wczytaj('data:image/svg+xml,' + encodeURIComponent((d.herb ? herb(d.herb) : kompas(d.wynik)).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" ${d.herb ? 'width="510" height="588"' : 'width="560" height="560"'} `).replace(/class="igla" style="transform:rotate\((-?\d+)deg\)"/, 'transform="rotate($1 150 150)"').replace(/<text x="150"[\s\S]*?<\/text>/, '').replace(/<text /g, '<text font-family="sans-serif" ')));
+  const gr2 = await wczytaj('data:image/svg+xml,' + encodeURIComponent((d.herb ? herb(d.herb) : kompas(d.wynik, d.n)).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" ${d.herb ? 'width="510" height="588"' : 'width="560" height="560"'} `).replace(/class="igla" style="transform:rotate\((-?\d+)deg\)"/, 'transform="rotate($1 150 150)"').replace(/<text x="150"[\s\S]*?<\/text>/, '').replace(/<text /g, '<text font-family="sans-serif" ')));
   if (d.herb) x.drawImage(gr2, 320, 215, 440, 507); else { x.drawImage(gr2, 270, 200, 540, 540); x.fillStyle = '#f6eed9'; x.font = '84px Almendra'; x.fillText(d.wynik, 540, 498) }
-  let r = 118; do { x.font = `${r}px Almendra`; r -= 4 } while (x.measureText(d.tytul).width > 920); x.fillStyle = '#fff8e6'; x.fillText(d.tytul, 540, 868);
+  let r = 118; do { x.font = `${r}px Almendra`; r -= 4 } while (r > 40 && x.measureText(d.tytul).width > 920); x.fillStyle = '#fff8e6'; x.fillText(d.tytul, 540, 868);
   x.font = '400 40px "Alegreya Sans"'; x.fillStyle = '#dfe3d2'; let l = '', y = 942; for (const s of d.opis.split(' ')) { if (x.measureText(l + s).width > 860) { x.fillText(l, 540, y); y += 50; l = '' } l += s + ' ' } x.fillText(l, 540, y);
   const z = await wczytaj(ZNAK); x.drawImage(z, 868, 1140, 140, 140); x.lineWidth = 4; x.beginPath(); x.arc(938, 1210, 71, 0, 7); x.stroke();
-  x.textAlign = 'left'; x.fillStyle = '#f6eed9'; x.font = '400 36px "Alegreya Sans"'; x.fillText('A Tobie co wyjdzie? Quizy i więcej fantasy na', 76, 1208); x.fillStyle = '#e2b64f'; x.font = '700 46px "Alegreya Sans"'; x.fillText('niezbadane-krainy.pl', 76, 1262);
+  x.textAlign = 'left'; x.fillStyle = '#f6eed9'; x.font = '400 36px "Alegreya Sans"'; x.fillText('A Tobie co wyjdzie? Quizy i więcej fantasy na', 76, 1208); x.fillStyle = '#e2b64f'; x.font = '700 46px "Alegreya Sans"'; x.fillText(new URL(U.strona).hostname.replace(/^www\./, ''), 76, 1262);
   return c;
 };
 const oknoObraz = async d => {
@@ -340,13 +354,13 @@ const trasa = () => {
   const h = location.hash.slice(1); if (okno.open) okno.close();
   if (h === 'kim') { if (!$('#kim')) start(); $('#kim').scrollIntoView(); return }
   naGore();
-  if (h.startsWith('p-')) { const d = odkoduj(h); if (d) return wyzwanie(d, h) }
-  if (KIM[h]) return nowaGra({ typ: 'kim', id: h });
-  if (h === 'mix' || TESTY[h]) return nowaGra({ typ: 'test', id: h, q: wylosuj(h) });
+  if (h.startsWith('p-')) { const d = odkoduj(h); if (d) return wyzwanie(d, h); start(); oknoPokaz('<h2 id="oknoT">To wyzwanie wygasło</h2><p>Pytania zmieniły się od czasu, gdy je wysłano. Rzuć nowe!</p><button class="guzik" data-zamknij>Dobrze</button>'); return }
+  if (kimQ(h) && (PODGLAD || kimQ(h).widoczny)) return nowaGra({ typ: 'kim', id: h });
+  if (h === 'mix' ? jawne(T.testy).length : test(h) && (PODGLAD || test(h).widoczny) && test(h).pytania.length) return nowaGra({ typ: 'test', id: h, q: wylosuj(h) });
   start();
 };
-addEventListener('hashchange', trasa);
-document.addEventListener('click', e => { const b = e.target.closest('[data-idz]'); if (b) idz(b.dataset.idz) });
+addEventListener('hashchange', () => T && trasa());
+document.addEventListener('click', e => { const b = e.target.closest('[data-idz]'); if (b) chceWyzwac = false; if (b) idz(b.dataset.idz) });
 $('#dom').onclick = () => gra && !gra.koniec ? $('#wyjdz').click() : idz('');
 
 /* iskry z ogniska */
@@ -360,8 +374,17 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
 }
 
 const boot = d => { if (d?.gra && !d.gra.koniec) { gra = d.gra; pytanie() } else trasa() };
-window.claude?.hot?.snapshot?.(() => ({ gra }));
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+(async () => {
+  try {
+    let szkic = null; if (PODGLAD) { try { szkic = JSON.parse(localStorage.getItem('nk-podglad')) } catch {} }
+    if (szkic) T = szkic; else { const o = await fetch('tresc.json', { cache: 'no-cache' }); if (!o.ok) throw Error(o.status); T = await o.json() }
+    U = T.ustawienia; ILE = Math.min(20, Math.max(3, +U.ilePytan || 10)); SEKUNDY = Math.max(5, +U.sekundy || 25);
+  } catch (e) { console.error(e); S.innerHTML = '<section class="wynik"><h1>Herold zgubił zwój</h1><p class="lead">Nie udało się wczytać quizów. Odśwież stronę za chwilę.</p></section>'; return }
+  ramka();
+  if (PODGLAD) document.body.insertAdjacentHTML('afterbegin', '<p style="position:relative;z-index:2;background:#e2b64f;color:#1c1503;text-align:center;font-weight:700;padding:4px">Podgląd szkicu</p>');
+  window.claude?.hot?.snapshot?.(() => ({ gra }));
+  window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+})();
 }
 </script>
 </body>

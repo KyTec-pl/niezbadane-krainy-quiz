@@ -41,7 +41,7 @@ const SCENY = {
     <path d="M0 124L80 80 140 112 210 70 280 110 340 82 400 108V240H0z" fill="#1a3a3a"/><path d="M0 144q200-26 400 0v96H0z" fill="#122320"/>
     ${[[96, 140, '#9c2f24'], [186, 128, '#2d6f9c'], [280, 140, '#5a8a3c']].map(([x, y, k]) => `<g transform="translate(${x} ${y})"><path d="M-44 18L-14-32 16 18z" fill="${k}"/><path d="M-14-32L16 18H0z" fill="#000" opacity=".3"/><path d="M-20 18l6-24 7 24z" fill="#0a1210"/><path d="M-14-32v-16l16 6-16 6" fill="${k}" stroke="#e8d6a0" stroke-width="1.5"/></g>${ogien(x + 34, y + 14, .72)}`).join('')}`]
 };
-const scena = id => { const [a, b, s] = SCENY[id]; const g = 'g-' + id + '-' + (scena.n = (scena.n || 0) + 1); return `<svg class="scena" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${g})"/>${s.replace(' id="mm"', '')}</svg>`; };
+const scena = id => { if (!SCENY[id] && /^(obrazy\/[\w.-]+|data:image\/(webp|jpeg|png);base64,[\w+/=]+)$/.test(id || '')) return `<img class="scena" src="${id}" alt="">`; if (!SCENY[id]) id = 'mix'; const [a, b, s] = SCENY[id]; const g = 'g-' + id + '-' + (scena.n = (scena.n || 0) + 1); return `<svg class="scena" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#${g})"/>${s.replace(' id="mm"', '')}</svg>`; };
 
 /* Znaki wyników */
 const ZNAKI = {

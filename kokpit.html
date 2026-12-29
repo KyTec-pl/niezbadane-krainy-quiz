@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kokpit quizów</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonty.css">
+<style>
+:root{--noc:#0e1a1a;--las:#13302a;--las2:#1b453a;--linia:#33594d;--zloto:#e2b64f;--krem:#f6eed9;--cichy:#b3c3b6;--dobrze:#58b983;--zle:#e27a72}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--noc);color:var(--krem);font:17px/1.45 'Alegreya Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Almendra,Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:34px}h2{font-size:26px}h3{font-size:21px}p{margin:0}a{color:var(--zloto)}
+small,.cichy{color:var(--cichy);font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--zloto);outline-offset:2px}
+input:not([type=checkbox]):not([type=color]),textarea,select{width:100%;min-height:46px;padding:9px 14px;border-radius:14px;border:1.5px solid var(--linia);background:#0a1414}
+textarea{resize:vertical;min-height:76px}input[type=color]{width:56px;height:46px;border:0;background:none;padding:0}input::placeholder,textarea::placeholder{color:#8fa396}
+select option{background:#0a1414}
+label.pole{display:grid;gap:4px;align-content:start}label.pole>span{font-weight:700}
+.g{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:23px;background:var(--las2);font-weight:700;text-decoration:none;color:var(--krem)}.g:hover{filter:brightness(1.2)}.g:disabled{opacity:.5;cursor:default}
+.g.zl{background:var(--zloto);color:#1c1503}.g.cz{color:var(--zle);background:none;box-shadow:inset 0 0 0 1.5px #8a4642}
+.i{min-width:44px;min-height:44px;border-radius:12px;font-size:19px}.i:hover{background:#ffffff14}.i:disabled{opacity:.25;cursor:default}
+header{position:sticky;top:0;z-index:5;background:#0a1414;border-bottom:1.5px solid var(--linia);display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px max(16px,3vw)}
+header img{width:44px;height:44px;border-radius:50%}header h1{font-size:25px;color:var(--zloto)}#stan{margin-left:auto;color:var(--cichy)}#stan.brudny{color:var(--zloto);font-weight:700}
+nav{display:flex;gap:4px;padding:10px max(16px,3vw) 0;overflow-x:auto}nav button{flex:none;min-height:46px;padding:8px 18px;border-radius:14px 14px 0 0;color:var(--cichy);font-weight:700}nav button.tu{background:var(--las);color:var(--krem);box-shadow:inset 0 3px 0 var(--zloto)}
+main{padding:26px max(16px,3vw) 90px;max-width:1180px;margin:auto;display:grid;gap:22px}
+.rz{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.rz>.pcha{margin-left:auto}
+.lista{display:grid;gap:10px}
+.wiersz{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--las);border-radius:20px;padding:10px 14px 10px 10px}
+.mini{position:relative;height:70px;border-radius:13px;overflow:hidden;background:#0a1414}.scena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wiersz.ukryty .mini{opacity:.35}
+.tag{display:inline-block;padding:1px 10px;border-radius:12px;font-size:14px;font-weight:700;background:#ffffff18}.tag.on{background:#1f6a45}
+.siat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.cala{grid-column:1/-1}
+.blok{background:var(--las);border-radius:22px;padding:20px;display:grid;gap:16px}
+.obrazy{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.obrazy button,.obrazy label{position:relative;height:72px;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;background:#0a1414;font-weight:700;font-size:15px;cursor:pointer}.obrazy .tu{outline:3px solid var(--zloto);outline-offset:2px}.obrazy label:focus-within{outline:3px solid var(--krem)}
+.obrazy input{position:absolute;opacity:0;inset:0;min-height:0!important;cursor:pointer}
+details.p{background:#0f2420;border-radius:16px;border:1.5px solid var(--linia)}details.p[open]{border-color:#b1a36c}
+details.p summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:10px;align-items:baseline}details.p summary::-webkit-details-marker{display:none}details.p summary span:first-child{color:var(--zloto);font-weight:700;min-width:1.7em}details.p summary .x{margin-left:auto;color:var(--zle);font-weight:700;flex:none}
+details.p .w{padding:4px 16px 16px;display:grid;gap:12px}
+.dobra input{border-color:#3f9d68!important}
+.wynik{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:14px;border-radius:16px;background:#0f2420}.wynik svg{width:64px;height:74px}
+.przel{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.przel input{width:24px;height:24px;accent-color:var(--zloto)}
+dialog{border:0;color:var(--krem);background:var(--las);border-radius:24px;padding:24px;width:min(620px,calc(100% - 24px));max-height:92vh;overflow:auto;box-shadow:0 0 0 1.5px var(--zloto),0 30px 80px #000c}dialog::backdrop{background:#050b0bd0}dialog>div{display:grid;gap:14px}
+dialog.tel{width:min(438px,calc(100% - 16px));padding:14px}dialog iframe{width:100%;height:min(740px,74vh);border:0;border-radius:18px;background:var(--noc)}
+dialog ol,dialog ul{margin:0;padding-left:22px;display:grid;gap:6px}
+#tost{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:var(--krem);color:#14211e;border-radius:24px;padding:8px 10px 8px 20px;display:none;gap:12px;align-items:center;font-weight:700;max-width:calc(100% - 24px);box-shadow:0 10px 30px #000a}#tost.on{display:flex}#tost button{background:#14392f;color:var(--krem);border-radius:18px;min-height:40px;padding:4px 16px;font-weight:700}
+.uwaga{background:#6d2a20;border-radius:18px;padding:14px 18px}
+@media(max-width:680px){.siat{grid-template-columns:minmax(0,1fr)}.wiersz{grid-template-columns:78px minmax(0,1fr)}.wiersz .rz{grid-column:1/-1}.mini{height:60px}header{gap:6px 8px}header h1{font-size:19px;flex:1}header img{width:36px;height:36px}header .g{padding:6px 13px;font-size:16px}#stan{margin:0;order:5;width:100%}.blok{padding:16px}}
+</style>
+</head>
+<body>
+<header><img id="znak" alt=""><h1>Kokpit quizów</h1><span id="stan" role="status">Wczytuję…</span><button class="g" id="podglad">Podgląd</button><button class="g zl" id="publikuj">Opublikuj</button></header>
+<nav id="menu"></nav>
+<main id="m"></main>
+<dialog id="okno"><div id="okn"></div></dialog>
+<div id="tost" role="status"><span></span><button></button></div>
+<script src="marka.js"></script>
+<script src="sceny.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), M = $('#m'), okno = $('#okno');
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const kopia = x => JSON.parse(JSON.stringify(x));
+const mag = { get: (k, s = localStorage) => { try { return s.getItem('nk-kokpit-' + k) } catch { return null } }, set: (k, v, s = localStorage) => { try { v == null ? s.removeItem('nk-kokpit-' + k) : s.setItem('nk-kokpit-' + k, v); return true } catch { return false } } };
+$('#znak').src = ZNAK;
+
+let T = null, baza = '', sha = null, obrazki = {}, widok = { k: 'quizy' }, tostT = 0, zajety = false;
+/* repo zgadywane z adresu github.io, inaczej ustawienia domyślne */
+const zAdresu = () => { const m = /^([\w-]+)\.github\.io$/.exec(location.hostname), r = location.pathname.split('/')[1]; return m && r && !r.includes('.') ? m[1] + '/' + r : 'KyTec-pl/niezbadane-krainy-quiz' };
+const repo = () => mag.get('repo') || zAdresu();
+const klucz = () => mag.get('klucz', sessionStorage) || mag.get('klucz');
+
+/* ---------- GitHub ---------- */
+const doB64 = t => { let s = ''; for (const b of new TextEncoder().encode(t)) s += String.fromCharCode(b); return btoa(s) };
+const zB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt()));
+const BLEDY = { 401: 'GitHub odrzucił klucz. Mógł wygasnąć albo wkleił się niecały. Wygeneruj nowy w zakładce Połączenie.', 403: 'Klucz nie ma prawa zapisu. Przy tworzeniu trzeba ustawić Contents: Read and write.', 404: 'Nie widzę tego repozytorium. Sprawdź jego nazwę i czy klucz ma do niego dostęp.', 409: 'Ktoś zapisał zmiany w tej samej chwili. Spróbuj jeszcze raz.', 422: 'GitHub nie przyjął pliku. Spróbuj jeszcze raz.' };
+const api = async (sciezka, opcje = {}) => {
+  let o; try { o = await fetch(`https://api.github.com/repos/${repo()}${sciezka}`, { cache: 'no-store', ...opcje, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + klucz(), 'X-GitHub-Api-Version': '2022-11-28' } }) } catch { throw Error('Brak połączenia z GitHubem. Sprawdź internet.') }
+  if (!o.ok) { const e = Error(BLEDY[o.status] || 'GitHub zwrócił błąd ' + o.status + '.'); e.kod = o.status; throw e }
+  return o.json();
+};
+const zGitHuba = async () => { const f = await api('/contents/tresc.json'); return { sha: f.sha, tekst: f.content ? zB64(f.content) : zB64((await api('/git/blobs/' + f.sha)).content) } };
+
+const uzupelnij = t => { for (const q of [...t.testy, ...t.kim]) q.artykul ??= { tytul: '', url: '' } };
+const wczytaj = async () => {
+  sha = null; let blad = '';
+  if (klucz()) { try { const f = await zGitHuba(); T = JSON.parse(f.tekst); sha = f.sha } catch (e) { blad = e.message; T = null } }
+  if (!T) { try { T = await (await fetch('tresc.json', { cache: 'no-store' })).json() } catch { M.innerHTML = '<div class="uwaga">Nie udało się wczytać pliku tresc.json. Sprawdź, czy leży obok kokpitu.</div>'; $('#stan').textContent = 'Błąd wczytywania'; return } }
+  uzupelnij(T); baza = JSON.stringify(T); obrazki = {};
+  let s = null; try { s = JSON.parse(mag.get('szkic')) } catch {}
+  if (s?.T && JSON.stringify(s.T) !== baza) { T = s.T; obrazki = s.obrazki || {}; if (s.sha && sha && s.sha !== sha) sha = s.sha; tost('Przywrócono niezapisane zmiany z ' + s.kiedy, 'Odrzuć', () => { mag.set('szkic', null); wczytaj() }) }
+  if (!klucz()) widok = { k: 'polaczenie' };
+  rysuj(); if (blad) powiedz('Nie połączyłem się z GitHubem', `<p>${esc(blad)}</p>`);
+};
+const brudny = () => T && JSON.stringify(T) !== baza;
+let zapisT = 0;
+const stan = () => { const b = brudny(), s = $('#stan'); s.className = b ? 'brudny' : ''; s.textContent = !klucz() ? 'Brak połączenia z GitHubem' : b ? 'Masz nieopublikowane zmiany' : 'Wszystko opublikowane'; $('#publikuj').disabled = zajety || !b;
+  clearTimeout(zapisT); zapisT = setTimeout(zapiszSzkic, 400) };
+const zapiszSzkic = () => { clearTimeout(zapisT); if (!T) return; const u = new Set([...T.testy, ...T.kim].map(q => q.obraz)), o = Object.fromEntries(Object.entries(obrazki).filter(([s]) => u.has(s)));
+  if (!mag.set('szkic', brudny() ? JSON.stringify({ T, obrazki: o, sha, kiedy: new Date().toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) }) : null)) $('#stan').textContent = 'Uwaga: szkic się nie zapisuje, opublikuj zmiany' };
+addEventListener('pagehide', zapiszSzkic);
+
+/* ---------- zmiany, cofanie ---------- */
+const tost = (t, g, f) => { const e = $('#tost'); e.className = 'on'; e.children[0].textContent = t; e.children[1].hidden = !g; e.children[1].textContent = g || ''; e.children[1].onclick = () => { e.className = ''; f?.() }; clearTimeout(tostT); tostT = setTimeout(() => e.className = '', g ? 9000 : 3500) };
+const zmien = (f, opis) => { const przed = kopia(T), w = { ...widok }; f(); rysuj(); if (opis) tost(opis, 'Cofnij', () => { T = przed; widok = w; rysuj() }) };
+const wezel = s => { const k = s.split('.'), o = k.pop(); return [k.reduce((a, b) => a[b], T), o] };
+const nowyId = () => { const s = new Set(T.testy.flatMap(t => t.pytania.map(p => p.id))); let i; do i = [0, 1, 2].map(n => (n ? '0123456789abcdefghijklmnopqrstuvwxyz' : 'abcdefghijklmnoprstuvwxyz')[Math.floor(Math.random() * (n ? 36 : 25))]).join(''); while (s.has(i)); return i };
+const slug = t => { let s = t.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 24) || 'quiz'; const z = new Set([...T.testy, ...T.kim].map(x => x.id).concat('mix', 'kim', 'start')); let n = s, i = 2; while (z.has(n)) n = s + i++; return n };
+const adresApki = () => T.ustawienia.adresApki || new URL('./', location.href).href;
+
+/* ---------- sprawdzanie ---------- */
+const https = u => { try { return new URL(u).protocol === 'https:' } catch { return false } };
+const bledyTest = p => { const b = []; if (!p.p.trim()) b.push('brak treści pytania'); if (p.o.some(x => !x.trim())) b.push('brak odpowiedzi'); else if (new Set(p.o.map(x => x.trim().toLowerCase())).size < p.o.length) b.push('powtórzona odpowiedź'); return b };
+const bledyKim = p => { const b = []; if (!p.p.trim()) b.push('brak treści pytania'); if (p.o.some(x => !x.trim())) b.push('brak odpowiedzi'); return b };
+const bledyQuizu = (q, typ) => { const b = []; if (!q.nazwa.trim()) b.push('brak nazwy');
+  if (typ === 'testy') { if (q.pytania.length < 3) b.push('potrzeba co najmniej 3 pytań') } else { if (!q.pytanie.trim()) b.push('brak pytania z okładki'); if (q.wyniki.some(w => !w.nazwa.trim() || !w.opis.trim())) b.push('wynik bez nazwy lub opisu'); if (q.pytania.length < 3) b.push('potrzeba co najmniej 3 pytań') }
+  q.pytania.forEach((p, i) => (typ === 'testy' ? bledyTest : bledyKim)(p).forEach(x => b.push(`pytanie ${i + 1}: ${x}`)));
+  if (q.artykul && (q.artykul.tytul || q.artykul.url) && (!q.artykul.tytul || !https(q.artykul.url))) b.push('artykuł potrzebuje tytułu i linku zaczynającego się od https://'); return b };
+const wszystkieBledy = () => [...['kim', 'testy'].flatMap(t => T[t].filter(q => q.widoczny).flatMap(q => bledyQuizu(q, t).map(b => `${q.nazwa || 'Bez nazwy'}: ${b}`))),
+  ...T.rolki.filter(r => !r.tytul || !https(r.url)).map(r => `Rolka „${r.tytul || 'bez tytułu'}”: potrzebny tytuł i link https://`), ...T.sociale.filter(r => !r.nazwa || !https(r.url)).map(r => `Social „${r.nazwa || 'bez nazwy'}”: potrzebna nazwa i link https://`),
+  ...(https(T.ustawienia.strona) ? [] : ['Ustawienia: adres strony musi zaczynać się od https://']), ...(T.artykul.url && !https(T.artykul.url) ? ['Promocja: link artykułu domyślnego musi zaczynać się od https://'] : [])];
+
+/* ---------- widoki ---------- */
+const pole = (e, b, o = {}) => { const [a, k] = wezel(b), v = a[k]; const id = 'f-' + b.replace(/\./g, '-');
+  return `<label class="pole ${o.kl || ''}"><span>${e}</span>${o.op ? `<small>${o.op}</small>` : ''}${o.duze ? `<textarea id="${id}" data-b="${b}" placeholder="${esc(o.ph)}">${esc(v)}</textarea>` : o.lista ? `<select id="${id}" data-b="${b}">${o.lista.map(([w, t]) => `<option value="${esc(w)}" ${String(w) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : `<input id="${id}" data-b="${b}" ${o.liczba ? `type="number" min="${o.liczba[0]}" max="${o.liczba[1]}"` : ''} value="${esc(v)}" placeholder="${esc(o.ph)}" autocomplete="off">`}</label>` };
+const przel = (e, b) => { const [a, k] = wezel(b); return `<label class="przel"><input type="checkbox" id="f-${b.replace(/\./g, '-')}" data-b="${b}" ${a[k] ? 'checked' : ''}>${e}</label>` };
+const obrazZ = o => scena(obrazki[o] || o);
+const herbM = w => `<svg viewBox="0 0 170 196" aria-hidden="true"><path d="M8 10h154v88q0 62-77 92Q8 160 8 98z" fill="${esc(w.kolor)}" stroke="#e2b64f" stroke-width="6"/><path transform="translate(35 32)" d="${ZNAKI[w.znak] || ZNAKI.gwiazda}" fill="#ffe7a8" fill-rule="evenodd"/></svg>`;
+const NZ = { plomien: 'Płomień', lisc: 'Liść', gwiazda: 'Gwiazda', ksiezyc: 'Księżyc', miecz: 'Miecz', nuta: 'Nuta' };
+const strzalki = (l, i, n) => `<button class="i" data-a="ruch" data-l="${l}" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Wyżej">↑</button><button class="i" data-a="ruch" data-l="${l}" data-i="${i}" data-d="1" ${i < n - 1 ? '' : 'disabled'} aria-label="Niżej">↓</button>`;
+
+const W = {
+  quizy: () => ['kim', 'testy'].map(t => `<section class="lista"><div class="rz"><h2>${t === 'kim' ? 'Kim jesteś?' : 'Testy wiedzy'}</h2><small>${t === 'kim' ? 'quizy osobowości' : 'pytania z jedną dobrą odpowiedzią'}</small><button class="g zl pcha" data-a="nowy" data-t="${t}">Dodaj ${t === 'kim' ? 'quiz' : 'test'}</button></div>
+    ${T[t].map((q, i) => { const b = bledyQuizu(q, t); return `<div class="wiersz ${q.widoczny ? '' : 'ukryty'}"><div class="mini">${obrazZ(q.obraz)}</div><div><h3>${esc(t === 'kim' ? q.pytanie || q.nazwa : q.nazwa) || 'Bez nazwy'}</h3><span class="tag ${q.widoczny ? 'on' : ''}">${q.widoczny ? 'Widoczny' : 'Ukryty'}</span> <small>pytań: ${q.pytania.length}${b.length ? `, <span style="color:var(--zle)">do poprawy: ${b.length}</span>` : ''}</small></div><div class="rz" style="gap:4px">${strzalki(t, i, T[t].length)}<button class="g" data-a="edytuj" data-t="${t}" data-i="${i}">Edytuj</button></div></div>` }).join('')}</section>`).join('') + '<p class="cichy">Kolejność na liście to kolejność w apce. Nowy quiz jest ukryty, dopóki go nie włączysz.</p>',
+
+  edycja: () => { const { t, i } = widok, q = T[t][i], b = `${t}.${i}`, kim = t === 'kim', bl = bledyQuizu(q, t), wlasne = [...new Set([...T.testy, ...T.kim].map(x => x.obraz).concat(Object.keys(obrazki)).filter(o => !SCENY[o]))];
+    return `<div class="rz"><button class="g" data-a="lista">← Wszystkie quizy</button><span class="pcha">${przel('Widoczny w apce', b + '.widoczny')}</span></div>
+    <div class="rz"><h1>${esc(q.nazwa) || 'Nowy quiz'}</h1><button class="g pcha" data-a="podgladaj">Podgląd tego quizu</button></div>
+    ${bl.length ? `<div class="uwaga"><b>Do uzupełnienia:</b> ${bl.slice(0, 5).map(esc).join('; ')}${bl.length > 5 ? ` i jeszcze ${bl.length - 5}` : ''}.</div>` : ''}
+    <section class="blok"><h2>Okładka</h2><div class="siat">${kim ? pole('Pytanie na okładce', b + '.pytanie', { ph: 'Którym smokiem jesteś?' }) + pole('Nazwa quizu', b + '.nazwa', { ph: 'Smocza próba' }) + pole('Tekst przed wynikiem', b + '.wynikPrzed', { ph: 'Jesteś jak' }) + pole('Powiązany test wiedzy', b + '.test', { lista: [['', 'Brak'], ...T.testy.map(x => [x.id, x.nazwa])] }) : pole('Nazwa', b + '.nazwa', { ph: 'Świat Dysku' }) + pole('Krótki opis', b + '.opis', { ph: 'Żółwie, słonie i Śmierć' })}
+      <div class="cala"><p style="font-weight:700;margin-bottom:8px">Ilustracja</p><div class="obrazy">${[...Object.keys(SCENY), ...wlasne].map((o, n) => `<button data-a="obraz" data-o="${esc(o)}" class="${q.obraz === o ? 'tu' : ''}" aria-label="Ilustracja ${n + 1}">${obrazZ(o)}</button>`).join('')}<label>+ Własna<input type="file" id="plik" accept="image/*"></label></div></div>
+      <small class="cala">Link prosto do tego quizu, np. do posta: <b style="overflow-wrap:anywhere">${esc(adresApki())}#${q.id}</b> <button class="g" data-a="kopiuj" data-x="${esc(adresApki())}#${q.id}">Kopiuj</button></small></div></section>
+    ${kim ? `<section class="blok"><div class="rz"><h2>Możliwe wyniki</h2><button class="g pcha" data-a="dodajWynik" ${q.wyniki.length > 5 ? 'disabled' : ''}>Dodaj wynik</button></div><small>Każde pytanie ma po jednej odpowiedzi na każdy wynik. Wygrywa ten, na który gracz odpowiadał najczęściej.</small>
+      ${q.wyniki.map((w, n) => `<div class="wynik"><div>${herbM(w)}</div><div class="siat">${pole('Nazwa wyniku', `${b}.wyniki.${n}.nazwa`)}<div class="rz">${pole('Znak', `${b}.wyniki.${n}.znak`, { lista: Object.entries(NZ) })}<label class="pole"><span>Kolor</span><input type="color" data-b="${b}.wyniki.${n}.kolor" id="f-${t}-${i}-w${n}-kolor" value="${esc(w.kolor)}"></label></div>${pole('Opis', `${b}.wyniki.${n}.opis`, { duze: 1, kl: 'cala' })}${q.wyniki.length > 2 ? `<div class="cala"><button class="g cz" data-a="usunWynik" data-i="${n}">Usuń wynik</button></div>` : ''}</div></div>`).join('')}</section>` : ''}
+    <section class="blok"><div class="rz"><h2>Pytania (${q.pytania.length})</h2><span class="pcha rz">${kim ? '' : '<button class="g" data-a="hurt">Wklej wiele naraz</button>'}<button class="g zl" data-a="dodajPyt">Dodaj pytanie</button></span></div>
+      ${kim ? '' : `<small>Apka losuje ${T.ustawienia.ilePytan} pytań na grę i miesza odpowiedzi, więc im więcej pytań, tym rzadziej się powtarzają.</small>`}
+      ${q.pytania.map((p, n) => { const x = (kim ? bledyKim : bledyTest)(p), s = `${b}.pytania.${n}`; return `<details class="p" ${widok.otw === n ? 'open' : ''} data-n="${n}"><summary><span>${n + 1}</span><span>${esc(p.p) || 'Nowe pytanie'}</span>${x.length ? `<span class="x">do poprawy</span>` : ''}</summary><div class="w">${pole('Pytanie', s + '.p')}
+        <div class="siat">${kim ? p.o.map((_, j) => pole(`Odpowiedź na: ${esc(q.wyniki[j].nazwa) || 'wynik ' + (j + 1)}`, `${s}.o.${j}`)).join('') : pole('Dobra odpowiedź', s + '.o.0', { kl: 'dobra' }) + [1, 2, 3].map(j => pole('Zła odpowiedź', `${s}.o.${j}`)).join('')}</div>
+        ${kim ? '' : pole('Ciekawostka po odpowiedzi', s + '.c', { ph: 'Nieobowiązkowa, ale to ona robi klimat' })}<div class="rz">${kim ? strzalki('p', n, q.pytania.length) : ''}<button class="g cz pcha" data-a="usunPyt" data-i="${n}">Usuń pytanie</button></div></div></details>` }).join('')}</section>
+    <section class="blok"><h2>Artykuł pod wynikiem</h2><small>${kim ? 'Puste pola: apka pokaże artykuł z powiązanego testu.' : 'Puste pola: apka pokaże artykuł domyślny z zakładki Promocja.'}</small><div class="siat">${pole('Tytuł', b + '.artykul.tytul')}${pole('Link', b + '.artykul.url', { ph: T.ustawienia.strona + '/…' })}</div></section>
+    <div><button class="g cz" data-a="usunQuiz">Usuń cały quiz</button></div>` },
+
+  promocja: () => `<section class="blok"><h2>Okno po quizie</h2><small>Po skończonym quizie wyskakuje na zmianę rolka i zaproszenie na social.</small><div class="siat">${pole('Jak często', 'ustawienia.oknoCo', { lista: [[1, 'Po każdym quizie'], [2, 'Po co drugim quizie'], [3, 'Po co trzecim quizie'], [5, 'Po co piątym quizie'], [0, 'Nigdy']] })}</div></section>
+    <section class="blok"><div class="rz"><h2>Rolki</h2><button class="g zl pcha" data-a="dodajRolke">Dodaj rolkę</button></div>${T.rolki.map((_, i) => `<div class="blok" style="background:#0f2420;padding:14px"><div class="siat">${pole('Tytuł', `rolki.${i}.tytul`, { kl: 'cala' })}${pole('Link do rolki', `rolki.${i}.url`, { ph: 'https://www.tiktok.com/…' })}${pole('Pokazuj głównie po quizie', `rolki.${i}.swiat`, { lista: [['', 'Każdym'], ...T.testy.map(t => [t.id, t.nazwa])] })}</div><div class="rz">${strzalki('rolki', i, T.rolki.length)}<button class="g cz pcha" data-a="usunZ" data-l="rolki" data-i="${i}">Usuń</button></div></div>`).join('')}</section>
+    <section class="blok"><div class="rz"><h2>Sociale</h2><button class="g zl pcha" data-a="dodajSocial">Dodaj social</button></div><small>Widać je w stopce i w oknie po quizie.</small>${T.sociale.map((_, i) => `<div class="blok" style="background:#0f2420;padding:14px"><div class="siat">${pole('Nazwa', `sociale.${i}.nazwa`)}${pole('Link', `sociale.${i}.url`)}${pole('Zachęta', `sociale.${i}.zacheta`, { kl: 'cala' })}</div><div class="rz">${strzalki('sociale', i, T.sociale.length)}<button class="g cz pcha" data-a="usunZ" data-l="sociale" data-i="${i}">Usuń</button></div></div>`).join('')}</section>
+    <section class="blok"><h2>Artykuł domyślny</h2><small>Pokazuje się pod wynikiem, gdy quiz nie ma własnego.</small><div class="siat">${pole('Tytuł', 'artykul.tytul')}${pole('Link', 'artykul.url')}</div></section>`,
+
+  ustawienia: () => `<section class="blok"><h2>Strona startowa</h2><div class="siat">${pole('Nagłówek', 'ustawienia.naglowek', { kl: 'cala' })}${pole('Tekst pod nagłówkiem', 'ustawienia.podtytul', { duze: 1, kl: 'cala' })}</div></section>
+    <section class="blok"><h2>Testy wiedzy</h2><div class="siat">${pole('Pytań w jednej grze', 'ustawienia.ilePytan', { liczba: [3, 20] })}${pole('Sekund na pytanie', 'ustawienia.sekundy', { liczba: [5, 120] })}<div class="cala">${przel('Pokazuj „Losowy test wiedzy” ze wszystkich światów', 'ustawienia.mieszanka')}</div></div></section>
+    <section class="blok"><h2>Adresy</h2><div class="siat">${pole('Strona główna marki', 'ustawienia.strona')}${pole('Adres apki', 'ustawienia.adresApki', { ph: new URL('./', location.href).href, op: '' })}<small class="cala">Adres apki zostaw pusty, chyba że osadzasz ją w ramce na innej stronie. Wtedy wpisz pełny adres, żeby linki do pojedynków prowadziły dobrze.</small></div></section>
+    <section class="blok"><h2>Kopia zapasowa</h2><small>Pobierz plik ze wszystkimi quizami albo wczytaj wcześniejszy.</small><div class="rz"><button class="g" data-a="pobierz">Pobierz kopię</button><label class="g" style="position:relative;cursor:pointer">Wczytaj kopię<input type="file" id="import" accept=".json,application/json" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div></section>`,
+
+  polaczenie: () => `<section class="blok"><h2>${klucz() ? 'Połączono z GitHubem' : 'Połącz kokpit z GitHubem'}</h2>${klucz() ? `<p>Repozytorium: <b>${esc(repo())}</b>. Przycisk „Opublikuj” zapisuje zmiany prosto w apce.</p><div class="rz"><button class="g" data-a="sprawdz">Sprawdź połączenie</button><button class="g cz" data-a="rozlacz">Odłącz ten komputer</button></div>` : `<p>Robisz to raz. Klucz pozwala kokpitowi zapisywać zmiany w Twoim repozytorium i nigdzie indziej. Bez niego możesz oglądać i próbować, ale nie opublikujesz.</p>
+      <ol style="margin:0;padding-left:22px;display:grid;gap:8px"><li>Zaloguj się na konto <b>${esc(repo().split('/')[0])}</b> i otwórz <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tworzenie klucza na GitHubie</a>.</li><li><b>Token name</b>: np. kokpit. <b>Expiration</b>: wybierz, jak długo ma działać.</li><li><b>Repository access</b>: zaznacz <b>Only select repositories</b> i wybierz <b>${esc(repo().split('/')[1])}</b>.</li><li><b>Permissions</b>: dodaj <b>Contents</b> i ustaw <b>Read and write</b>.</li><li>Kliknij <b>Generate token</b>, skopiuj klucz i wklej go niżej.</li></ol>`}</section>
+    <form class="blok" id="fp"><div class="siat"><label class="pole"><span>Repozytorium</span><input id="repo" value="${esc(repo())}" autocomplete="off"></label><label class="pole"><span>${klucz() ? 'Nowy klucz (gdy stary wygaśnie)' : 'Klucz'}</span><input id="klucz" type="password" placeholder="github_pat_…" autocomplete="off"></label></div><label class="przel"><input type="checkbox" id="pam" checked>Zapamiętaj na tym komputerze</label><div class="uwaga">Klucz działa jak hasło do apki. Nie wysyłaj go nikomu i nie wklejaj na cudzym komputerze.</div><div><button class="g zl">Połącz</button></div></form>`
+};
+const ZAK = [['quizy', 'Quizy'], ['promocja', 'Promocja'], ['ustawienia', 'Ustawienia'], ['polaczenie', 'Połączenie']];
+const rysuj = () => { const y = scrollY; $('#menu').innerHTML = ZAK.map(([k, n]) => `<button data-z="${k}" class="${widok.k === k || (k === 'quizy' && widok.k === 'edycja') ? 'tu' : ''}">${n}</button>`).join(''); M.innerHTML = W[widok.k](); scrollTo(0, y); stan() };
+const przejdz = w => { widok = w; rysuj(); scrollTo(0, 0) };
+
+/* ---------- okna ---------- */
+const otworz = (h, kl = '') => { okno.className = kl; $('#okn').innerHTML = h; if (!okno.open) okno.showModal() };
+const powiedz = (t, h) => otworz(`<h2>${t}</h2>${h}<div class="rz"><button class="g zl" data-zam>Dobrze</button></div>`);
+okno.addEventListener('click', e => { if (e.target === okno || e.target.closest('[data-zam]')) okno.close() });
+okno.addEventListener('close', () => { $('#okn').innerHTML = '' });
+const podglad = id => { const d = kopia(T); for (const q of [...d.testy, ...d.kim]) q.obraz = obrazki[q.obraz] || q.obraz;
+  try { localStorage.setItem('nk-podglad', JSON.stringify(d)) } catch { return powiedz('Podgląd się nie zmieścił', '<p>Przeglądarka ma za mało miejsca na te obrazki. Opublikuj część zmian i spróbuj ponownie.</p>') }
+  otworz(`<div class="rz"><h2>Podgląd</h2><button class="g pcha" data-zam>Zamknij</button></div><iframe title="Podgląd apki" src="index.html?podglad=${Date.now()}${id ? '#' + id : ''}"></iframe>`, 'tel') };
+
+/* ---------- publikacja ---------- */
+const publikuj = async nadpisz => {
+  if (!klucz()) { przejdz({ k: 'polaczenie' }); return tost('Najpierw połącz kokpit z GitHubem') }
+  const b = wszystkieBledy(); if (b.length) return powiedz('Jeszcze chwila', `<p>Popraw to przed publikacją albo ukryj niegotowy quiz:</p><ul>${b.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${b.length > 12 ? `<p>I jeszcze ${b.length - 12}.</p>` : ''}`);
+  zajety = true; stan(); $('#stan').textContent = 'Publikuję…';
+  try {
+    const teraz = await zGitHuba();
+    if (sha && teraz.sha !== sha && !nadpisz) { zajety = false; stan(); otworz('<h2>Ktoś zmienił quizy w międzyczasie</h2><p>Na GitHubie jest nowsza wersja niż ta, od której zacząłeś. Możesz ją nadpisać swoją albo wczytać i stracić swoje zmiany.</p><div class="rz"><button class="g cz" id="nad">Nadpisz moją wersją</button><button class="g" id="wcz">Wczytaj nowszą</button><button class="g zl" data-zam>Anuluj</button></div>'); $('#nad').onclick = () => { okno.close(); publikuj(true) }; $('#wcz').onclick = () => { okno.close(); mag.set('szkic', null); wczytaj() }; return }
+    const uzyte = new Set([...T.testy, ...T.kim].map(q => q.obraz));
+    for (const [s, d] of Object.entries(obrazki)) { if (!uzyte.has(s)) continue; let f = null; try { f = (await api('/contents/' + s)).sha } catch (e) { if (e.kod !== 404) throw e } if (!f) await api('/contents/' + s, { method: 'PUT', body: JSON.stringify({ message: 'Kokpit: nowa ilustracja', content: d.split(',')[1] }) }) }
+    const nowa = kopia(T); nowa.zmieniono = new Date().toISOString();
+    const o = await api('/contents/tresc.json', { method: 'PUT', body: JSON.stringify({ message: 'Kokpit: aktualizacja quizów', content: doB64(JSON.stringify(nowa, null, 1)), sha: teraz.sha }) });
+    /* zmiany wpisane w trakcie wysyłania zostają jako nieopublikowane */
+    const wTrakcie = JSON.stringify({ ...T, zmieniono: '' }) !== JSON.stringify({ ...nowa, zmieniono: '' });
+    T.zmieniono = nowa.zmieniono; baza = JSON.stringify(nowa); sha = o.content.sha; if (!wTrakcie) T = nowa;
+    zajety = false; stan(); tost('Zapisane. Apka odświeży się za minutę lub dwie.'); czekajNaZywo(nowa.zmieniono);
+  } catch (e) { zajety = false; stan(); powiedz('Nie udało się opublikować', `<p>${esc(e.message)}</p><p>Twoje zmiany są bezpieczne w tej przeglądarce.</p>`) }
+};
+const czekajNaZywo = async z => { for (let i = 0; i < 30; i++) { await new Promise(r => setTimeout(r, 10000)); try { if ((await (await fetch('tresc.json?' + Date.now(), { cache: 'no-store' })).json()).zmieniono === z) return tost('Zmiany są już widoczne w apce') } catch {} } };
+
+/* ---------- akcje ---------- */
+const nowyKim = n => ({ id: slug(n), nazwa: n, pytanie: '', obraz: 'mix', widoczny: false, test: '', wynikPrzed: 'Twój wynik to', artykul: { tytul: '', url: '' }, wyniki: ['plomien', 'lisc', 'gwiazda', 'ksiezyc'].map((z, i) => ({ nazwa: '', znak: z, kolor: ['#a3262a', '#b98a1d', '#27508c', '#1f7048'][i], opis: '' })), pytania: [{ p: '', o: ['', '', '', ''] }] });
+const nowyTest = n => ({ id: slug(n), nazwa: n, opis: '', obraz: 'mix', widoczny: false, artykul: { tytul: '', url: '' }, pytania: [] });
+const rozbij = t => { /* wklejka z Excela/Arkuszy (tabulatory, cudzysłowy) albo ze średnikami */
+  const w = [], sep = t.includes('\t') ? '\t' : ';'; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) { const z = t[i]; if (q) { if (z === '"') { if (t[i + 1] === '"') { c += '"'; i++ } else q = false } else c += z } else if (z === '"' && !c) q = true; else if (z === sep) { r.push(c); c = '' } else if (z === '\n') { r.push(c); w.push(r); r = []; c = '' } else if (z !== '\r') c += z }
+  r.push(c); w.push(r); return w.map(x => x.map(y => y.replace(/\s+/g, ' ').trim())).filter(x => x.some(Boolean)) };
+const A = {
+  nowy: d => { otworz(`<h2>${d.t === 'kim' ? 'Nowy quiz „Kim jesteś?”' : 'Nowy test wiedzy'}</h2><form id="fn" style="display:grid;gap:14px"><label class="pole"><span>Nazwa</span><input id="nn" maxlength="60" placeholder="${d.t === 'kim' ? 'np. Smocza próba' : 'np. Świat Dysku'}" autocomplete="off"></label><div class="rz"><button class="g zl">Utwórz</button><button type="button" class="g" data-zam>Anuluj</button></div></form>`);
+    $('#fn').onsubmit = e => { e.preventDefault(); const n = $('#nn').value.trim(); if (!n) return $('#nn').focus(); T[d.t].push(d.t === 'kim' ? nowyKim(n) : nowyTest(n)); okno.close(); przejdz({ k: 'edycja', t: d.t, i: T[d.t].length - 1 }) } },
+  edytuj: d => przejdz({ k: 'edycja', t: d.t, i: +d.i }), lista: () => przejdz({ k: 'quizy' }),
+  ruch: d => zmien(() => { const l = d.l === 'p' ? T[widok.t][widok.i].pytania : T[d.l], i = +d.i, j = i + +d.d; [l[i], l[j]] = [l[j], l[i]]; if (d.l === 'p') widok.otw = j }),
+  podgladaj: () => { const q = T[widok.t][widok.i]; if (!q.pytania.length) return tost('Najpierw dodaj pytanie'); podglad(q.id) },
+  obraz: d => zmien(() => T[widok.t][widok.i].obraz = d.o),
+  kopiuj: async (d, b) => { try { await navigator.clipboard.writeText(d.x); b.textContent = 'Skopiowane' } catch { tost('Zaznacz adres i skopiuj ręcznie') } },
+  dodajWynik: () => zmien(() => { const q = T[widok.t][widok.i]; q.wyniki.push({ nazwa: '', znak: 'gwiazda', kolor: '#6b4a8c', opis: '' }); q.pytania.forEach(p => p.o.push('')) }),
+  usunWynik: d => zmien(() => { const q = T[widok.t][widok.i]; q.wyniki.splice(+d.i, 1); q.pytania.forEach(p => p.o.splice(+d.i, 1)) }, 'Usunięto wynik i jego odpowiedzi'),
+  dodajPyt: () => { zmien(() => { const q = T[widok.t][widok.i]; q.pytania.push(widok.t === 'kim' ? { p: '', o: q.wyniki.map(() => '') } : { id: nowyId(), p: '', o: ['', '', '', ''], c: '' }); widok.otw = q.pytania.length - 1 }); const e = M.querySelector(`details[data-n="${widok.otw}"]`); e.scrollIntoView({ block: 'center' }); e.querySelector('input').focus({ preventScroll: true }) },
+  usunPyt: d => zmien(() => { T[widok.t][widok.i].pytania.splice(+d.i, 1); widok.otw = null }, 'Usunięto pytanie'),
+  usunQuiz: () => zmien(() => { const q = T[widok.t][widok.i]; T[widok.t].splice(widok.i, 1); T.kim.forEach(k => { if (k.test === q.id) k.test = '' }); T.rolki.forEach(r => { if (r.swiat === q.id) r.swiat = '' }); widok = { k: 'quizy' } }, 'Usunięto quiz'),
+  hurt: () => { otworz(`<h2>Wklej wiele pytań</h2><p>Przygotuj je w Excelu albo Arkuszach Google, zaznacz wiersze i wklej tutaj. Kolumny po kolei:</p><p><b>pytanie, dobra odpowiedź, zła, zła, zła, ciekawostka</b></p><small>Bez arkusza też można: jedno pytanie w linii, pola oddzielone średnikiem.</small><textarea id="wkl" style="min-height:190px" aria-label="Pytania do wklejenia"></textarea><p id="wyn" role="status"></p><div class="rz"><button class="g zl" id="dod" disabled>Dodaj</button><button class="g" data-zam>Anuluj</button></div>`);
+    let ok = []; $('#wkl').oninput = () => { const w = rozbij($('#wkl').value); ok = []; const zle = []; w.forEach((r, i) => { const p = { p: r[0] || '', o: [1, 2, 3, 4].map(j => r[j] || ''), c: r[5] || '' }; bledyTest(p).length ? zle.push(`wiersz ${i + 1} (${bledyTest(p).join(', ')})`) : ok.push(p) }); $('#wyn').textContent = `Gotowych do dodania: ${ok.length}.` + (zle.length ? ` Pominę: ${zle.slice(0, 5).join('; ')}${zle.length > 5 ? '…' : ''}.` : ''); $('#dod').disabled = !ok.length };
+    $('#dod').onclick = () => { okno.close(); zmien(() => ok.forEach(p => T[widok.t][widok.i].pytania.push({ id: nowyId(), ...p })), `Dodano pytań: ${ok.length}`) } },
+  dodajRolke: () => zmien(() => T.rolki.unshift({ tytul: '', url: '', swiat: '' })), dodajSocial: () => zmien(() => T.sociale.push({ nazwa: '', url: '', zacheta: '' })),
+  usunZ: d => zmien(() => T[d.l].splice(+d.i, 1), 'Usunięto'),
+  pobierz: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], { type: 'application/json' })); a.download = 'quizy-kopia.json'; a.click() },
+  sprawdz: async (_, b) => { b.disabled = true; try { await zGitHuba(); tost('Połączenie działa') } catch (e) { powiedz('Coś nie gra', `<p>${esc(e.message)}</p>`) } b.disabled = false },
+  rozlacz: () => { mag.set('klucz', null); mag.set('klucz', null, sessionStorage); sha = null; rysuj(); tost('Odłączono. Klucz usunięty z tej przeglądarki.') }
+};
+document.addEventListener('click', e => { const z = e.target.closest('[data-z]'); if (z) return przejdz({ k: z.dataset.z }); const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a](b.dataset, b) });
+M.addEventListener('input', e => { const b = e.target.dataset.b; if (!b) return; const [o, k] = wezel(b), v = e.target.type === 'checkbox' ? e.target.checked : e.target.value; o[k] = e.target.type === 'number' || b === 'ustawienia.oknoCo' ? +v : v;
+  const d = e.target.closest('details'); if (d && /pytania\.\d+\.p$/.test(b)) d.querySelector('summary span:nth-child(2)').textContent = v || 'Nowe pytanie'; stan() });
+M.addEventListener('change', async e => { const t = e.target;
+  if (t.type === 'number') { t.value = Math.min(+t.max, Math.max(+t.min, +t.value || +t.min)); const [o, k] = wezel(t.dataset.b); o[k] = +t.value; stan() }
+  if (/znak|kolor|widoczny$/.test(t.dataset.b || '')) rysuj();
+  if (t.id === 'plik' && t.files[0]) { try { const b = await createImageBitmap(t.files[0]), c = document.createElement('canvas'); c.width = 960; c.height = 640; const m = Math.max(960 / b.width, 640 / b.height); c.getContext('2d').drawImage(b, 480 - b.width * m / 2, 320 - b.height * m / 2, b.width * m, b.height * m); let u = c.toDataURL('image/webp', .8); const typ = u.startsWith('data:image/webp') ? 'webp' : 'jpg'; if (typ === 'jpg') u = c.toDataURL('image/jpeg', .8); const s = `obrazy/${T[widok.t][widok.i].id}-${Date.now().toString(36)}.${typ}`; obrazki[s] = u; A.obraz({ o: s }) } catch { powiedz('Nie mogę otworzyć tego obrazka', '<p>Spróbuj z plikiem JPG albo PNG.</p>') } }
+  if (t.id === 'import' && t.files[0]) { try { const n = JSON.parse(await t.files[0].text()); if (!Array.isArray(n.testy) || !Array.isArray(n.kim) || !n.ustawienia || !Array.isArray(n.rolki) || !Array.isArray(n.sociale) || !n.artykul) throw 0; uzupelnij(n); zmien(() => T = n, 'Wczytano kopię') } catch { powiedz('To nie jest kopia quizów', '<p>Wybierz plik pobrany przyciskiem „Pobierz kopię”.</p>') } t.value = '' } });
+M.addEventListener('toggle', e => { if (e.target.open && e.target.dataset.n) widok.otw = +e.target.dataset.n }, true);
+M.addEventListener('submit', async e => { e.preventDefault(); if (e.target.id !== 'fp') return; const r = $('#repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), k = $('#klucz').value.trim(); if (!/^[\w.-]+\/[\w.-]+$/.test(r)) return tost('Repozytorium wpisz jako konto/nazwa');
+  if (!k && !klucz()) return tost('Wklej klucz'); const przed = [mag.get('repo'), mag.get('klucz'), mag.get('klucz', sessionStorage)];
+  mag.set('repo', r); if (k) { mag.set('klucz', null); mag.set('klucz', null, sessionStorage); mag.set('klucz', k, $('#pam').checked ? localStorage : sessionStorage) }
+  try { await zGitHuba(); widok = { k: 'quizy' }; await wczytaj(); tost('Połączono') } catch (x) { mag.set('repo', przed[0]); mag.set('klucz', przed[1]); mag.set('klucz', przed[2], sessionStorage); powiedz('Nie udało się połączyć', `<p>${esc(x.message)}</p>`) } });
+$('#publikuj').onclick = () => publikuj(); $('#podglad').onclick = () => T && podglad(widok.k === 'edycja' && T[widok.t][widok.i].pytania.length ? T[widok.t][widok.i].id : '');
+addEventListener('beforeunload', e => { if (zajety) e.preventDefault() });
+wczytaj();
+}
+</script>
+</body>
+</html>

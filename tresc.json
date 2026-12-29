@@ -1,0 +1,1222 @@
+{
+ "wersja": 2,
+ "zmieniono": "",
+ "ustawienia": {
+  "strona": "https://www.niezbadane-krainy.pl",
+  "adresApki": "",
+  "naglowek": "Siadaj, Wędrowcze. Zadam Ci kilka pytań.",
+  "podtytul": "Sprawdź, kim byłbyś w świecie fantasy i ile naprawdę o nim wiesz. A potem wyzwij znajomych.",
+  "ilePytan": 10,
+  "sekundy": 25,
+  "oknoCo": 2,
+  "mieszanka": true
+ },
+ "artykul": {
+  "tytul": "8 nadchodzących gier fantasy, na które warto czekać",
+  "url": "https://www.niezbadane-krainy.pl/8-nadchodzacych-gier-na-ktore-warto-czekac-fantasy-rpg-i-wielkie-przygody-2027-roku-i-pozniej"
+ },
+ "sociale": [
+  {
+   "nazwa": "Facebook",
+   "url": "https://www.facebook.com/profile.php?id=61576589696075",
+   "zacheta": "Newsy, memy i kłótnie o to, kto by wygrał. Dołącz do kompanii."
+  },
+  {
+   "nazwa": "TikTok",
+   "url": "https://www.tiktok.com/@niezbadane_krainy",
+   "zacheta": "Krótkie opowieści ze światów fantasy. Siadaj, coś Ci opowiem."
+  },
+  {
+   "nazwa": "Instagram",
+   "url": "https://www.instagram.com/niezbadane_krainy",
+   "zacheta": "Rolki, porównania i głosowania. Kronikarz wrzuca, Ty wybierasz."
+  },
+  {
+   "nazwa": "Discord",
+   "url": "https://discord.gg/nz5ePvN7",
+   "zacheta": "Karczma otwarta całą dobę. Pogadaj z innymi wędrowcami."
+  }
+ ],
+ "rolki": [
+  {
+   "tytul": "Jest 2010, właśnie wróciłeś ze szkoły i odpaliłeś Gothica 3",
+   "url": "https://www.instagram.com/niezbadane_krainy/reel/DTDCOGQDLm6/",
+   "swiat": "gothic"
+  },
+  {
+   "tytul": "Najbardziej popieprzone światy fantasy, w których nie chciałbym się znaleźć",
+   "url": "https://www.instagram.com/niezbadane_krainy/reel/DUV9skxjN8H/",
+   "swiat": ""
+  }
+ ],
+ "kim": [
+  {
+   "id": "tiara",
+   "nazwa": "Tiara Przydziału",
+   "pytanie": "Do którego domu trafisz?",
+   "obraz": "tiara",
+   "widoczny": true,
+   "test": "hp",
+   "wynikPrzed": "Twój dom to",
+   "wyniki": [
+    {
+     "nazwa": "Gryffindor",
+     "znak": "plomien",
+     "kolor": "#a3262a",
+     "opis": "Najpierw wchodzisz, potem pytasz, czy było wolno. Przyjaciele mogą na Ciebie liczyć, nawet gdy plan jest fatalny. Zwłaszcza wtedy."
+    },
+    {
+     "nazwa": "Hufflepuff",
+     "znak": "lisc",
+     "kolor": "#b98a1d",
+     "opis": "Trzymasz ekipę w kupie i pamiętasz, kto jeszcze nie jadł. Inni gonią za sławą, a Ty po prostu robisz swoje. I robisz to dobrze."
+    },
+    {
+     "nazwa": "Ravenclaw",
+     "znak": "gwiazda",
+     "kolor": "#27508c",
+     "opis": "Masz czternaście otwartych kart i każda jest ważna. Zanim ktoś skończy pytanie, Ty już szukasz źródeł."
+    },
+    {
+     "nazwa": "Slytherin",
+     "znak": "ksiezyc",
+     "kolor": "#1f7048",
+     "opis": "Zawsze widzisz trzy ruchy naprzód i jedno tylne wyjście. Nie jesteś zły. Po prostu lubisz wygrywać."
+    }
+   ],
+   "pytania": [
+    {
+     "p": "W nocy słyszysz hałas w zamkniętym skrzydle zamku. Co robisz?",
+     "o": [
+      "Idę sprawdzić, od tego mam nogi",
+      "Budzę resztę, żeby nikt nie poszedł sam",
+      "Najpierw szukam, co się tam kiedyś wydarzyło",
+      "Czekam, aż ktoś inny pójdzie i wróci z wieściami"
+     ]
+    },
+    {
+     "p": "Znajdujesz sakiewkę pełną galeonów. Twój pierwszy odruch?",
+     "o": [
+      "Biegnę za tym, kto ją zgubił",
+      "Pytam wszystkich wokół, czyja to",
+      "Oglądam ją, może są na niej inicjały",
+      "Rozglądam się, czy ktoś patrzy"
+     ]
+    },
+    {
+     "p": "Masz jutro ważny egzamin. Jak wygląda Twój wieczór?",
+     "o": [
+      "Jakoś to będzie, idę na miotłę",
+      "Uczymy się razem i robię wszystkim herbatę",
+      "Powtarzam trzeci raz, bo temat mnie wciągnął",
+      "Załatwiam pytania od kogoś ze starszego rocznika"
+     ]
+    },
+    {
+     "p": "Co najbardziej denerwuje Cię w ludziach?",
+     "o": [
+      "Tchórzostwo",
+      "Nielojalność",
+      "Głupota z wyboru",
+      "Brak ambicji"
+     ]
+    },
+    {
+     "p": "Wybierasz jeden magiczny przedmiot. Który?",
+     "o": [
+      "Miecz, który pojawia się w potrzebie",
+      "Kociołek, który nigdy nie jest pusty",
+      "Księga, która odpowiada na pytania",
+      "Płaszcz, w którym nikt mnie nie zauważy"
+     ]
+    },
+    {
+     "p": "Twój przyjaciel ma kłopoty i sam jest sobie winien. Co wtedy?",
+     "o": [
+      "Staję obok niego i bierzemy to na klatę",
+      "Pomagam mu to naprawić, bez wypominania",
+      "Rozkładam problem na części i szukam wyjścia",
+      "Wyciągam go, ale będzie mi winien przysługę"
+     ]
+    },
+    {
+     "p": "Jak chcesz zostać zapamiętany?",
+     "o": [
+      "Jako ktoś, kto się nie cofnął",
+      "Jako ktoś, na kogo można było liczyć",
+      "Jako ktoś, kto odkrył coś nowego",
+      "Jako ktoś, kto zaszedł najdalej"
+     ]
+    },
+    {
+     "p": "Tiara waha się i pyta, czego chcesz. Co odpowiadasz?",
+     "o": [
+      "Przygody",
+      "Dobrych ludzi wokół",
+      "Biblioteki bez godzin zamknięcia",
+      "Znajomości, które się przydadzą"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "druzyna",
+   "nazwa": "Karczma pod Kompasem",
+   "pytanie": "Kim jesteś w drużynie?",
+   "obraz": "druzyna",
+   "widoczny": true,
+   "test": "",
+   "wynikPrzed": "W drużynie jesteś jak",
+   "wyniki": [
+    {
+     "nazwa": "Wojownik",
+     "znak": "miecz",
+     "kolor": "#96402a",
+     "opis": "Plan? Ty jesteś planem. Wchodzisz pierwszy, wychodzisz ostatni i nosisz cudze plecaki, bo tak szybciej."
+    },
+    {
+     "nazwa": "Mag",
+     "znak": "gwiazda",
+     "kolor": "#4a4a9c",
+     "opis": "Dziewięćdziesiąt procent czasu czytasz, a przez pozostałe dziesięć coś płonie. Drużyna Cię potrzebuje i trochę się Ciebie boi."
+    },
+    {
+     "nazwa": "Łotrzyk",
+     "znak": "ksiezyc",
+     "kolor": "#2c5f5a",
+     "opis": "Zamki są dla Ciebie sugestią. Nikt nie wie, skąd masz ten pierścień, i wszyscy wolą nie pytać."
+    },
+    {
+     "nazwa": "Bard",
+     "znak": "nuta",
+     "kolor": "#8c5a1c",
+     "opis": "Zagadałeś już smoka, strażnika i karczmarza. Walczyć umiesz tak sobie, ale to Twoją wersję wydarzeń zapamięta świat."
+    }
+   ],
+   "pytania": [
+    {
+     "p": "Drużyna wchodzi do karczmy. Gdzie Cię szukać?",
+     "o": [
+      "Przy stole, na którym siłują się na rękę",
+      "W kącie, z książką i świecą",
+      "Pod ścianą, z widokiem na wszystkie drzwi",
+      "Na stole, z kuflem i opowieścią"
+     ]
+    },
+    {
+     "p": "Drogę blokuje troll. Co proponujesz?",
+     "o": [
+      "Odsuńcie się, zajmę się tym",
+      "Dajcie mi chwilę, gdzieś mam na to zaklęcie",
+      "Obejdziemy go, zanim się zorientuje",
+      "Zagadam go, wygląda na samotnego"
+     ]
+    },
+    {
+     "p": "Co na pewno masz w plecaku?",
+     "o": [
+      "Osełkę i zapas mięsa",
+      "Zwoje, składniki i notatki",
+      "Wytrychy i linę",
+      "Instrument i czystą koszulę"
+     ]
+    },
+    {
+     "p": "Znajdujecie skarb. Jak go dzielimy?",
+     "o": [
+      "Po równo, jak wszystko",
+      "Biorę tylko te dziwne, świecące rzeczy",
+      "Już podzielone. Nie musicie liczyć",
+      "Wydajemy razem na ucztę"
+     ]
+    },
+    {
+     "p": "Czego boisz się najbardziej?",
+     "o": [
+      "Że zawiodę drużynę w walce",
+      "Że czegoś nie zrozumiem",
+      "Że mnie ktoś przejrzy",
+      "Że zostanę zapomniany"
+     ]
+    },
+    {
+     "p": "Nocna warta. Co robisz?",
+     "o": [
+      "Stoję i pilnuję. To poważna sprawa",
+      "Badam gwiazdy i notuję",
+      "Siedzę na drzewie, nikt mnie nie widzi",
+      "Nucę, żeby wszystkim lepiej się spało"
+     ]
+    },
+    {
+     "p": "Jak kończy się Twoja legenda?",
+     "o": [
+      "Pomnikiem na rynku",
+      "Wieżą pełną ksiąg",
+      "Nikt nie wie, zniknąłem",
+      "Piosenką, którą znają wszyscy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oboz",
+   "nazwa": "Witamy w Kolonii",
+   "pytanie": "Który obóz jest Twój?",
+   "obraz": "oboz",
+   "widoczny": true,
+   "test": "gothic",
+   "wynikPrzed": "Twoje miejsce to",
+   "wyniki": [
+    {
+     "nazwa": "Stary Obóz",
+     "znak": "miecz",
+     "kolor": "#9c2f24",
+     "opis": "Porządek musi być, a najlepiej, żeby to Ty go pilnował. Płacisz za ochronę tylko do czasu, aż sam zaczniesz ją pobierać."
+    },
+    {
+     "nazwa": "Nowy Obóz",
+     "znak": "plomien",
+     "kolor": "#2d5f86",
+     "opis": "Nikt Ci nie będzie mówił, co masz robić. Ryż, wolność i mocny trunek w karczmie na jeziorze w zupełności wystarczą."
+    },
+    {
+     "nazwa": "Bractwo Śniącego",
+     "znak": "lisc",
+     "kolor": "#4c7336",
+     "opis": "Szukasz sensu, a znalazłeś bagno i świetnych ludzi. Czasem lepiej nie pytać, co jest w tym skręcie."
+    }
+   ],
+   "pytania": [
+    {
+     "p": "Właśnie wrzucono Cię za Barierę. Pierwsza myśl?",
+     "o": [
+      "Kto tu rządzi i jak się do niego dostać",
+      "Jak się stąd wydostać",
+      "Może tak właśnie miało być"
+     ]
+    },
+    {
+     "p": "Strażnik żąda opłaty za ochronę. Co robisz?",
+     "o": [
+      "Płacę i zapamiętuję, komu",
+      "Śmieję mu się w twarz",
+      "Częstuję go czymś na rozluźnienie"
+     ]
+    },
+    {
+     "p": "Twój wymarzony wieczór w Kolonii?",
+     "o": [
+      "Walki na arenie i zakłady",
+      "Karczma, kufel i kłótnia o plan ucieczki",
+      "Ognisko na bagnach i długie rozmowy"
+     ]
+    },
+    {
+     "p": "Znajdujesz bryłkę rudy. Co z nią zrobisz?",
+     "o": [
+      "Zainwestuję w lepszy pancerz",
+      "Dorzucę do wspólnej sprawy",
+      "Oddam, rzeczy tylko ciążą"
+     ]
+    },
+    {
+     "p": "Jaka praca Ci pasuje?",
+     "o": [
+      "Dowodzenie ludźmi",
+      "Skoki na konwoje",
+      "Zbieranie ziół"
+     ]
+    },
+    {
+     "p": "Co myślisz o magii?",
+     "o": [
+      "Dobrze mieć magów po swojej stronie",
+      "Niech wreszcie wysadzą tę Barierę",
+      "Magia to sny, trzeba tylko słuchać"
+     ]
+    },
+    {
+     "p": "Za co ludzie Cię cenią?",
+     "o": [
+      "Dotrzymuję umów",
+      "Mówię, co myślę",
+      "Przy mnie każdy się uspokaja"
+     ]
+    }
+   ]
+  }
+ ],
+ "testy": [
+  {
+   "id": "hp",
+   "nazwa": "Harry Potter",
+   "opis": "Od peronu po Zakazany Las",
+   "obraz": "hp",
+   "widoczny": true,
+   "artykul": {
+    "tytul": "Harry Potter HBO: dlaczego nowy serial pozytywnie mnie zaskoczył?",
+    "url": "https://www.niezbadane-krainy.pl/harry-potter-hbo---dlaczego-nowy-serial-pozytywnie-mnie-zaskoczyl"
+   },
+   "pytania": [
+    {
+     "id": "q00",
+     "p": "Z którego peronu odjeżdża Ekspres do Hogwartu?",
+     "o": [
+      "9 i ¾",
+      "7 i ½",
+      "10 i ¼",
+      "13"
+     ],
+     "c": "Wejście kryje się w barierce między peronami 9 i 10 na King’s Cross."
+    },
+    {
+     "id": "q01",
+     "p": "Jaki kształt ma patronus Harry’ego?",
+     "o": [
+      "Jeleń",
+      "Pies",
+      "Wydra",
+      "Feniks"
+     ],
+     "c": "Taki sam jak animagiczna postać jego ojca, Jamesa."
+    },
+    {
+     "id": "q02",
+     "p": "Które zaklęcie wytrąca przeciwnikowi różdżkę z ręki?",
+     "o": [
+      "Expelliarmus",
+      "Lumos",
+      "Alohomora",
+      "Accio"
+     ],
+     "c": "To popisowe zaklęcie Harry’ego, nawet w starciu z Voldemortem."
+    },
+    {
+     "id": "q03",
+     "p": "Jak nazywa się skrzat, który służył Malfoyom?",
+     "o": [
+      "Zgredek",
+      "Stworek",
+      "Mrużka",
+      "Irytek"
+     ],
+     "c": "Wolność dała mu skarpetka."
+    },
+    {
+     "id": "q04",
+     "p": "Ile punktów daje złapanie złotego znicza?",
+     "o": [
+      "150",
+      "50",
+      "100",
+      "200"
+     ],
+     "c": "I zwykle od razu kończy mecz quidditcha."
+    },
+    {
+     "id": "q05",
+     "p": "W jakie zwierzę zmienia się Syriusz Black?",
+     "o": [
+      "W czarnego psa",
+      "W szczura",
+      "W wilka",
+      "W kruka"
+     ],
+     "c": "Stąd jego przezwisko: Łapa."
+    },
+    {
+     "id": "q06",
+     "p": "Jak nazywa się wioska czarodziejów obok Hogwartu?",
+     "o": [
+      "Hogsmeade",
+      "Dolina Godryka",
+      "Little Whinging",
+      "Ottery St Catchpole"
+     ],
+     "c": "Uczniowie mogą ją odwiedzać od trzeciej klasy, z pisemną zgodą opiekuna."
+    },
+    {
+     "id": "q07",
+     "p": "Kto podarował Harry’emu Mapę Huncwotów?",
+     "o": [
+      "Fred i George",
+      "Remus Lupin",
+      "Hagrid",
+      "Syriusz Black"
+     ],
+     "c": "Bliźniacy podwędzili ją wcześniej z gabinetu Filcha."
+    },
+    {
+     "id": "q08",
+     "p": "Co rośnie nad tajnym przejściem do Wrzeszczącej Chaty?",
+     "o": [
+      "Wierzba bijąca",
+      "Diabelskie sidła",
+      "Mandragora",
+      "Stary dąb"
+     ],
+     "c": "Posadzono ją z myślą o Remusie Lupinie i jego pełniach."
+    },
+    {
+     "id": "q09",
+     "p": "Co stanowi rdzeń różdżki Harry’ego?",
+     "o": [
+      "Pióro feniksa",
+      "Włos jednorożca",
+      "Włókno ze smoczego serca",
+      "Włos testrala"
+     ],
+     "c": "Drugie pióro tego samego feniksa trafiło do różdżki Voldemorta."
+    },
+    {
+     "id": "q0a",
+     "p": "Kto napisał podręcznik „Fantastyczne zwierzęta i jak je znaleźć”?",
+     "o": [
+      "Newt Skamander",
+      "Gilderoy Lockhart",
+      "Bathilda Bagshot",
+      "Rubeus Hagrid"
+     ],
+     "c": "Po latach doczekał się własnej serii filmów."
+    },
+    {
+     "id": "q0b",
+     "p": "Czego uczy Severus Snape, gdy Harry trafia do Hogwartu?",
+     "o": [
+      "Eliksirów",
+      "Transmutacji",
+      "Zielarstwa",
+      "Historii magii"
+     ],
+     "c": "Choć przez lata starał się o obronę przed czarną magią."
+    }
+   ]
+  },
+  {
+   "id": "tolkien",
+   "nazwa": "Śródziemie",
+   "opis": "Pierścienie, elfy i drugie śniadanie",
+   "obraz": "tolkien",
+   "widoczny": true,
+   "artykul": {
+    "tytul": "Jedyny Pierścień: jak naprawdę działa najpotężniejszy artefakt Śródziemia?",
+    "url": "https://www.niezbadane-krainy.pl/jedyny-pierscien---jak-naprawde-dziala-najpotezniejszy-artefakt-srodziemia-ksiega-wedrowca-fantasy---wladca-pierscieni"
+   },
+   "pytania": [
+    {
+     "id": "q10",
+     "p": "Ile Pierścieni Władzy dostali władcy krasnoludów?",
+     "o": [
+      "Siedem",
+      "Trzy",
+      "Pięć",
+      "Dziewięć"
+     ],
+     "c": "Trzy dostały elfy, a dziewięć ludzie. Ci ostatni skończyli jako Nazgûle."
+    },
+    {
+     "id": "q11",
+     "p": "Kto odciął Sauronowi palec z Jedynym Pierścieniem?",
+     "o": [
+      "Isildur",
+      "Aragorn",
+      "Elrond",
+      "Gil-galad"
+     ],
+     "c": "Zrobił to złamanym mieczem swojego ojca, Elendila."
+    },
+    {
+     "id": "q12",
+     "p": "Jak nazywa się mieczyk, który Bilbo oddał Frodowi?",
+     "o": [
+      "Żądło",
+      "Glamdring",
+      "Andúril",
+      "Orkrist"
+     ],
+     "c": "Świeci na niebiesko, gdy w pobliżu są orkowie."
+    },
+    {
+     "id": "q13",
+     "p": "Jak nazywa się koń Gandalfa?",
+     "o": [
+      "Cienistogrzywy",
+      "Bill",
+      "Hasufel",
+      "Śnieżnogrzywy"
+     ],
+     "c": "To najszybszy z rumaków Rohanu."
+    },
+    {
+     "id": "q14",
+     "p": "Który smok zajął Samotną Górę?",
+     "o": [
+      "Smaug",
+      "Glaurung",
+      "Ancalagon",
+      "Balerion"
+     ],
+     "c": "Balerion to też smok, ale z Westeros."
+    },
+    {
+     "id": "q15",
+     "p": "Jak Gollum nazywał się, zanim znalazł go Pierścień?",
+     "o": [
+      "Sméagol",
+      "Déagol",
+      "Gríma",
+      "Bombur"
+     ],
+     "c": "Déagol był jego krewnym i to on pierwszy podniósł Pierścień z rzeki."
+    },
+    {
+     "id": "q16",
+     "p": "Gdzie Drużyna Pierścienia traci Gandalfa?",
+     "o": [
+      "W Morii",
+      "W Rivendell",
+      "W Isengardzie",
+      "Na Wichrowym Czubie"
+     ],
+     "c": "Na moście Khazad-dûm, w starciu z Balrogiem."
+    },
+    {
+     "id": "q17",
+     "p": "Ilu członków liczyła Drużyna Pierścienia?",
+     "o": [
+      "Dziewięciu",
+      "Siedmiu",
+      "Ośmiu",
+      "Dwunastu"
+     ],
+     "c": "Dziewięciu Wędrowców miało odpowiadać dziewięciu Nazgûlom."
+    },
+    {
+     "id": "q18",
+     "p": "Którą krainą władał król Théoden?",
+     "o": [
+      "Rohanem",
+      "Gondorem",
+      "Arnorem",
+      "Mordorem"
+     ],
+     "c": "To kraina jeźdźców, a jej stolicą jest Edoras."
+    },
+    {
+     "id": "q19",
+     "p": "Jak nazywa się stolica Gondoru z czasów Wojny o Pierścień?",
+     "o": [
+      "Minas Tirith",
+      "Minas Morgul",
+      "Edoras",
+      "Helmowy Jar"
+     ],
+     "c": "Miasto ma siedem poziomów, wykutych w zboczu góry."
+    },
+    {
+     "id": "q1a",
+     "p": "Kto zadał śmiertelny cios Czarnoksiężnikowi z Angmaru?",
+     "o": [
+      "Éowyna",
+      "Aragorn",
+      "Faramir",
+      "Legolas"
+     ],
+     "c": "Pomógł jej Merry. Przepowiednia mówiła, że nie zginie z ręki męża."
+    },
+    {
+     "id": "q1b",
+     "p": "Kim są entowie?",
+     "o": [
+      "Pasterzami drzew",
+      "Górskimi olbrzymami",
+      "Duchami bagien",
+      "Leśnymi elfami"
+     ],
+     "c": "Najstarszy z nich, Drzewiec, nie lubi pochopnych decyzji."
+    }
+   ]
+  },
+  {
+   "id": "wiedzmin",
+   "nazwa": "Wiedźmin",
+   "opis": "Książki, gry i kilka monet",
+   "obraz": "wiedzmin",
+   "widoczny": true,
+   "artykul": {
+    "tytul": "Najlepsze mody do Wiedźmina 1: poradnik instalacji",
+    "url": "https://www.niezbadane-krainy.pl/najlepsze-mody-do-wiedzmina-1---poradnik-instalacji"
+   },
+   "pytania": [
+    {
+     "id": "q20",
+     "p": "Jak nazywa się siedziba wiedźminów ze Szkoły Wilka?",
+     "o": [
+      "Kaer Morhen",
+      "Kaer Trolde",
+      "Aretuza",
+      "Novigrad"
+     ],
+     "c": "Kaer Trolde też istnieje, ale leży na wyspach Skellige."
+    },
+    {
+     "id": "q21",
+     "p": "Jak Geralt nazywa każdego swojego konia?",
+     "o": [
+      "Płotka",
+      "Kelpie",
+      "Cień",
+      "Burza"
+     ],
+     "c": "Kelpie to czarna klacz Ciri."
+    },
+    {
+     "id": "q22",
+     "p": "Na co wiedźmini noszą srebrny miecz?",
+     "o": [
+      "Na potwory",
+      "Na ludzi",
+      "Na smoki",
+      "Na pokaz"
+     ],
+     "c": "Stalowy jest na ludzi. Choć w książkach Geralt powtarza, że oba są na potwory."
+    },
+    {
+     "id": "q23",
+     "p": "Jak nazywa się bard i przyjaciel Geralta?",
+     "o": [
+      "Jaskier",
+      "Zoltan",
+      "Vesemir",
+      "Regis"
+     ],
+     "c": "Zachodnim czytelnikom znany jako Dandelion."
+    },
+    {
+     "id": "q24",
+     "p": "Czym pachnie Yennefer?",
+     "o": [
+      "Bzem i agrestem",
+      "Różą i miodem",
+      "Lawendą i dymem",
+      "Wanilią i miętą"
+     ],
+     "c": "Te perfumy są pierwszym tropem w „Dzikim Gonie”."
+    },
+    {
+     "id": "q25",
+     "p": "Z którego królestwa pochodzi Ciri?",
+     "o": [
+      "Z Cintry",
+      "Z Temerii",
+      "Z Redanii",
+      "Z Kaedwen"
+     ],
+     "c": "Była wnuczką królowej Calanthe, zwanej Lwicą z Cintry."
+    },
+    {
+     "id": "q26",
+     "p": "W jaką grę karcianą gra się w „Dzikim Gonie”?",
+     "o": [
+      "W gwinta",
+      "W oczko",
+      "W tarota",
+      "W pasjansa"
+     ],
+     "c": "Okazała się tak popularna, że doczekała się osobnej gry."
+    },
+    {
+     "id": "q27",
+     "p": "W którym dodatku Geralt trafia do Toussaint?",
+     "o": [
+      "Krew i wino",
+      "Serca z kamienia",
+      "Zabójcy królów",
+      "Cena neutralności"
+     ],
+     "c": "W nagrodę dostaje własną winnicę, Corvo Bianco."
+    },
+    {
+     "id": "q28",
+     "p": "Pod jakim ponurym przydomkiem znany jest Geralt?",
+     "o": [
+      "Rzeźnik z Blaviken",
+      "Kat z Wyzimy",
+      "Upiór z Rivii",
+      "Rzeźnik z Novigradu"
+     ],
+     "c": "To pamiątka po starciu z Renfri i jej bandą na targu."
+    },
+    {
+     "id": "q29",
+     "p": "Który znak służy do rzucania ogniem?",
+     "o": [
+      "Igni",
+      "Aard",
+      "Quen",
+      "Yrden"
+     ],
+     "c": "Aard odpycha, Quen chroni, Yrden zastawia pułapkę."
+    },
+    {
+     "id": "q2a",
+     "p": "Którym państwem włada cesarz Emhyr var Emreis?",
+     "o": [
+      "Nilfgaardem",
+      "Redanią",
+      "Temerią",
+      "Skellige"
+     ],
+     "c": "Zwą go Białym Płomieniem Tańczącym na Kurhanach Wrogów."
+    },
+    {
+     "id": "q2b",
+     "p": "Kto napisał sagę o wiedźminie?",
+     "o": [
+      "Andrzej Sapkowski",
+      "Jacek Dukaj",
+      "Jarosław Grzędowicz",
+      "Andrzej Pilipiuk"
+     ],
+     "c": "Pierwsze opowiadanie ukazało się w „Fantastyce” w 1986 roku."
+    }
+   ]
+  },
+  {
+   "id": "gothic",
+   "nazwa": "Gothic",
+   "opis": "Dla tych, co wracali do Kolonii",
+   "obraz": "gothic",
+   "widoczny": true,
+   "artykul": {
+    "tytul": "Gothic Remake: pierwsze wrażenia, czyli powrót do Górniczej Doliny",
+    "url": "https://www.niezbadane-krainy.pl/kronikarz-gra-gothic-remake-pierwsze-wrazenia-czyli-powrot-do-gorniczej-doliny%21"
+   },
+   "pytania": [
+    {
+     "id": "q30",
+     "p": "Jak nazywa się główny bohater Gothica?",
+     "o": [
+      "Nie ma imienia",
+      "Diego",
+      "Marvin",
+      "Gorn"
+     ],
+     "c": "Fani mówią na niego Bezimienny. Gdy próbuje się przedstawić, ktoś mu przerywa."
+    },
+    {
+     "id": "q31",
+     "p": "Co wydobywają skazańcy w Górniczej Dolinie?",
+     "o": [
+      "Magiczną rudę",
+      "Złoto",
+      "Srebro",
+      "Węgiel"
+     ],
+     "c": "Król potrzebuje jej na broń do wojny z orkami."
+    },
+    {
+     "id": "q32",
+     "p": "Kto stoi na czele Starego Obozu?",
+     "o": [
+      "Gomez",
+      "Lee",
+      "Y’Berion",
+      "Lares"
+     ],
+     "c": "Rządzi z zamku, w otoczeniu magnatów."
+    },
+    {
+     "id": "q33",
+     "p": "Kto jako pierwszy pomaga bohaterowi po wrzuceniu do Kolonii?",
+     "o": [
+      "Diego",
+      "Milten",
+      "Lester",
+      "Xardas"
+     ],
+     "c": "Diego, Milten, Gorn i Lester zostają z nami na całą serię."
+    },
+    {
+     "id": "q34",
+     "p": "Do kogo modli się Bractwo z obozu na bagnach?",
+     "o": [
+      "Do Śniącego",
+      "Do Innosa",
+      "Do Adanosa",
+      "Do Kruka"
+     ],
+     "c": "Jak się okazuje, nie był to najlepszy wybór."
+    },
+    {
+     "id": "q35",
+     "p": "Który bóg jest patronem ognia i światła?",
+     "o": [
+      "Innos",
+      "Adanos",
+      "Beliar",
+      "Śniący"
+     ],
+     "c": "Adanos strzeże równowagi, a Beliar włada ciemnością."
+    },
+    {
+     "id": "q36",
+     "p": "Jak nazywa się nekromanta mieszkający w wieży?",
+     "o": [
+      "Xardas",
+      "Corristo",
+      "Saturas",
+      "Pyrokar"
+     ],
+     "c": "Kiedyś był magiem ognia i pomagał stworzyć Barierę."
+    },
+    {
+     "id": "q37",
+     "p": "Kto dowodzi najemnikami w Nowym Obozie?",
+     "o": [
+      "Lee",
+      "Gomez",
+      "Thorus",
+      "Cor Angar"
+     ],
+     "c": "Zanim trafił do Kolonii, był generałem króla."
+    },
+    {
+     "id": "q38",
+     "p": "Co palą i sprzedają nowicjusze z bagien?",
+     "o": [
+      "Bagienne ziele",
+      "Ogniste ziele",
+      "Królewski szczaw",
+      "Piekielnik"
+     ],
+     "c": "Towar rozchodził się po całej Kolonii."
+    },
+    {
+     "id": "q39",
+     "p": "Jaki tytuł nosi dodatek do Gothica II?",
+     "o": [
+      "Noc Kruka",
+      "Zmierzch bogów",
+      "Powrót Śniącego",
+      "Arcania"
+     ],
+     "c": "Dorzucił krainę Jarkendar i mocno podkręcił trudność."
+    },
+    {
+     "id": "q3a",
+     "p": "Jak nazywa się król Myrtany?",
+     "o": [
+      "Rhobar II",
+      "Gomez I",
+      "Lee II",
+      "Zuben"
+     ],
+     "c": "Zuben też rządzi, ale w pustynnym Varancie."
+    },
+    {
+     "id": "q3b",
+     "p": "Kto jest bohaterem „Kronik Myrtany: Archolos”?",
+     "o": [
+      "Marvin",
+      "Jorn",
+      "Diego",
+      "Lares"
+     ],
+     "c": "To polski mod do Gothica II, dostępny za darmo."
+    }
+   ]
+  },
+  {
+   "id": "got",
+   "nazwa": "Gra o tron",
+   "opis": "Westeros nie wybacza błędów",
+   "obraz": "got",
+   "widoczny": true,
+   "artykul": {
+    "tytul": "„Rycerz Siedmiu Królestw” to najlepsza odtrutka na „Ród smoka”",
+    "url": "https://www.niezbadane-krainy.pl/rycerz-siedmiu-krolestw-to-najlepsza-odtrutka-na-rod-smoka-recenzja"
+   },
+   "pytania": [
+    {
+     "id": "q40",
+     "p": "Jak brzmi dewiza rodu Starków?",
+     "o": [
+      "Nadchodzi zima",
+      "Ogień i krew",
+      "Nasza jest furia",
+      "Rośniemy w siłę"
+     ],
+     "c": "Większość rodów się przechwala. Starkowie ostrzegają."
+    },
+    {
+     "id": "q41",
+     "p": "Jakie zwierzę widnieje w herbie Lannisterów?",
+     "o": [
+      "Lew",
+      "Jeleń",
+      "Smok",
+      "Kraken"
+     ],
+     "c": "Jeleń należy do Baratheonów, a kraken do Greyjoyów."
+    },
+    {
+     "id": "q42",
+     "p": "Jak nazywa się wilkor Jona Snow?",
+     "o": [
+      "Duch",
+      "Szary Wicher",
+      "Lato",
+      "Nymeria"
+     ],
+     "c": "Biały i cichy, najmniejszy z całego miotu."
+    },
+    {
+     "id": "q43",
+     "p": "Który smok NIE należał do Daenerys?",
+     "o": [
+      "Balerion",
+      "Drogon",
+      "Rhaegal",
+      "Viserion"
+     ],
+     "c": "Balerion Czarny Strach nosił na grzbiecie Aegona Zdobywcę."
+    },
+    {
+     "id": "q44",
+     "p": "Jak nazywa się miecz Aryi?",
+     "o": [
+      "Igła",
+      "Lód",
+      "Długi Pazur",
+      "Wierny Przysiędze"
+     ],
+     "c": "Dostała ją od Jona, zanim ruszył na Mur."
+    },
+    {
+     "id": "q45",
+     "p": "Jakie nazwisko noszą nieślubne dzieci szlachty na Północy?",
+     "o": [
+      "Snow",
+      "Sand",
+      "Rivers",
+      "Stone"
+     ],
+     "c": "Sand to Dorne, Rivers to Dorzecze, a Stone to Dolina."
+    },
+    {
+     "id": "q46",
+     "p": "Kto z rodu Starków zginął na Krwawych Godach?",
+     "o": [
+      "Robb",
+      "Bran",
+      "Sansa",
+      "Rickon"
+     ],
+     "c": "Gospodarzem wesela był Walder Frey."
+    },
+    {
+     "id": "q47",
+     "p": "Z czego wykuto Żelazny Tron?",
+     "o": [
+      "Z mieczy pokonanych",
+      "Z kości smoka",
+      "Ze zbroi Aegona",
+      "Z żelaza spod Muru"
+     ],
+     "c": "Broń stopił smoczy ogień Baleriona."
+    },
+    {
+     "id": "q48",
+     "p": "Jak nazywa się giermek ser Duncana Wysokiego?",
+     "o": [
+      "Jajo",
+      "Pod",
+      "Edric",
+      "Hodor"
+     ],
+     "c": "Ogolona głowa ukrywała, że chłopak jest Targaryenem."
+    },
+    {
+     "id": "q49",
+     "p": "Gdzie mieści się główna siedziba Nocnej Straży?",
+     "o": [
+      "W Czarnym Zamku",
+      "W Winterfell",
+      "W Harrenhal",
+      "W Orlim Gnieździe"
+     ],
+     "c": "Na Murze stoi dziewiętnaście zamków, ale większość opustoszała."
+    },
+    {
+     "id": "q4a",
+     "p": "Co znaczy „valar morghulis”?",
+     "o": [
+      "Wszyscy muszą umrzeć",
+      "Wszyscy muszą służyć",
+      "Ogień i krew",
+      "Zima się skończyła"
+     ],
+     "c": "Odpowiada się „valar dohaeris”: wszyscy muszą służyć."
+    },
+    {
+     "id": "q4b",
+     "p": "Kto napisał „Pieśń Lodu i Ognia”?",
+     "o": [
+      "George R.R. Martin",
+      "Robert Jordan",
+      "Terry Pratchett",
+      "Joe Abercrombie"
+     ],
+     "c": "Pierwszy tom ukazał się w 1996 roku. Na finał czekamy do dziś."
+    }
+   ]
+  },
+  {
+   "id": "sanderson",
+   "nazwa": "Światy Sandersona",
+   "opis": "Burze, mgła i spalanie metali",
+   "obraz": "sanderson",
+   "widoczny": true,
+   "artykul": {
+    "tytul": "„Z mgły zrodzony”, czyli mgła i dziwna magia",
+    "url": "https://www.niezbadane-krainy.pl/recenzja-z-mgly-zrodzony-tom-1---brandon-sanderson-czyli-mgla-i-dziwna-magia"
+   },
+   "pytania": [
+    {
+     "id": "q50",
+     "p": "Na jakiej planecie dzieje się „Archiwum Burzowego Światła”?",
+     "o": [
+      "Na Rosharze",
+      "Na Scadrialu",
+      "Na Selu",
+      "Na Nalthisie"
+     ],
+     "c": "Scadrial to z kolei świat „Z mgły zrodzonego”."
+    },
+    {
+     "id": "q51",
+     "p": "Jak nazywa się system magii, którym włada Vin?",
+     "o": [
+      "Allomancja",
+      "Alchemia",
+      "Nekromancja",
+      "Geomancja"
+     ],
+     "c": "Działa dzięki metalom, a każdy z nich daje inną zdolność."
+    },
+    {
+     "id": "q52",
+     "p": "Co musi zrobić allomanta, by użyć mocy?",
+     "o": [
+      "Połknąć i spalić metal",
+      "Wypowiedzieć zaklęcie",
+      "Narysować runę",
+      "Złożyć ofiarę"
+     ],
+     "c": "Dlatego nosi przy sobie fiolki z opiłkami."
+    },
+    {
+     "id": "q53",
+     "p": "Kto zbiera ekipę do obalenia Ostatniego Imperatora?",
+     "o": [
+      "Kelsier",
+      "Elend",
+      "Sazed",
+      "Dalinar"
+     ],
+     "c": "Zwany Ocalałym z Hathsin."
+    },
+    {
+     "id": "q54",
+     "p": "Co stale spada z nieba w Ostatnim Imperium?",
+     "o": [
+      "Popiół",
+      "Śnieg",
+      "Szkło",
+      "Deszcz iskier"
+     ],
+     "c": "A nocą świat spowija mgła."
+    },
+    {
+     "id": "q55",
+     "p": "Jak nazywa się pierwszy tom „Archiwum Burzowego Światła”?",
+     "o": [
+      "Droga królów",
+      "Słowa światłości",
+      "Dawca przysięgi",
+      "Rytm wojny"
+     ],
+     "c": "Taki sam tytuł nosi ważna księga w samej powieści."
+    },
+    {
+     "id": "q56",
+     "p": "Jak nazywa się sprenka towarzysząca Kaladinowi?",
+     "o": [
+      "Syl",
+      "Wzór",
+      "Hoid",
+      "Navani"
+     ],
+     "c": "Pełne imię to Sylphrena. Wzór trzyma się Shallan."
+    },
+    {
+     "id": "q57",
+     "p": "Do której drużyny mostowej trafia Kaladin?",
+     "o": [
+      "Do Mostu Czwartego",
+      "Do Mostu Pierwszego",
+      "Do Mostu Siódmego",
+      "Do Mostu Dziesiątego"
+     ],
+     "c": "Z oddziału spisanego na straty zrobił rodzinę."
+    },
+    {
+     "id": "q58",
+     "p": "Jak nazywa się wspólne uniwersum wielu książek Sandersona?",
+     "o": [
+      "Cosmere",
+      "Multiversum",
+      "Randland",
+      "Faerûn"
+     ],
+     "c": "Uważni czytelnicy tropią w nim postać imieniem Hoid."
+    },
+    {
+     "id": "q59",
+     "p": "Którą serię Sanderson dokończył po śmierci jej autora?",
+     "o": [
+      "Koło Czasu",
+      "Ziemiomorze",
+      "Świat Dysku",
+      "Malazańską Księgę Poległych"
+     ],
+     "c": "Robert Jordan zostawił notatki do finału."
+    },
+    {
+     "id": "q5a",
+     "p": "Jak nazywa się główna bohaterka „Z mgły zrodzonego”?",
+     "o": [
+      "Vin",
+      "Shallan",
+      "Jasnah",
+      "Sarene"
+     ],
+     "c": "Zaczyna jako złodziejka z ulic Luthadel."
+    },
+    {
+     "id": "q5b",
+     "p": "W czym celuje Shallan Davar?",
+     "o": [
+      "W rysowaniu",
+      "W kowalstwie",
+      "W gotowaniu",
+      "W jeździe konnej"
+     ],
+     "c": "Jej szkicownik jest pełen stworzeń i roślin Rosharu."
+    }
+   ]
+  }
+ ]
+}
