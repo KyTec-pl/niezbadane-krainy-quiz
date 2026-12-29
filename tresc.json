@@ -1,6 +1,6 @@
 {
  "wersja": 2,
- "zmieniono": "2026-12-29T19:52:23.879Z",
+ "zmieniono": "2026-12-29T19:57:15.712Z",
  "ustawienia": {
   "strona": "https://www.niezbadane-krainy.pl",
   "adresApki": "",
@@ -365,7 +365,7 @@
    "id": "hp",
    "nazwa": "Harry Potter",
    "opis": "Od peronu po Zakazany Las",
-   "obraz": "hp",
+   "obraz": "wiedzmin",
    "widoczny": true,
    "artykul": {
     "tytul": "Harry Potter HBO: dlaczego nowy serial pozytywnie mnie zaskoczył?",
@@ -1234,44 +1234,22 @@
   {
    "id": "test",
    "nazwa": "Test",
-   "opis": "test",
+   "opis": "",
    "obraz": "mix",
-   "widoczny": true,
+   "widoczny": false,
    "artykul": {
     "tytul": "",
     "url": ""
    },
    "pytania": [
     {
-     "id": "glc",
-     "p": "test 1",
+     "id": "j03",
+     "p": "sdasd",
      "o": [
-      "tak1",
-      "nie1.1",
-      "nie1.2",
-      "nie1.3"
-     ],
-     "c": ""
-    },
-    {
-     "id": "ftj",
-     "p": "test 2",
-     "o": [
-      "tak2",
-      "nie2.1",
-      "nie2.2",
-      "nie2.3"
-     ],
-     "c": ""
-    },
-    {
-     "id": "pnk",
-     "p": "test 3",
-     "o": [
-      "tak 3",
-      "nie3.1",
-      "nie3.2",
-      "nie3.3"
+      "asdas",
+      "asdas",
+      "dasd",
+      "asdas"
      ],
      "c": ""
     }
