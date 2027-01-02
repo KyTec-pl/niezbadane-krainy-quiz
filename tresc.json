@@ -1,6 +1,6 @@
 {
  "wersja": 2,
- "zmieniono": "2026-12-29T19:59:19.205Z",
+ "zmieniono": "2027-01-02T15:34:06.853Z",
  "ustawienia": {
   "strona": "https://www.niezbadane-krainy.pl",
   "adresApki": "",
@@ -8,7 +8,7 @@
   "podtytul": "Sprawdź, kim byłbyś w świecie fantasy i ile naprawdę o nim wiesz. A potem wyzwij znajomych.",
   "ilePytan": 10,
   "sekundy": 25,
-  "oknoCo": 2,
+  "oknoCo": 1,
   "mieszanka": true,
   "statystyki": "krainy-quiz"
  },
@@ -39,6 +39,51 @@
   }
  ],
  "rolki": [
+  {
+   "tytul": "Jon Snow powróci?!",
+   "url": "https://www.tiktok.com/@niezbadane_krainy/photo/7720959140847193366?is_from_webapp=1&sender_device=pc&web_id=7726231721998861846",
+   "swiat": "got"
+  },
+  {
+   "tytul": "Najlepsze Fantasy w historii, to...",
+   "url": "https://www.tiktok.com/@niezbadane_krainy/video/7715476682244721959?is_from_webapp=1&sender_device=pc&web_id=7726231721998861846",
+   "swiat": ""
+  },
+  {
+   "tytul": "Gdy znajomy poleca Ci ten serial, to...",
+   "url": "https://www.tiktok.com/@niezbadane_krainy/video/7718782668430658855?is_from_webapp=1&sender_device=pc&web_id=7726231721998861846",
+   "swiat": ""
+  },
+  {
+   "tytul": "Najdroższy serial w historii to...",
+   "url": "https://www.instagram.com/reel/DhOE3meoYua/?utm_source=ig_web_button_share_sheet&avpt=MzRlODBiNWFlZA==",
+   "swiat": ""
+  },
+  {
+   "tytul": "Gandalf wybrał nowego Aragorna!",
+   "url": "https://www.instagram.com/p/DhSYgBjieuw/?utm_source=ig_web_button_share_sheet&gwpx=MzRlODBiNWFlZA==",
+   "swiat": "tolkien"
+  },
+  {
+   "tytul": "Czy w Wiedźminie 4 zobaczymy młodego Geralta?",
+   "url": "https://www.instagram.com/reel/DhStaXNscBy/?utm_source=ig_web_button_share_sheet&bqrl=MzRlODBiNWFlZA==",
+   "swiat": "wiedzmin"
+  },
+  {
+   "tytul": "Twórcy Kronik Myrtany: Archolos odchodzą 💔",
+   "url": "https://www.tiktok.com/@niezbadane_krainy/photo/7726161693788753185?is_from_webapp=1&sender_device=pc&web_id=7726231721998861846",
+   "swiat": "gothic"
+  },
+  {
+   "tytul": "Do sieci właśnie wyciekły szczegóły nowej, darmowej gry w świecie Sapkowskiego od CD Projekt RED",
+   "url": "https://www.tiktok.com/@niezbadane_krainy/video/7722823857119186209?is_from_webapp=1&sender_device=pc&web_id=7726231721998861846",
+   "swiat": "sanderson"
+  },
+  {
+   "tytul": "Do sieci właśnie wyciekły szczegóły nowej, darmowej gry w świecie Sapkowskiego od CD Projekt RED",
+   "url": "https://www.tiktok.com/@niezbadane_krainy/video/7725902050394983713",
+   "swiat": "wiedzmin"
+  },
   {
    "tytul": "Jest 2010, właśnie wróciłeś ze szkoły i odpaliłeś Gothica 3",
    "url": "https://www.instagram.com/niezbadane_krainy/reel/DTDCOGQDLm6/",
